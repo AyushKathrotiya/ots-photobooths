@@ -98,6 +98,7 @@
           item.classList.add('is-open');
           ans.style.maxHeight = ans.scrollHeight + 'px';
         }
+        setTimeout(() => { if (window.otsRefreshScrollMetrics) window.otsRefreshScrollMetrics(); }, 420);
       });
     });
   </script>

@@ -307,18 +307,21 @@
     btn.addEventListener('click', () => { closeAllDD(); closeMobileMenu(); applyCtaLabel(btn.dataset.ctaPick, true); });
   });
 
-  /* Mobile & Touch Hover Parity (only triggers on real taps, NOT mid-scroll drags!) */
-  const touchSelector = '.btn, .hub-card, .rate-card, .moment-tile, .dev-step-card, .faq-item, .terms-card, .term-pill-card, .backdrop-notice, .extra-time-card, .contact-card-dark, .nav-link, .k-pol-card, .k-stamp-seal, .live-strip-frame, .fancy-box';
+  /* Mobile & Touch Hover Parity (only triggers on real taps on display cards, NEVER on form controls or scroll drags!) */
+  const touchSelector = '.btn, .hub-card, .rate-card, .moment-tile, .dev-step-card, .faq-item, .terms-card, .term-pill-card, .backdrop-notice, .extra-time-card, .contact-card-dark, .nav-link, .k-pol-card, .k-stamp-seal, .live-strip-frame';
   let touchTarget = null;
   let touchStartY = 0;
   let touchTimer = null;
   document.addEventListener('touchstart', (e) => {
+    if (e.target.closest('input, select, textarea, label, [role="dialog"], .ots-cal-popover')) {
+      touchTarget = null;
+      return;
+    }
     const t = e.touches && e.touches[0];
     touchTarget = e.target.closest(touchSelector);
     if (!touchTarget || !t) return;
     touchStartY = t.clientY;
     clearTimeout(touchTimer);
-    // Slight delay so quick scroll flicks never trigger card hover jump
     touchTimer = setTimeout(() => {
       if (touchTarget) touchTarget.classList.add('is-touched');
     }, 65);
@@ -371,21 +374,24 @@
     void introOverlay.offsetWidth;
     document.body.classList.add('intro-active');
     if (cloak) cloak.remove();
-    if (introStatus) introStatus.textContent = 'Focusing Lens…';
+    if (introStatus) { introStatus.classList.remove('is-welcome'); introStatus.textContent = 'Focusing Lens…'; }
 
     [[420, '3', 'Ready…'], [880, '2', 'Hold Your Smile…'], [1340, '1', 'Say Cheese!']].forEach(([d, n, st]) => {
       introTimers.push(setTimeout(() => {
         if (cd) { cd.classList.remove('is-pop'); void cd.offsetWidth; cd.textContent = n; cd.classList.add('is-pop'); }
-        if (introStatus) introStatus.textContent = st;
+        if (introStatus) { introStatus.classList.remove('is-welcome'); introStatus.textContent = st; }
       }, d));
     });
     introTimers.push(setTimeout(() => {
       if (cd) cd.classList.remove('is-pop');
       introOverlay.classList.add('phase-flash');
-      if (introStatus) introStatus.textContent = 'Welcome to OTS PhotoBooths';
+      if (introStatus) {
+        introStatus.classList.add('is-welcome');
+        introStatus.innerHTML = '<span class="iw-spark">✦</span> <span class="iw-pre">Welcome to</span> <span class="iw-brand">OTS PhotoBooths</span> <span class="iw-spark">✦</span>';
+      }
     }, 1800));
     introTimers.push(setTimeout(() => introOverlay.classList.add('phase-logo'), 1940));
-    introTimers.push(setTimeout(finishIntro, 3050));
+    introTimers.push(setTimeout(finishIntro, 3300));
   };
 
   const replayBtn = document.getElementById('replayLensBtn');
@@ -410,6 +416,9 @@
     const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     cachedMaxScroll = Math.max(1, docH - (window.innerHeight || 1));
   }
+  window.otsRefreshScrollMetrics = () => {
+    requestAnimationFrame(() => { measureScrollMetrics(); scheduleScroll(); });
+  };
 
   function sweepVisibleReveals() {
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
@@ -627,12 +636,18 @@
       wrap.appendChild(trigger);
 
       syncTrigger(input, trigger);
+      input._otsTrigger = trigger;
       trigger.addEventListener('click', () => openCal(input, trigger));
-      input.addEventListener('focus', () => { trigger.focus(); openCal(input, trigger); });
       input.addEventListener('change', () => syncTrigger(input, trigger));
       if (input.form) {
         input.form.addEventListener('reset', () => setTimeout(() => syncTrigger(input, trigger), 0));
       }
     });
+    window.otsFocusDateTrigger = function (input) {
+      if (input && input._otsTrigger) {
+        input._otsTrigger.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input._otsTrigger.focus({ preventScroll: true });
+      }
+    };
   }
 })();

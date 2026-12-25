@@ -488,7 +488,11 @@
         wizCard.classList.remove('shake');
         void wizCard.offsetWidth;
         wizCard.classList.add('shake');
-        if (focusEl) focusEl.focus();
+        if (focusEl === bDate && window.otsFocusDateTrigger) {
+          window.otsFocusDateTrigger(bDate);
+        } else if (focusEl) {
+          focusEl.focus();
+        }
         return false;
       }
 
@@ -571,6 +575,11 @@
           document.getElementById('agrBalance').textContent = money(t.balance);
           document.getElementById('reviewSummary').innerHTML = Object.entries(summaryObj())
             .map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+        }
+        if (window.otsRefreshScrollMetrics) window.otsRefreshScrollMetrics();
+        const cardTop = wizCard.getBoundingClientRect().top;
+        if (cardTop < 56) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + cardTop - 82), behavior: 'smooth' });
         }
       }
 
