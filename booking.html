@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Booking &amp; Contact — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Book OTS PhotoBooths in Mumbai — 4-hour sessions, custom event type, numeric guest count, ascending packages, and direct WhatsApp/Email/Instagram reach." />
+  <title>Booking — OTS PhotoBooths Mumbai</title>
+  <meta name="description" content="Complete your 4-hour OTS PhotoBooths booking right on the website — review your event, package, layout, and booking agreement." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,25 +20,24 @@
       <div class="container">
         <div class="eyebrow eyebrow-dark eyebrow-center">Mumbai • 4-Hour Bookings</div>
         <h1 class="display-heading display-heading-dark">
-          Reserve your <span class="accent-script">celebration</span> <span class="accent-italic">date.</span>
+          Book your <span class="accent-script">celebration</span> <span class="accent-italic">right here.</span>
         </h1>
-        <p class="lead">Share your event in 4 quick steps — no payment taken here. Send straight to Ayush or Prince on WhatsApp or Email.</p>
+        <p class="lead">Complete all 4 quick steps directly on our website — review the booking agreement, tick <em>I agree</em>, and receive your instant booking confirmation.</p>
       </div>
     </section>
 
     <section class="section section-ivory" style="padding-top:3.4rem;">
-      <div class="container booking-layout">
-        <!-- 4-Step Booking Wizard -->
-        <div class="wizard-card">
-          <div class="wizard-steps-bar" role="tablist">
+      <div class="container booking-single-wrap">
+        <div class="wizard-card" id="wizardCard">
+          <div class="wizard-steps-bar" id="wizBar" role="tablist">
             <div class="wiz-pill is-active" data-pill="0"><b>1</b><span>Event</span></div>
             <div class="wiz-pill" data-pill="1"><b>2</b><span>Package</span></div>
             <div class="wiz-pill" data-pill="2"><b>3</b><span>Details</span></div>
-            <div class="wiz-pill" data-pill="3"><b>4</b><span>Review</span></div>
+            <div class="wiz-pill" data-pill="3"><b>4</b><span>Agreement</span></div>
           </div>
 
           <form id="wizardForm" novalidate>
-            <!-- Step 1: Event Type (exact order, Other last -> reveals text box!) + Numeric Guest Count -->
+            <!-- Step 1: Event -->
             <div class="wiz-pane is-active" data-pane="0">
               <h2>Tell us about your event</h2>
               <p class="wiz-sub">Every standard booking is <strong>4 hours</strong>. You can add extra time in Step 2.</p>
@@ -63,13 +62,11 @@
                   <input type="date" id="bDate" />
                 </div>
 
-                <!-- Dynamic input shown ONLY when "Other" is selected -->
                 <div class="form-group full other-event-wrap" id="otherEventWrap">
                   <label for="bEventOther">Specify Your Event</label>
                   <input type="text" id="bEventOther" placeholder="Type what kind of event you're hosting…" />
                 </div>
 
-                <!-- Guest Count: Free input, NUMBERS ONLY (no suggested ranges!) -->
                 <div class="form-group">
                   <label for="bGuests">Expected Guest Count</label>
                   <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" placeholder="Enter number of guests" autocomplete="off" />
@@ -87,21 +84,21 @@
               </div>
             </div>
 
-            <!-- Step 2: 3 Ascending Packages + Optional Extra Time + Layout Picker -->
+            <!-- Step 2: Package & Layout -->
             <div class="wiz-pane" data-pane="1">
               <h2>Choose package &amp; layout</h2>
-              <p class="wiz-sub">All packages include <strong>4 hours</strong> of booth coverage.</p>
+              <p class="wiz-sub">All packages include <strong>4 hours</strong> of active booth coverage.</p>
 
               <div class="pkg-select-grid" id="pkgGrid">
-                <button type="button" class="pkg-radio-card" data-pkg="Classic Strips">
+                <button type="button" class="pkg-radio-card" data-pkg="Classic Strips" data-price="16000">
                   <div><strong>Classic Strips</strong><span>4 Hours · 2×6″ Photo Strips</span></div>
                   <div class="pkg-radio-price">₹16,000</div>
                 </button>
-                <button type="button" class="pkg-radio-card is-selected" data-pkg="Signature Frames">
+                <button type="button" class="pkg-radio-card is-selected" data-pkg="Signature Frames" data-price="18000">
                   <div><strong>Signature Frames</strong><span>4 Hours · 2×6″ &amp; 4×6″ Frames</span></div>
                   <div class="pkg-radio-price">₹18,000</div>
                 </button>
-                <button type="button" class="pkg-radio-card" data-pkg="Grand Collection">
+                <button type="button" class="pkg-radio-card" data-pkg="Grand Collection" data-price="20000">
                   <div><strong>Grand Collection</strong><span>4 Hours · All 15 Catalogue Layouts</span></div>
                   <div class="pkg-radio-price">₹20,000</div>
                 </button>
@@ -109,7 +106,7 @@
 
               <div class="form-grid" style="margin-bottom:1.1rem;">
                 <div class="form-group full">
-                  <label for="bExtraHours">Additional Time (Optional Extra Hours beyond 4 hrs)</label>
+                  <label for="bExtraHours">Additional Time (Extra Hours beyond 4 hrs · +₹2,500/hr)</label>
                   <input type="text" id="bExtraHours" inputmode="numeric" pattern="[0-9]*" value="0" placeholder="0" autocomplete="off" />
                 </div>
               </div>
@@ -122,107 +119,93 @@
               <div class="mini-layout-preview" id="bLayoutPreview"></div>
             </div>
 
-            <!-- Step 3: Contact Details -->
+            <!-- Step 3: Your Details -->
             <div class="wiz-pane" data-pane="2">
               <h2>Your contact details</h2>
-              <p class="wiz-sub">So Ayush or Prince can confirm availability right away.</p>
+              <p class="wiz-sub">So we can link your booking agreement and share payment instructions.</p>
               <div class="form-grid">
                 <div class="form-group">
                   <label for="bName">Full Name</label>
                   <input type="text" id="bName" placeholder="Your full name" required />
                 </div>
                 <div class="form-group">
-                  <label for="bPhone">Phone / WhatsApp</label>
+                  <label for="bPhone">Phone Number</label>
                   <input type="tel" id="bPhone" placeholder="Your phone number" required />
                 </div>
                 <div class="form-group full">
-                  <label for="bEmail">Email (Optional)</label>
+                  <label for="bEmail">Email Address (Optional)</label>
                   <input type="email" id="bEmail" placeholder="you@example.com" />
                 </div>
                 <div class="form-group full">
                   <label for="bNotes">Your Event Name for the Frame / Notes</label>
-                  <textarea id="bNotes" rows="3" placeholder="e.g. 'Riya &amp; Dev • 14 Feb', venue timing, any questions..."></textarea>
+                  <textarea id="bNotes" rows="3" placeholder="e.g. 'Riya &amp; Dev • 14 Feb', venue timing, any special note..."></textarea>
                 </div>
               </div>
             </div>
 
-            <!-- Step 4: Review & Send -->
+            <!-- Step 4: Review, Booking Agreement & "I Agree" (NO WhatsApp button!) -->
             <div class="wiz-pane" data-pane="3">
-              <h2>Review &amp; send enquiry</h2>
-              <p class="wiz-sub">Everything look right? Send directly on WhatsApp or Email in one click.</p>
+              <h2>Review &amp; Booking Agreement</h2>
+              <p class="wiz-sub">Please review your booking summary and accept our agreement below to confirm directly on the website.</p>
+
               <div class="review-summary" id="reviewSummary"></div>
-              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-                <button type="button" class="btn btn-primary" id="btnSendWA" style="flex:1;">Send via WhatsApp <span class="btn-arrow">→</span></button>
-                <button type="button" class="btn btn-outline" id="btnSendMail" style="flex:1;">Send via Email</button>
+
+              <div class="agreement-box" aria-label="Booking Agreement">
+                <h3>OTS PhotoBooths — Booking Agreement</h3>
+                <ul>
+                  <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹4,500</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹13,500</span>) is due prior to or at event setup.</li>
+                  <li><strong>Booking Duration:</strong> Standard coverage is <strong>4 continuous hours</strong>. Additional Time (if selected) is billed at <strong>₹2,500/hr</strong>.</li>
+                  <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops. The host agrees to arrange a backdrop/clean wall, a flat covered <strong>6×6 ft</strong> space, and one nearby power outlet.</li>
+                  <li><strong>Cancellation &amp; Rescheduling:</strong> Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</li>
+                  <li><strong>Equipment Care &amp; Privacy:</strong> Host agrees to provide a safe, dry setup area. Guest photos are never published publicly without host consent.</li>
+                </ul>
               </div>
+
+              <label class="agree-check-row" for="bAgreeCheck">
+                <input type="checkbox" id="bAgreeCheck" />
+                <span><strong>I agree</strong> to the booking agreement, advance payment terms (25% advance to lock the date), backdrop policy, and full <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Policy</a>.</span>
+              </label>
+
+              <button type="button" class="btn btn-primary" id="btnConfirmBooking" style="width:100%;" disabled>
+                Confirm Booking <span class="btn-arrow">→</span>
+              </button>
             </div>
 
-            <div class="wiz-nav">
+            <div class="wiz-nav" id="wizNav">
               <button type="button" class="btn btn-outline btn-sm" id="btnPrev" style="visibility:hidden;">← Back</button>
               <button type="button" class="btn btn-dark btn-sm" id="btnNext">Continue <span class="btn-arrow">→</span></button>
             </div>
           </form>
 
-          <!-- Cute animated charm under the form -->
+          <!-- Instant On-Website Booking Confirmation Receipt -->
+          <div class="booking-confirmed" id="bookingConfirmedView" style="display:none;">
+            <div class="confirm-seal" aria-hidden="true">✓</div>
+            <h2 class="display-heading" style="font-size:2rem;color:var(--accent);">Booking <span class="accent-script">confirmed!</span></h2>
+            <p style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! Your agreement has been recorded on the website.</p>
+            <div class="confirm-ref" id="confirmRefId">REF: OTS-2026-0000</div>
+
+            <div class="review-summary" id="confirmSummary" style="text-align:left;"></div>
+
+            <div class="confirm-advance-box">
+              <strong>Advance Payment Next Step:</strong><br />
+              To officially lock your date on our calendar, please complete the <strong>25% advance retainer (<span id="confirmAdvAmt">₹4,500</span>)</strong> via UPI / bank transfer once our team shares payment confirmation details. Remaining <strong>75% (<span id="confirmBalAmt">₹13,500</span>)</strong> is payable before setup on event day.
+              <br /><br />
+              <small style="opacity:0.86;">Agreement accepted: <strong>“I agree”</strong> ticked • <span id="confirmTimestamp"></span></small>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print Confirmation</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnNewBooking">Book Another Date</button>
+              <a href="contact.html" class="btn btn-dark btn-sm">Any Queries? Contact Us</a>
+            </div>
+          </div>
+
           <div class="charm-row" aria-hidden="true">
             <span class="charm-twinkle">✦</span>
-            <span style="font-family:var(--font-script);font-size:1.1rem;color:var(--accent);">4 hours of laughter &amp; glossy prints</span>
+            <span style="font-family:var(--font-script);font-size:1.1rem;color:var(--accent);">Questions first? Visit our <a href="contact.html" style="text-decoration:underline;">Contact page</a></span>
             <span class="charm-bob">♡</span>
           </div>
         </div>
-
-        <!-- Direct Contact Sidebar with Crisp SVG Icons -->
-        <aside class="contact-sidebar" aria-label="Direct contact details">
-          <div style="margin-bottom:0.3rem;">
-            <span class="eyebrow">Direct Reach • Mumbai</span>
-            <h2 class="display-heading" style="font-size:1.95rem;">Talk to us <span class="accent-italic">directly.</span></h2>
-          </div>
-
-          <div class="contact-card-dark">
-            <div class="contact-card-left">
-              <span class="contact-icon-circle" id="icoPhone1"></span>
-              <div><span class="contact-role">Ayush Kathrotiya</span><a href="tel:+918779615864" class="contact-value">87796 15864</a></div>
-            </div>
-            <div class="contact-actions">
-              <a href="https://wa.me/918779615864?text=Hi%20Ayush%2C%20I%27d%20love%20to%20book%20OTS%20PhotoBooths!" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
-              <button type="button" class="mini-action-btn" data-copy="87796 15864">Copy</button>
-            </div>
-          </div>
-
-          <div class="contact-card-dark">
-            <div class="contact-card-left">
-              <span class="contact-icon-circle" id="icoPhone2"></span>
-              <div><span class="contact-role">Prince Davra</span><a href="tel:+918879242292" class="contact-value">88792 42292</a></div>
-            </div>
-            <div class="contact-actions">
-              <a href="https://wa.me/918879242292?text=Hi%20Prince%2C%20I%27d%20love%20to%20book%20OTS%20PhotoBooths!" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
-              <button type="button" class="mini-action-btn" data-copy="88792 42292">Copy</button>
-            </div>
-          </div>
-
-          <div class="contact-card-dark">
-            <div class="contact-card-left">
-              <span class="contact-icon-circle" id="icoMail"></span>
-              <div><span class="contact-role">Email ID</span><a href="mailto:ots.photobooths@gmail.com" class="contact-value">ots.photobooths@gmail.com</a></div>
-            </div>
-            <div class="contact-actions"><button type="button" class="mini-action-btn" data-copy="ots.photobooths@gmail.com">Copy</button></div>
-          </div>
-
-          <div class="contact-card-dark">
-            <div class="contact-card-left">
-              <span class="contact-icon-circle" id="icoInsta"></span>
-              <div><span class="contact-role">Instagram</span><a href="https://instagram.com/ots.photobooths" target="_blank" rel="noopener" class="contact-value">@ots.photobooths</a></div>
-            </div>
-            <div class="contact-actions"><button type="button" class="mini-action-btn" data-copy="@ots.photobooths">Copy</button></div>
-          </div>
-
-          <div class="contact-card-dark">
-            <div class="contact-card-left">
-              <span class="contact-icon-circle" id="icoPin"></span>
-              <div><span class="contact-role">Location</span><span class="contact-value">Mumbai, Maharashtra</span></div>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
   </main>
@@ -233,46 +216,32 @@
   <script src="shared.js"></script>
   <script>
     (function () {
-      /* Populate contact icons from shared.js */
-      if (window.OTS_ICONS) {
-        document.getElementById('icoPhone1').innerHTML = window.OTS_ICONS.phone;
-        document.getElementById('icoPhone2').innerHTML = window.OTS_ICONS.phone;
-        document.getElementById('icoMail').innerHTML = window.OTS_ICONS.mail;
-        document.getElementById('icoInsta').innerHTML = window.OTS_ICONS.insta;
-        document.getElementById('icoPin').innerHTML = window.OTS_ICONS.pin;
-      }
-
-      /* "Other" Event Type reveals custom text box */
       const bEvent = document.getElementById('bEvent');
       const otherWrap = document.getElementById('otherEventWrap');
       const bEventOther = document.getElementById('bEventOther');
-      function syncOtherEvent() {
+      bEvent.addEventListener('change', () => {
         const isOther = bEvent.value === 'Other';
         otherWrap.classList.toggle('is-show', isOther);
         if (isOther) bEventOther.focus();
-      }
-      bEvent.addEventListener('change', syncOtherEvent);
+      });
 
-      /* Strictly NUMBERS ONLY on Guest Count & Additional Hours */
-      function enforceNumbersOnly(inputEl) {
-        inputEl.addEventListener('input', () => {
-          inputEl.value = inputEl.value.replace(/[^0-9]/g, '');
-        });
-      }
+      function numsOnly(el) { el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, ''); }); }
       const bGuests = document.getElementById('bGuests');
       const bExtraHours = document.getElementById('bExtraHours');
-      enforceNumbersOnly(bGuests);
-      enforceNumbersOnly(bExtraHours);
+      numsOnly(bGuests); numsOnly(bExtraHours);
 
-      /* Wizard */
       const panes = Array.from(document.querySelectorAll('.wiz-pane'));
       const pills = Array.from(document.querySelectorAll('.wiz-pill'));
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const bLayout = document.getElementById('bLayout');
       const bPreview = document.getElementById('bLayoutPreview');
+      const agreeCheck = document.getElementById('bAgreeCheck');
+      const btnConfirm = document.getElementById('btnConfirmBooking');
+
       let step = 0;
       let selectedPkg = 'Signature Frames';
+      let basePrice = 18000;
 
       const cats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
       bLayout.innerHTML = `<option value="undecided">Undecided — Help me choose</option>` + cats.map((cat) => {
@@ -288,8 +257,13 @@
 
       const params = new URLSearchParams(window.location.search);
       if (params.get('package')) {
-        selectedPkg = params.get('package');
-        document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.toggle('is-selected', c.dataset.pkg === selectedPkg));
+        const match = Array.from(document.querySelectorAll('.pkg-radio-card')).find((c) => c.dataset.pkg === params.get('package'));
+        if (match) {
+          document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.remove('is-selected'));
+          match.classList.add('is-selected');
+          selectedPkg = match.dataset.pkg;
+          basePrice = Number(match.dataset.price);
+        }
       }
       if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) bLayout.value = params.get('layout');
       renderMiniPreview();
@@ -299,34 +273,36 @@
           document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.remove('is-selected'));
           card.classList.add('is-selected');
           selectedPkg = card.dataset.pkg;
+          basePrice = Number(card.dataset.price);
         });
       });
 
+      function money(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+      function computeTotals() {
+        const extra = Number(bExtraHours.value || '0');
+        const total = basePrice + extra * 2500;
+        const advance = Math.round(total * 0.25);
+        return { extra, total, advance, balance: total - advance };
+      }
+
       function summaryObj() {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
-        const evVal = bEvent.value === 'Other' ? (bEventOther.value.trim() || 'Other (unspecified)') : bEvent.value;
-        const extra = Number(bExtraHours.value || '0');
+        const evVal = bEvent.value === 'Other' ? (bEventOther.value.trim() || 'Other') : bEvent.value;
+        const t = computeTotals();
         return {
           Event: evVal,
           Date: document.getElementById('bDate').value || 'To be confirmed',
           'Guest Count': bGuests.value ? `${bGuests.value} guests` : 'Not entered',
           Venue: document.getElementById('bVenue').value || 'Mumbai (TBD)',
-          Duration: extra > 0 ? `4 Hours + ${extra} Extra Hour(s)` : '4 Hours',
-          Package: selectedPkg,
+          Duration: t.extra > 0 ? `4 Hours + ${t.extra} Extra hr(s)` : '4 Hours',
+          Package: `${selectedPkg} (${money(t.total)} est.)`,
+          '25% Advance': money(t.advance),
           Layout: l ? `${l.name} (${l.size})` : 'Help me choose',
           Name: document.getElementById('bName').value || 'Not provided',
           Phone: document.getElementById('bPhone').value || 'Not provided',
           Notes: document.getElementById('bNotes').value || '—',
         };
-      }
-
-      function buildMsg() {
-        const s = summaryObj();
-        return [
-          'Hi OTS PhotoBooths! I would like to book a 4-hour photo booth in Mumbai.',
-          '',
-          ...Object.entries(s).filter(([, v]) => v !== '—').map(([k, v]) => `• ${k}: ${v}`),
-        ].join('\n');
       }
 
       function showStep(n) {
@@ -336,10 +312,63 @@
         btnPrev.style.visibility = step === 0 ? 'hidden' : 'visible';
         btnNext.style.display = step === 3 ? 'none' : 'inline-flex';
         if (step === 3) {
+          const t = computeTotals();
+          document.getElementById('agrAdvance').textContent = money(t.advance);
+          document.getElementById('agrBalance').textContent = money(t.balance);
           document.getElementById('reviewSummary').innerHTML = Object.entries(summaryObj())
             .map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
         }
       }
+
+      agreeCheck.addEventListener('change', () => {
+        btnConfirm.disabled = !agreeCheck.checked;
+      });
+
+      btnConfirm.addEventListener('click', () => {
+        if (!agreeCheck.checked) {
+          window.otsToast('Please tick "I agree" to accept the booking agreement.');
+          return;
+        }
+        const t = computeTotals();
+        const ref = `OTS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        const summary = summaryObj();
+
+        // Save confirmation record locally in browser
+        try {
+          const saved = JSON.parse(localStorage.getItem('ots_bookings') || '[]');
+          saved.unshift({ ref, timestamp: nowStr, agreed: true, ...summary });
+          localStorage.setItem('ots_bookings', JSON.stringify(saved));
+        } catch (_) {}
+
+        document.getElementById('confirmRefId').textContent = `BOOKING REF: ${ref}`;
+        document.getElementById('confirmAdvAmt').textContent = money(t.advance);
+        document.getElementById('confirmBalAmt').textContent = money(t.balance);
+        document.getElementById('confirmTimestamp').textContent = nowStr;
+        document.getElementById('confirmSummary').innerHTML = Object.entries(summary)
+          .map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+
+        document.getElementById('wizardForm').style.display = 'none';
+        document.getElementById('wizBar').style.display = 'none';
+        document.getElementById('bookingConfirmedView').style.display = 'block';
+        window.otsToast(`Booking confirmed! Reference: ${ref}`);
+        window.scrollTo({ top: 140, behavior: 'smooth' });
+      });
+
+      document.getElementById('btnNewBooking').addEventListener('click', () => {
+        agreeCheck.checked = false;
+        btnConfirm.disabled = true;
+        document.getElementById('bookingConfirmedView').style.display = 'none';
+        document.getElementById('wizardForm').style.display = 'block';
+        document.getElementById('wizBar').style.display = 'grid';
+        showStep(0);
+      });
+
+      document.getElementById('wizardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (step < 3) btnNext.click();
+        else if (!btnConfirm.disabled) btnConfirm.click();
+      });
 
       btnPrev.addEventListener('click', () => showStep(step - 1));
       btnNext.addEventListener('click', () => {
@@ -354,16 +383,6 @@
         showStep(step + 1);
       });
       pills.forEach((p) => p.addEventListener('click', () => showStep(Number(p.dataset.pill))));
-
-      document.getElementById('btnSendWA').addEventListener('click', () => {
-        window.open(`https://wa.me/918779615864?text=${encodeURIComponent(buildMsg())}`, '_blank', 'noopener');
-        window.otsToast('Opening WhatsApp with your event enquiry!');
-      });
-      document.getElementById('btnSendMail').addEventListener('click', () => {
-        const sub = encodeURIComponent(`OTS PhotoBooths Booking — ${document.getElementById('bName').value || 'Mumbai Event'}`);
-        window.location.href = `mailto:ots.photobooths@gmail.com?subject=${sub}&body=${encodeURIComponent(buildMsg())}`;
-        window.otsToast('Opening your email app!');
-      });
       showStep(0);
     })();
   </script>

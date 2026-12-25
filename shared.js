@@ -143,11 +143,12 @@
   /* Unified Navbar */
   const navItems = [
     { id: 'home', label: 'Home', href: 'index.html' },
-    { id: 'studio', label: 'Demo / Studio', href: 'studio.html' },
+    { id: 'studio', label: 'Studio', href: 'studio.html' },
     { id: 'layouts', label: 'Layouts', href: 'layouts.html' },
     { id: 'packages', label: 'Packages', href: 'packages.html' },
     { id: 'faqs', label: 'FAQs', href: 'faqs.html' },
     { id: 'booking', label: 'Booking', href: 'booking.html' },
+    { id: 'contact', label: 'Contact', href: 'contact.html' },
   ];
 
   const headerSlot = document.getElementById('siteHeaderSlot');
@@ -200,6 +201,7 @@
 
       <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
         ${navItems.map((n) => `<a href="${n.href}" class="${PAGE === n.id ? 'is-active' : ''}">${n.label}</a>`).join('')}
+        <a href="terms.html" class="${PAGE === 'terms' ? 'is-active' : ''}" style="font-size:1.2rem;opacity:0.85;">Terms &amp; Policy</a>
         <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--metal-light);margin-top:0.5rem;">Try UI Color</div>
         <div class="mobile-chip-group">
           ${THEMES.map((t) => `<button type="button" class="btn btn-outline-light btn-sm" style="padding:0.4rem 0.78rem;font-size:0.64rem;" data-theme-pick="${t.id}">${t.label.split(' ')[0]}</button>`).join('')}
@@ -231,7 +233,7 @@
               <div class="footer-logo-badge"><img src="assets/ots-logo-final.png" alt="OTS PhotoBooths" /></div>
               <div>
                 <strong>OTS PhotoBooths</strong>
-                <p>Warm studio flashes, curated layouts, and instant keepsake prints for Mumbai’s brightest celebrations.</p>
+                <div class="footer-slogan"><span class="sw-paper">Paper</span> <span class="sw-holds">holds</span> what phones <span class="sw-forget">forget.</span></div>
                 <p style="font-size:0.78rem;color:var(--metal-light);margin-top:0.55rem;">📍 Mumbai, Maharashtra</p>
               </div>
             </div>
@@ -240,6 +242,7 @@
               <h4>Explore</h4>
               <ul class="footer-nav-list">
                 ${navItems.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}
+                <li><a href="terms.html">Terms &amp; Policy</a></li>
               </ul>
             </div>
 
@@ -268,7 +271,7 @@
 
           <div class="footer-bottom">
             <span>© ${new Date().getFullYear()} OTS PhotoBooths, Mumbai. All rights reserved.</span>
-            <span>Every standard booking is 4 hours • Physical backdrops not provided</span>
+            <span>Every standard booking is 4 hours • <a href="terms.html" style="text-decoration:underline;color:var(--metal-light);">Terms &amp; Policy</a></span>
           </div>
         </div>
       </footer>
@@ -462,7 +465,8 @@
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* Reveal Observer */
+  /* Reveal Observer + Above-Viewport Sweep (prevents skipped cards on fast scroll/End key) */
+  const revealTargets = Array.from(document.querySelectorAll('.reveal, .reveal-arch, .mask-inner'));
   const revObs = new IntersectionObserver((entries, obs) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
@@ -472,7 +476,20 @@
       }
     });
   }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
-  document.querySelectorAll('.reveal, .reveal-arch, .mask-inner').forEach((el) => revObs.observe(el));
+  revealTargets.forEach((el) => revObs.observe(el));
+
+  function sweepVisibleReveals() {
+    const vh = window.innerHeight || 800;
+    revealTargets.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      if (el.getBoundingClientRect().top <= vh + 80) {
+        el.classList.add('is-visible');
+        el.querySelectorAll('.mask-inner').forEach((m) => m.classList.add('is-visible'));
+      }
+    });
+  }
+  window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
+  setTimeout(sweepVisibleReveals, 120);
 
   /* Global Copy Helper */
   document.addEventListener('click', async (e) => {
