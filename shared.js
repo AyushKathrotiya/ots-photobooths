@@ -298,7 +298,7 @@
     if (cloak) cloak.remove();
     if (introStatus) { introStatus.classList.remove('is-welcome'); introStatus.textContent = 'Focusing Lens…'; }
 
-    [[420, '3', 'Ready…'], [880, '2', 'Hold Your Smile…'], [1340, '1', 'Say Cheese!']].forEach(([d, n, st]) => {
+    [[500, '3', 'Ready…'], [1280, '2', 'Hold Your Smile…'], [2060, '1', 'Say Cheese!']].forEach(([d, n, st]) => {
       introTimers.push(setTimeout(() => {
         if (cd) { cd.classList.remove('is-pop'); void cd.offsetWidth; cd.textContent = n; cd.classList.add('is-pop'); }
         if (introStatus) { introStatus.classList.remove('is-welcome'); introStatus.textContent = st; }
@@ -311,9 +311,9 @@
         introStatus.classList.add('is-welcome');
         introStatus.innerHTML = '<span class="iw-spark">✦</span> <span class="iw-pre">Welcome to</span> <span class="iw-brand">OTS PhotoBooths</span> <span class="iw-spark">✦</span>';
       }
-    }, 1800));
-    introTimers.push(setTimeout(() => introOverlay.classList.add('phase-logo'), 1940));
-    introTimers.push(setTimeout(finishIntro, 3300));
+    }, 2840));
+    introTimers.push(setTimeout(() => introOverlay.classList.add('phase-logo'), 3000));
+    introTimers.push(setTimeout(finishIntro, 4550));
   };
 
   const replayBtn = document.getElementById('replayLensBtn');
