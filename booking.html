@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Booking — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Complete your 4-hour OTS PhotoBooths booking right on the website — review your event, package, layout, and booking agreement." />
+  <meta name="description" content="Complete your 4-hour OTS PhotoBooths booking right on the website — all details required, review the agreement, tick I agree, and confirm." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,59 +22,83 @@
         <h1 class="display-heading display-heading-dark">
           Book your <span class="accent-script">celebration</span> <span class="accent-italic">right here.</span>
         </h1>
-        <p class="lead">Complete all 4 quick steps directly on our website — review the booking agreement, tick <em>I agree</em>, and receive your instant booking confirmation.</p>
+        <p class="lead">Every field is required — complete Steps 1 to 3 before unlocking the <em>Booking Agreement</em> &amp; instant confirmation.</p>
       </div>
     </section>
 
-    <section class="section section-ivory" style="padding-top:3.4rem;">
+    <div class="scallop-divider" style="background:var(--dark-bg);" aria-hidden="true">
+      <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><path d="M0,22 L0,10 Q25,0 50,10 T100,10 T150,10 T200,10 T250,10 T300,10 T350,10 T400,10 T450,10 T500,10 T550,10 T600,10 T650,10 T700,10 T750,10 T800,10 T850,10 T900,10 T950,10 T1000,10 T1050,10 T1100,10 T1150,10 T1200,10 L1200,22 Z" fill="var(--ivory)"/></svg>
+    </div>
+
+    <section class="section section-ivory" style="padding-top:3.2rem;">
       <div class="container booking-single-wrap">
-        <div class="wizard-card" id="wizardCard">
+        <div class="wizard-card fancy-box" id="wizardCard">
           <div class="wizard-steps-bar" id="wizBar" role="tablist">
-            <div class="wiz-pill is-active" data-pill="0"><b>1</b><span>Event</span></div>
-            <div class="wiz-pill" data-pill="1"><b>2</b><span>Package</span></div>
-            <div class="wiz-pill" data-pill="2"><b>3</b><span>Details</span></div>
-            <div class="wiz-pill" data-pill="3"><b>4</b><span>Agreement</span></div>
+            <button type="button" class="wiz-pill is-active" data-pill="0"><b>1</b><span>Event</span></button>
+            <button type="button" class="wiz-pill is-locked" data-pill="1"><b>2</b><span>Package</span></button>
+            <button type="button" class="wiz-pill is-locked" data-pill="2"><b>3</b><span>Details</span></button>
+            <button type="button" class="wiz-pill is-locked" data-pill="3"><b>4</b><span>Agreement</span></button>
           </div>
 
-          <form id="wizardForm" novalidate>
-            <!-- Step 1: Event -->
+          <form id="wizardForm" autocomplete="off" novalidate>
+            <!-- Step 1: Event (NO auto-fills! All required!) -->
             <div class="wiz-pane is-active" data-pane="0">
-              <h2>Tell us about your event</h2>
-              <p class="wiz-sub">Every standard booking is <strong>4 hours</strong>. You can add extra time in Step 2.</p>
+              <h2>Step 1 — Tell us about your event</h2>
+              <p class="wiz-sub">All fields below are required. Every standard booking is <strong>4 hours</strong>.</p>
 
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="bEvent">Event Type</label>
-                  <select id="bEvent">
-                    <option value="Wedding / Reception">Wedding / Reception</option>
-                    <option value="Haldi / Sangeet">Haldi / Sangeet</option>
-                    <option value="Cocktail Party">Cocktail Party</option>
-                    <option value="Birthday Party">Birthday Party</option>
-                    <option value="Anniversary Party">Anniversary Party</option>
-                    <option value="Corporate Events">Corporate Events</option>
-                    <option value="House Party">House Party</option>
-                    <option value="Other">Other</option>
+                  <label for="bEvent">Event Type *</label>
+                  <select id="bEvent" autocomplete="off" required>
+                    <option value="">— Select your event —</option>
+                    <option value="Wedding : The Big Day">Wedding : The Big Day</option>
+                    <option value="Reception : The Grand Evening">Reception : The Grand Evening</option>
+                    <option value="Haldi → Haldi Madness">Haldi → Haldi Madness</option>
+                    <option value="Sangeet Night : Let’s Nacho">Sangeet Night : Let’s Nacho</option>
+                    <option value="Cocktail & Cheers">Cocktail &amp; Cheers</option>
+                    <option value="Birthday Bash">Birthday Bash</option>
+                    <option value="Anniversary : Love Rewind">Anniversary : Love Rewind</option>
+                    <option value="Corporate Gala">Corporate Gala</option>
+                    <option value="House Party : Unfiltered Nights">House Party : Unfiltered Nights</option>
+                    <option value="Other → The Wildcard">Other → The Wildcard</option>
                   </select>
                 </div>
 
                 <div class="form-group">
-                  <label for="bDate">Event Date</label>
-                  <input type="date" id="bDate" />
+                  <label for="bDate">Event Date *</label>
+                  <input type="date" id="bDate" autocomplete="off" required />
                 </div>
 
                 <div class="form-group full other-event-wrap" id="otherEventWrap">
-                  <label for="bEventOther">Specify Your Event</label>
-                  <input type="text" id="bEventOther" placeholder="Type what kind of event you're hosting…" />
+                  <label for="bEventOther">Describe Your Wildcard Event *</label>
+                  <input type="text" id="bEventOther" autocomplete="off" placeholder="Tell us what event you’re hosting…" />
                 </div>
 
                 <div class="form-group">
-                  <label for="bGuests">Expected Guest Count</label>
-                  <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" placeholder="Enter number of guests" autocomplete="off" />
+                  <label for="bStartTime">Preferred Start Time *</label>
+                  <input type="time" id="bStartTime" autocomplete="off" required />
                 </div>
 
                 <div class="form-group">
-                  <label for="bVenue">Mumbai Area / Venue</label>
-                  <input type="text" id="bVenue" placeholder="e.g. Bandra / Juhu / South Mumbai" />
+                  <label for="bGuests">Expected Guest Count *</label>
+                  <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Numbers only (e.g. 120)" required />
+                </div>
+
+                <div class="form-group full">
+                  <div class="end-time-readout" id="endTimeReadout">
+                    <span>Auto-Calculated Session Window (4 hrs base)</span>
+                    <strong id="endTimeVal">Pick a start time above</strong>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="bVenue">Venue Name *</label>
+                  <input type="text" id="bVenue" autocomplete="off" placeholder="Enter venue / hall name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="bCity">City *</label>
+                  <input type="text" id="bCity" autocomplete="off" placeholder="Enter city name" required />
                 </div>
               </div>
 
@@ -84,80 +108,92 @@
               </div>
             </div>
 
-            <!-- Step 2: Package & Layout -->
+            <!-- Step 2: 4 Discounted Packages + Required Layout (NO auto-select!) -->
             <div class="wiz-pane" data-pane="1">
-              <h2>Choose package &amp; layout</h2>
-              <p class="wiz-sub">All packages include <strong>4 hours</strong> of active booth coverage.</p>
+              <h2>Step 2 — Choose package &amp; layout</h2>
+              <p class="wiz-sub">Select one <strong>4-hour</strong> package and one layout to continue.</p>
 
               <div class="pkg-select-grid" id="pkgGrid">
-                <button type="button" class="pkg-radio-card" data-pkg="Classic Strips" data-price="16000">
-                  <div><strong>Classic Strips</strong><span>4 Hours · 2×6″ Photo Strips</span></div>
-                  <div class="pkg-radio-price">₹16,000</div>
+                <button type="button" class="pkg-radio-card" data-pkg="Vintage Korean Strips" data-price="15000">
+                  <div><strong>Vintage Korean Strips</strong><span>Category 1 · 2×6″ Strips · 4 Hours</span></div>
+                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹16,000</span><span class="pkg-radio-price">₹15,000</span></div>
                 </button>
-                <button type="button" class="pkg-radio-card is-selected" data-pkg="Signature Frames" data-price="18000">
-                  <div><strong>Signature Frames</strong><span>4 Hours · 2×6″ &amp; 4×6″ Frames</span></div>
-                  <div class="pkg-radio-price">₹18,000</div>
+                <button type="button" class="pkg-radio-card" data-pkg="Studio Grid – 3/4 Pose" data-price="17000">
+                  <div><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · 4 Hours</span></div>
+                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹18,000</span><span class="pkg-radio-price">₹17,000</span></div>
                 </button>
-                <button type="button" class="pkg-radio-card" data-pkg="Grand Collection" data-price="20000">
-                  <div><strong>Grand Collection</strong><span>4 Hours · All 15 Catalogue Layouts</span></div>
-                  <div class="pkg-radio-price">₹20,000</div>
+                <button type="button" class="pkg-radio-card" data-pkg="Twin Frame – 2 Pose" data-price="18000">
+                  <div><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · 4 Hours</span></div>
+                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹19,000</span><span class="pkg-radio-price">₹18,000</span></div>
+                </button>
+                <button type="button" class="pkg-radio-card" data-pkg="Spotlight Portrait – 1 Pose" data-price="20000">
+                  <div><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · 4 Hours</span></div>
+                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹21,000</span><span class="pkg-radio-price">₹20,000</span></div>
                 </button>
               </div>
 
               <div class="form-grid" style="margin-bottom:1.1rem;">
                 <div class="form-group full">
-                  <label for="bExtraHours">Additional Time (Extra Hours beyond 4 hrs · +₹2,500/hr)</label>
-                  <input type="text" id="bExtraHours" inputmode="numeric" pattern="[0-9]*" value="0" placeholder="0" autocomplete="off" />
+                  <label for="bExtraHours">Additional Time (Extra Hours beyond 4 hrs · +₹2,500/hr) *</label>
+                  <input type="text" id="bExtraHours" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Enter 0 if none" required />
+                </div>
+                <div class="form-group full">
+                  <div class="end-time-readout">
+                    <span>Updated Event Timing</span>
+                    <strong id="step2TimeVal">—</strong>
+                  </div>
                 </div>
               </div>
 
               <div class="dropdown-field" style="max-width:none;">
-                <label for="bLayout">Preferred Print Layout</label>
-                <div class="styled-select-wrap"><select id="bLayout" class="styled-select"></select></div>
+                <label for="bLayout">Preferred Print Layout *</label>
+                <div class="styled-select-wrap"><select id="bLayout" autocomplete="off" class="styled-select" required></select></div>
               </div>
 
-              <div class="mini-layout-preview" id="bLayoutPreview"></div>
+              <div class="mini-layout-preview" id="bLayoutPreview">
+                <span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to see its preview here ✦</span>
+              </div>
             </div>
 
-            <!-- Step 3: Your Details -->
+            <!-- Step 3: Contact Details (ALL required, zero auto-fill!) -->
             <div class="wiz-pane" data-pane="2">
-              <h2>Your contact details</h2>
-              <p class="wiz-sub">So we can link your booking agreement and share payment instructions.</p>
+              <h2>Step 3 — Your contact details</h2>
+              <p class="wiz-sub">All fields are required to unlock the Booking Agreement.</p>
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="bName">Full Name</label>
-                  <input type="text" id="bName" placeholder="Your full name" required />
+                  <label for="bName">Full Name *</label>
+                  <input type="text" id="bName" autocomplete="off" placeholder="Enter your full name" required />
                 </div>
                 <div class="form-group">
-                  <label for="bPhone">Phone Number</label>
-                  <input type="tel" id="bPhone" placeholder="Your phone number" required />
+                  <label for="bPhone">Phone Number *</label>
+                  <input type="tel" id="bPhone" inputmode="numeric" autocomplete="off" placeholder="10-digit mobile number" required />
                 </div>
                 <div class="form-group full">
-                  <label for="bEmail">Email Address (Optional)</label>
-                  <input type="email" id="bEmail" placeholder="you@example.com" />
+                  <label for="bEmail">Email Address *</label>
+                  <input type="email" id="bEmail" autocomplete="off" placeholder="Enter your email address" required />
                 </div>
                 <div class="form-group full">
-                  <label for="bNotes">Your Event Name for the Frame / Notes</label>
-                  <textarea id="bNotes" rows="3" placeholder="e.g. 'Riya &amp; Dev • 14 Feb', venue timing, any special note..."></textarea>
+                  <label for="bNotes">Your Event Name for the Frame *</label>
+                  <input type="text" id="bNotes" autocomplete="off" placeholder="e.g. Riya &amp; Dev • 14 Feb" required />
                 </div>
               </div>
             </div>
 
-            <!-- Step 4: Review, Booking Agreement & "I Agree" (NO WhatsApp button!) -->
+            <!-- Step 4: Locked Until Steps 1–3 Complete! -->
             <div class="wiz-pane" data-pane="3">
-              <h2>Review &amp; Booking Agreement</h2>
-              <p class="wiz-sub">Please review your booking summary and accept our agreement below to confirm directly on the website.</p>
+              <h2>Step 4 — Review &amp; Booking Agreement</h2>
+              <p class="wiz-sub">Please review every detail and tick <strong>I agree</strong> to confirm directly on the website.</p>
 
               <div class="review-summary" id="reviewSummary"></div>
 
               <div class="agreement-box" aria-label="Booking Agreement">
                 <h3>OTS PhotoBooths — Booking Agreement</h3>
                 <ul>
-                  <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹4,500</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹13,500</span>) is due prior to or at event setup.</li>
-                  <li><strong>Booking Duration:</strong> Standard coverage is <strong>4 continuous hours</strong>. Additional Time (if selected) is billed at <strong>₹2,500/hr</strong>.</li>
-                  <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops. The host agrees to arrange a backdrop/clean wall, a flat covered <strong>6×6 ft</strong> space, and one nearby power outlet.</li>
+                  <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹0</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹0</span>) is due prior to or at event setup.</li>
+                  <li><strong>Booking Duration:</strong> Standard coverage is <strong>4 continuous hours</strong>. Additional Time is billed at <strong>₹2,500/hr</strong>.</li>
+                  <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops. Host agrees to arrange a backdrop/clean wall, a covered <strong>6×6 ft</strong> space, and one nearby power outlet.</li>
                   <li><strong>Cancellation &amp; Rescheduling:</strong> Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</li>
-                  <li><strong>Equipment Care &amp; Privacy:</strong> Host agrees to provide a safe, dry setup area. Guest photos are never published publicly without host consent.</li>
+                  <li><strong>Equipment Care &amp; Privacy:</strong> Host agrees to provide a safe, dry setup area. Guest photos are never posted publicly without host consent.</li>
                 </ul>
               </div>
 
@@ -182,13 +218,13 @@
             <div class="confirm-seal" aria-hidden="true">✓</div>
             <h2 class="display-heading" style="font-size:2rem;color:var(--accent);">Booking <span class="accent-script">confirmed!</span></h2>
             <p style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! Your agreement has been recorded on the website.</p>
-            <div class="confirm-ref" id="confirmRefId">REF: OTS-2026-0000</div>
+            <div class="confirm-ref" id="confirmRefId">BOOKING REF: OTS-2026-0000</div>
 
             <div class="review-summary" id="confirmSummary" style="text-align:left;"></div>
 
             <div class="confirm-advance-box">
               <strong>Advance Payment Next Step:</strong><br />
-              To officially lock your date on our calendar, please complete the <strong>25% advance retainer (<span id="confirmAdvAmt">₹4,500</span>)</strong> via UPI / bank transfer once our team shares payment confirmation details. Remaining <strong>75% (<span id="confirmBalAmt">₹13,500</span>)</strong> is payable before setup on event day.
+              To officially lock your date on our calendar, please complete the <strong>25% advance retainer (<span id="confirmAdvAmt">₹0</span>)</strong> via UPI / bank transfer once our team shares payment confirmation details. Remaining <strong>75% (<span id="confirmBalAmt">₹0</span>)</strong> is payable before setup on event day.
               <br /><br />
               <small style="opacity:0.86;">Agreement accepted: <strong>“I agree”</strong> ticked • <span id="confirmTimestamp"></span></small>
             </div>
@@ -202,7 +238,7 @@
 
           <div class="charm-row" aria-hidden="true">
             <span class="charm-twinkle">✦</span>
-            <span style="font-family:var(--font-script);font-size:1.1rem;color:var(--accent);">Questions first? Visit our <a href="contact.html" style="text-decoration:underline;">Contact page</a></span>
+            <span style="font-family:var(--font-script);font-size:1.12rem;color:var(--accent);">Questions first? Visit our <a href="contact.html" style="text-decoration:underline;">Contact page</a></span>
             <span class="charm-bob">♡</span>
           </div>
         </div>
@@ -219,54 +255,109 @@
       const bEvent = document.getElementById('bEvent');
       const otherWrap = document.getElementById('otherEventWrap');
       const bEventOther = document.getElementById('bEventOther');
+      const bDate = document.getElementById('bDate');
+      const bStartTime = document.getElementById('bStartTime');
+      const bGuests = document.getElementById('bGuests');
+      const bVenue = document.getElementById('bVenue');
+      const bCity = document.getElementById('bCity');
+      const bExtraHours = document.getElementById('bExtraHours');
+      const endTimeVal = document.getElementById('endTimeVal');
+      const step2TimeVal = document.getElementById('step2TimeVal');
+      const bLayout = document.getElementById('bLayout');
+      const bPreview = document.getElementById('bLayoutPreview');
+      const bName = document.getElementById('bName');
+      const bPhone = document.getElementById('bPhone');
+      const bEmail = document.getElementById('bEmail');
+      const bNotes = document.getElementById('bNotes');
+      const agreeCheck = document.getElementById('bAgreeCheck');
+      const btnConfirm = document.getElementById('btnConfirmBooking');
+      const wizCard = document.getElementById('wizardCard');
+
       bEvent.addEventListener('change', () => {
-        const isOther = bEvent.value === 'Other';
+        const isOther = bEvent.value === 'Other → The Wildcard';
         otherWrap.classList.toggle('is-show', isOther);
         if (isOther) bEventOther.focus();
       });
 
       function numsOnly(el) { el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, ''); }); }
-      const bGuests = document.getElementById('bGuests');
-      const bExtraHours = document.getElementById('bExtraHours');
-      numsOnly(bGuests); numsOnly(bExtraHours);
+      numsOnly(bGuests); numsOnly(bExtraHours); numsOnly(bPhone);
 
-      const panes = Array.from(document.querySelectorAll('.wiz-pane'));
-      const pills = Array.from(document.querySelectorAll('.wiz-pill'));
-      const btnPrev = document.getElementById('btnPrev');
-      const btnNext = document.getElementById('btnNext');
-      const bLayout = document.getElementById('bLayout');
-      const bPreview = document.getElementById('bLayoutPreview');
-      const agreeCheck = document.getElementById('bAgreeCheck');
-      const btnConfirm = document.getElementById('btnConfirmBooking');
+      /* Format HH:MM + addHours into readable 12-hr time window (handles midnight wrap!) */
+      function format12h(totalMins) {
+        const minsInDay = ((totalMins % 1440) + 1440) % 1440;
+        let h = Math.floor(minsInDay / 60);
+        const m = minsInDay % 60;
+        const suffix = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${String(m).padStart(2, '0')} ${suffix}`;
+      }
 
-      let step = 0;
-      let selectedPkg = 'Signature Frames';
-      let basePrice = 18000;
+      function computeTimeWindow() {
+        if (!bStartTime.value) return null;
+        const [sh, sm] = bStartTime.value.split(':').map(Number);
+        if (isNaN(sh) || isNaN(sm)) return null;
+        const extra = Number(bExtraHours.value || '0');
+        const totalHrs = 4 + extra;
+        const startMins = sh * 60 + sm;
+        const endMins = startMins + totalHrs * 60;
+        const nextDay = endMins >= 1440 ? ' (+1 day)' : '';
+        return {
+          totalHrs,
+          extra,
+          startLabel: format12h(startMins),
+          endLabel: format12h(endMins) + nextDay,
+          display: `${format12h(startMins)} – ${format12h(endMins)}${nextDay} (${totalHrs} hrs)`,
+        };
+      }
 
+      function refreshTimeReadouts() {
+        const w = computeTimeWindow();
+        if (!w) {
+          if (endTimeVal) endTimeVal.textContent = 'Pick a start time above';
+          if (step2TimeVal) step2TimeVal.textContent = '—';
+          return;
+        }
+        if (endTimeVal) endTimeVal.textContent = w.display;
+        if (step2TimeVal) step2TimeVal.textContent = w.display;
+      }
+
+      bStartTime.addEventListener('input', refreshTimeReadouts);
+      bStartTime.addEventListener('change', refreshTimeReadouts);
+      bExtraHours.addEventListener('input', refreshTimeReadouts);
+      refreshTimeReadouts();
+
+      /* Populate layout dropdown starting BLANK (nothing auto-filled!) */
       const cats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
-      bLayout.innerHTML = `<option value="undecided">Undecided — Help me choose</option>` + cats.map((cat) => {
+      bLayout.innerHTML = `<option value="">— Select your layout —</option>` + cats.map((cat) => {
         const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
         return `<optgroup label="${cat.catalogueTitle}">${items.map((l) => `<option value="${l.id}">${l.name} (${l.size})</option>`).join('')}</optgroup>`;
       }).join('');
 
       function renderMiniPreview() {
-        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value) || OTS_LAYOUTS[0];
-        bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--accent);display:block;">${bLayout.value === 'undecided' ? 'Example: ' : ''}${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
+        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        if (!l) {
+          bPreview.innerHTML = '<span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to see its preview here ✦</span>';
+          return;
+        }
+        bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--accent);display:block;">${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
       }
       bLayout.addEventListener('change', renderMiniPreview);
 
+      let step = 0;
+      let maxUnlocked = 0;
+      let selectedPkg = '';
+      let basePrice = 0;
+
+      /* Only pre-select package/layout if explicitly clicked from Packages/Layouts page via URL param */
       const params = new URLSearchParams(window.location.search);
       if (params.get('package')) {
         const match = Array.from(document.querySelectorAll('.pkg-radio-card')).find((c) => c.dataset.pkg === params.get('package'));
-        if (match) {
-          document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.remove('is-selected'));
-          match.classList.add('is-selected');
-          selectedPkg = match.dataset.pkg;
-          basePrice = Number(match.dataset.price);
-        }
+        if (match) { match.classList.add('is-selected'); selectedPkg = match.dataset.pkg; basePrice = Number(match.dataset.price); }
       }
-      if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) bLayout.value = params.get('layout');
-      renderMiniPreview();
+      if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) {
+        bLayout.value = params.get('layout');
+        renderMiniPreview();
+      }
 
       document.querySelectorAll('.pkg-radio-card').forEach((card) => {
         card.addEventListener('click', () => {
@@ -277,8 +368,48 @@
         });
       });
 
-      function money(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+      const panes = Array.from(document.querySelectorAll('.wiz-pane'));
+      const pills = Array.from(document.querySelectorAll('.wiz-pill'));
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
 
+      function shakeAlert(msg, focusEl) {
+        window.otsToast(msg);
+        wizCard.classList.remove('shake');
+        void wizCard.offsetWidth;
+        wizCard.classList.add('shake');
+        if (focusEl) focusEl.focus();
+        return false;
+      }
+
+      function validateStep(idx) {
+        if (idx === 0) {
+          if (!bEvent.value) return shakeAlert('Please select your event type.', bEvent);
+          if (bEvent.value === 'Other → The Wildcard' && !bEventOther.value.trim()) return shakeAlert('Please describe your wildcard event.', bEventOther);
+          if (!bDate.value) return shakeAlert('Please pick your event date.', bDate);
+          if (!bStartTime.value) return shakeAlert('Please choose your preferred start time.', bStartTime);
+          if (!bGuests.value || Number(bGuests.value) < 1) return shakeAlert('Please enter your expected guest count (numbers only).', bGuests);
+          if (!bVenue.value.trim()) return shakeAlert('Please enter your venue name.', bVenue);
+          if (!bCity.value.trim()) return shakeAlert('Please enter your city name.', bCity);
+          return true;
+        }
+        if (idx === 1) {
+          if (!selectedPkg) return shakeAlert('Please select one of our 4 packages.');
+          if (bExtraHours.value.trim() === '') return shakeAlert('Please enter additional hours (0 if none).', bExtraHours);
+          if (!bLayout.value) return shakeAlert('Please select your preferred print layout.', bLayout);
+          return true;
+        }
+        if (idx === 2) {
+          if (!bName.value.trim()) return shakeAlert('Please enter your full name.', bName);
+          if (bPhone.value.trim().length < 10) return shakeAlert('Please enter a valid 10-digit phone number.', bPhone);
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bEmail.value.trim())) return shakeAlert('Please enter a valid email address.', bEmail);
+          if (!bNotes.value.trim()) return shakeAlert('Please enter your event name for the frame.', bNotes);
+          return true;
+        }
+        return true;
+      }
+
+      function money(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
       function computeTotals() {
         const extra = Number(bExtraHours.value || '0');
         const total = basePrice + extra * 2500;
@@ -288,27 +419,35 @@
 
       function summaryObj() {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
-        const evVal = bEvent.value === 'Other' ? (bEventOther.value.trim() || 'Other') : bEvent.value;
+        const evVal = bEvent.value === 'Other → The Wildcard' ? `Other: ${bEventOther.value.trim()}` : bEvent.value;
         const t = computeTotals();
+        const w = computeTimeWindow();
         return {
           Event: evVal,
-          Date: document.getElementById('bDate').value || 'To be confirmed',
-          'Guest Count': bGuests.value ? `${bGuests.value} guests` : 'Not entered',
-          Venue: document.getElementById('bVenue').value || 'Mumbai (TBD)',
-          Duration: t.extra > 0 ? `4 Hours + ${t.extra} Extra hr(s)` : '4 Hours',
-          Package: `${selectedPkg} (${money(t.total)} est.)`,
+          Date: bDate.value,
+          'Time Slot': w ? w.display : '—',
+          'Guest Count': `${bGuests.value} guests`,
+          Venue: bVenue.value.trim(),
+          City: bCity.value.trim(),
+          Package: `${selectedPkg} (${money(t.total)})`,
           '25% Advance': money(t.advance),
-          Layout: l ? `${l.name} (${l.size})` : 'Help me choose',
-          Name: document.getElementById('bName').value || 'Not provided',
-          Phone: document.getElementById('bPhone').value || 'Not provided',
-          Notes: document.getElementById('bNotes').value || '—',
+          Layout: l ? `${l.name} (${l.size})` : '',
+          Name: bName.value.trim(),
+          Phone: bPhone.value.trim(),
+          Email: bEmail.value.trim(),
+          'Frame Event Name': bNotes.value.trim(),
         };
       }
 
       function showStep(n) {
-        step = Math.max(0, Math.min(3, n));
+        step = n;
+        if (n > maxUnlocked) maxUnlocked = n;
         panes.forEach((p, i) => p.classList.toggle('is-active', i === step));
-        pills.forEach((p, i) => { p.classList.toggle('is-active', i === step); p.classList.toggle('is-done', i < step); });
+        pills.forEach((p, i) => {
+          p.classList.toggle('is-active', i === step);
+          p.classList.toggle('is-done', i < step);
+          p.classList.toggle('is-locked', i > maxUnlocked);
+        });
         btnPrev.style.visibility = step === 0 ? 'hidden' : 'visible';
         btnNext.style.display = step === 3 ? 'none' : 'inline-flex';
         if (step === 3) {
@@ -320,21 +459,47 @@
         }
       }
 
-      agreeCheck.addEventListener('change', () => {
-        btnConfirm.disabled = !agreeCheck.checked;
+      /* Strictly block clicking locked future steps (cannot jump to Step 4 from Step 1!) */
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          const target = Number(p.dataset.pill);
+          if (target <= step) { showStep(target); return; }
+          if (target > maxUnlocked) {
+            shakeAlert(`Please complete Step ${step + 1} first before moving ahead!`);
+            return;
+          }
+          // Re-verify all preceding steps before allowing jump forward
+          for (let i = 0; i < target; i++) {
+            if (!validateStep(i)) { showStep(i); return; }
+          }
+          showStep(target);
+        });
       });
 
+      document.getElementById('wizardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (step < 3) btnNext.click();
+        else if (!btnConfirm.disabled) btnConfirm.click();
+      });
+
+      btnPrev.addEventListener('click', () => showStep(Math.max(0, step - 1)));
+      btnNext.addEventListener('click', () => {
+        if (!validateStep(step)) return;
+        showStep(step + 1);
+      });
+
+      agreeCheck.addEventListener('change', () => { btnConfirm.disabled = !agreeCheck.checked; });
+
       btnConfirm.addEventListener('click', () => {
-        if (!agreeCheck.checked) {
-          window.otsToast('Please tick "I agree" to accept the booking agreement.');
-          return;
-        }
+        if (!validateStep(0)) { showStep(0); return; }
+        if (!validateStep(1)) { showStep(1); return; }
+        if (!validateStep(2)) { showStep(2); return; }
+        if (!agreeCheck.checked) { shakeAlert('Please tick "I agree" to accept the booking agreement.'); return; }
+
         const t = computeTotals();
         const ref = `OTS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
         const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
         const summary = summaryObj();
-
-        // Save confirmation record locally in browser
         try {
           const saved = JSON.parse(localStorage.getItem('ots_bookings') || '[]');
           saved.unshift({ ref, timestamp: nowStr, agreed: true, ...summary });
@@ -356,6 +521,12 @@
       });
 
       document.getElementById('btnNewBooking').addEventListener('click', () => {
+        document.getElementById('wizardForm').reset();
+        selectedPkg = ''; basePrice = 0; maxUnlocked = 0;
+        document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.remove('is-selected'));
+        otherWrap.classList.remove('is-show');
+        renderMiniPreview();
+        refreshTimeReadouts();
         agreeCheck.checked = false;
         btnConfirm.disabled = true;
         document.getElementById('bookingConfirmedView').style.display = 'none';
@@ -364,25 +535,6 @@
         showStep(0);
       });
 
-      document.getElementById('wizardForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (step < 3) btnNext.click();
-        else if (!btnConfirm.disabled) btnConfirm.click();
-      });
-
-      btnPrev.addEventListener('click', () => showStep(step - 1));
-      btnNext.addEventListener('click', () => {
-        if (step === 0 && bEvent.value === 'Other' && !bEventOther.value.trim()) {
-          window.otsToast('Please type what event you are hosting.');
-          bEventOther.focus(); return;
-        }
-        if (step === 2 && !document.getElementById('bName').value.trim()) {
-          window.otsToast('Please enter your name to continue.');
-          document.getElementById('bName').focus(); return;
-        }
-        showStep(step + 1);
-      });
-      pills.forEach((p) => p.addEventListener('click', () => showStep(Number(p.dataset.pill))));
       showStep(0);
     })();
   </script>

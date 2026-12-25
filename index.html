@@ -3,34 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OTS PhotoBooths — Aesthetic Instant Photo Booth in Mumbai</title>
-  <meta name="description" content="OTS PhotoBooths brings aesthetic instant print photo booths to Mumbai weddings, haldi/sangeets, cocktails, birthdays, anniversaries, and house parties." />
+  <title>OTS PhotoBooths — Paper Holds What Phones Forget</title>
+  <meta name="description" content="Paper holds what phones forget. OTS PhotoBooths brings aesthetic instant print photo booths to Mumbai weddings, haldi, sangeets, cocktails, birthdays, and house parties." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- Pre-paint theme & intro cloak: prevents ANY flash of site before intro plays! -->
   <script>
     (function () {
       var t = localStorage.getItem('ots_theme') || 'velvet';
       document.documentElement.setAttribute('data-theme', t);
-      if (!sessionStorage.getItem('ots_intro_seen_v3')) {
+      if (!sessionStorage.getItem('ots_intro_seen_v4')) {
         document.write('<style id="otsPreCloak">body{overflow:hidden!important}#otsPreCloakBg{position:fixed;inset:0;z-index:9999;background:#29070D;}</style>');
       }
     })();
   </script>
 </head>
 <body data-page="home">
-  <script>if (!sessionStorage.getItem('ots_intro_seen_v3')) { document.write('<div id="otsPreCloakBg" aria-hidden="true"></div>'); }</script>
+  <script>if (!sessionStorage.getItem('ots_intro_seen_v4')) { document.write('<div id="otsPreCloakBg" aria-hidden="true"></div>'); }</script>
   <div id="siteHeaderSlot"></div>
 
   <main>
-    <!-- ==================== HERO — CRAZY KINETIC COLLAGE STAGE ==================== -->
+    <!-- ==================== HERO — PLAYFUL KINETIC COLLAGE + MINI DRAPES ==================== -->
     <section class="hero-home">
+      <!-- Cute swaying velvet curtain drapes at top corners -->
+      <svg class="corner-drape left" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M0 0H180C120 26 78 68 42 150C22 108 10 56 0 0Z" fill="var(--accent)" opacity="0.14"/>
+        <path d="M0 0H145C92 22 58 60 28 124C14 88 6 48 0 0Z" fill="var(--accent)" opacity="0.22"/>
+        <path d="M0 0C42 20 74 44 102 8" stroke="var(--metal)" stroke-width="2" stroke-dasharray="4 5" opacity="0.7"/>
+      </svg>
+      <svg class="corner-drape right" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M0 0H180C120 26 78 68 42 150C22 108 10 56 0 0Z" fill="var(--accent)" opacity="0.14"/>
+        <path d="M0 0H145C92 22 58 60 28 124C14 88 6 48 0 0Z" fill="var(--accent)" opacity="0.22"/>
+        <path d="M0 0C42 20 74 44 102 8" stroke="var(--metal)" stroke-width="2" stroke-dasharray="4 5" opacity="0.7"/>
+      </svg>
+
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">Mumbai’s Aesthetic Photo Booth</div>
+          <div class="cute-doodle-badge">♡ Instant Keepsake Booth · Mumbai</div>
 
           <h1 class="display-heading hero-title slogan-fancy">
             <span class="mask-line"><span class="mask-inner is-visible"><span class="sw-paper">Paper</span> <span class="sw-holds">holds</span></span></span>
@@ -39,11 +50,11 @@
           </h1>
 
           <p class="lead">
-            Tap the display, strike playful poses through our <em>3-shot interval timer</em>, and hold warm, glossy keepsakes stamped with <em>your event name</em> — ready before the song ends.
+            Tap the display, strike your cutest poses through our <em>3-shot interval timer</em>, and hold warm, glossy prints stamped with <em>your event name</em> — ready before the song ends.
           </p>
 
           <div class="hero-cta-row">
-            <a href="studio.html" class="btn btn-primary">Try Live Studio <span class="btn-arrow">→</span></a>
+            <a href="booking.html" class="btn btn-primary" data-cta-target><span class="cta-text">Save My Date</span> <span class="btn-arrow">→</span></a>
             <a href="layouts.html" class="btn btn-outline">Browse 15 Layouts <span class="btn-arrow btn-arrow-up">↗</span></a>
           </div>
 
@@ -52,7 +63,7 @@
             <div class="hero-stat-sep" aria-hidden="true"></div>
             <div class="hero-stat"><strong>15 Frames</strong><span>2×6 &amp; 4×6 Prints</span></div>
             <div class="hero-stat-sep" aria-hidden="true"></div>
-            <div class="hero-stat"><strong>6 Intros</strong><span>Test In Menu</span></div>
+            <div class="hero-stat"><strong>₹15,000+</strong><span>Starting Package</span></div>
           </div>
 
           <div class="charm-row" aria-hidden="true">
@@ -62,18 +73,18 @@
           </div>
         </div>
 
-        <!-- Crazy Kinetic Floating Photo-Booth Collage (Replaces 3D Booth!) -->
+        <!-- Playful Kinetic Collage with Vintage Stamp & Heart/Star Confetti Burst (NO "Flash!") -->
         <div class="kinetic-stage" id="kineticStage">
-          <div class="kinetic-flash-burst" aria-hidden="true"></div>
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
           <div class="k-halo-ring" aria-hidden="true"></div>
           <div class="k-halo-ring inner" aria-hidden="true"></div>
           <span class="k-spark ks-1" aria-hidden="true">✦</span>
-          <span class="k-spark ks-2" aria-hidden="true">✧</span>
-          <span class="k-spark ks-3" aria-hidden="true">✦</span>
+          <span class="k-spark ks-2" aria-hidden="true">♡</span>
+          <span class="k-spark ks-3" aria-hidden="true">✧</span>
 
-          <button type="button" class="k-orbit-badge" id="heroFlashBtn" title="Click for a surprise flash shuffle!">
-            <b>Flash!</b>
-            <span>Tap Me</span>
+          <button type="button" class="k-stamp-seal" id="heroStampBtn" title="Tap for a playful confetti shuffle!">
+            <b>Strike a Pose</b>
+            <span>Tap to Pop ♡</span>
           </button>
 
           <div class="k-pol-card k-pol-left" data-parallax="-0.04">
@@ -93,32 +104,50 @@
             <span>Cheers!</span>
           </div>
 
-          <button type="button" class="k-flash-chip" id="heroShuffleBtn">✦ Snap &amp; Shuffle Poses</button>
+          <button type="button" class="k-shuffle-chip" id="heroShuffleBtn">✺ Shuffle the Strip</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 35MM FILM REEL MARQUEE ==================== -->
-    <div class="film-reel-band" aria-hidden="true">
-      <div class="film-reel-track" id="filmReelTrack">
-        <span class="film-item">Weddings <em>&amp;</em> Receptions</span><span class="film-sep"></span>
-        <span class="film-item">Haldi <em>&amp;</em> Sangeet</span><span class="film-sep"></span>
-        <span class="film-item">Cocktail <em>Parties</em></span><span class="film-sep"></span>
-        <span class="film-item">Birthday <em>Parties</em></span><span class="film-sep"></span>
-        <span class="film-item">Anniversary <em>Nights</em></span><span class="film-sep"></span>
-        <span class="film-item">Corporate <em>Events</em></span><span class="film-sep"></span>
-        <span class="film-item">House <em>Parties</em></span><span class="film-sep"></span>
-        <span class="film-item">Weddings <em>&amp;</em> Receptions</span><span class="film-sep"></span>
-        <span class="film-item">Haldi <em>&amp;</em> Sangeet</span><span class="film-sep"></span>
-        <span class="film-item">Cocktail <em>Parties</em></span>
+    <!-- ==================== CONTINUOUSLY MOVING RIGHT → LEFT EVENT MARQUEE ==================== -->
+    <div class="marquee-band" aria-label="Events we celebrate">
+      <div class="marquee-viewport">
+        <!-- Seamless Pair 1 -->
+        <div class="marquee-group">
+          <span class="event-scene-pill"><span class="ev-ico">💍</span> Wedding : <em>The Big Day</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">✨</span> Reception : <em>The Grand Evening</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🌼</span> Haldi → <em>Haldi Madness</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🪩</span> Sangeet Night : <em>Let’s Nacho</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🍸</span> Cocktail <em>&amp; Cheers</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🎂</span> <em>Birthday</em> Bash</span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">💌</span> Anniversary : <em>Love Rewind</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🥂</span> Corporate <em>Gala</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🌙</span> House Party : <em>Unfiltered Nights</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🎀</span> Other → <em>The Wildcard</em></span><span class="marquee-star">♡</span>
+        </div>
+        <!-- Seamless Pair 2 (exact clone for infinite seamless RTL loop) -->
+        <div class="marquee-group" aria-hidden="true">
+          <span class="event-scene-pill"><span class="ev-ico">💍</span> Wedding : <em>The Big Day</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">✨</span> Reception : <em>The Grand Evening</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🌼</span> Haldi → <em>Haldi Madness</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🪩</span> Sangeet Night : <em>Let’s Nacho</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🍸</span> Cocktail <em>&amp; Cheers</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🎂</span> <em>Birthday</em> Bash</span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">💌</span> Anniversary : <em>Love Rewind</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🥂</span> Corporate <em>Gala</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🌙</span> House Party : <em>Unfiltered Nights</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🎀</span> Other → <em>The Wildcard</em></span><span class="marquee-star">♡</span>
+        </div>
       </div>
     </div>
 
-    <!-- ==================== WATCH IT DEVELOP (Scroll-Driven!) ==================== -->
+    <!-- ==================== WATCH IT DEVELOP (Scroll-Driven + Cute Elements) ==================== -->
     <section class="section section-dark" id="how-it-works">
       <svg class="scroll-dial" data-rotate="0.22" style="top:3rem; right:-32px;" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <circle cx="60" cy="60" r="52" stroke-dasharray="4 6"/><circle cx="60" cy="60" r="40"/><polygon points="60,26 89,43 89,77 60,94 31,77 31,43"/>
       </svg>
+      <span class="section-charm" style="top:18%; left:4%; font-size:1.5rem;" aria-hidden="true">✦</span>
+      <span class="section-charm" style="bottom:14%; right:5%; font-size:1.6rem; animation-delay:1.2s;" aria-hidden="true">♡</span>
 
       <div class="container">
         <div class="section-head reveal">
@@ -141,7 +170,7 @@
           </div>
 
           <div class="develop-steps">
-            <article class="dev-step-card is-active" data-dev-step="0"><span class="dev-step-num">01</span><h3>Tap the Touchscreen Display</h3><p>Gather your group, glance at the live screen, and tap <strong>Start</strong> — simple, intuitive, and instant.</p></article>
+            <article class="dev-step-card is-active" data-dev-step="0"><span class="dev-step-num">01</span><h3>Tap the Touchscreen Display</h3><p>Gather your group, glance at the live screen, and tap <strong>Start</strong> — simple, cute, and instant.</p></article>
             <article class="dev-step-card" data-dev-step="1"><span class="dev-step-num">02</span><h3>Timer Before Every Shot</h3><p>A crisp <strong>3 · 2 · 1 · Flash!</strong> timer runs before all 3 photos, giving you time to swap poses between clicks.</p></article>
             <article class="dev-step-card" data-dev-step="2"><span class="dev-step-num">03</span><h3>Instant Glossy Print</h3><p>Our built-in printer places your shots into your custom event layout and feeds out a dry, smudge-free print in seconds.</p></article>
             <article class="dev-step-card" data-dev-step="3"><span class="dev-step-num">04</span><h3>Take Home Forever</h3><p>Walk straight back to the celebration with a tangible keepsake stamped with <strong>your event name</strong>.</p></article>
@@ -150,25 +179,33 @@
       </div>
     </section>
 
+    <!-- Scalloped Lace Divider -->
+    <div class="scallop-divider" style="background:var(--dark-bg);" aria-hidden="true">
+      <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><path d="M0,22 L0,10 Q25,0 50,10 T100,10 T150,10 T200,10 T250,10 T300,10 T350,10 T400,10 T450,10 T500,10 T550,10 T600,10 T650,10 T700,10 T750,10 T800,10 T850,10 T900,10 T950,10 T1000,10 T1050,10 T1100,10 T1150,10 T1200,10 L1200,22 Z" fill="var(--ivory)"/></svg>
+    </div>
+
     <!-- ==================== EXPLORE PAGES DIRECTORY ==================== -->
-    <section class="section section-ivory section-hover-sheen">
+    <section class="section section-ivory">
+      <span class="section-charm" style="top:12%; right:4%; font-size:1.4rem;" aria-hidden="true">✺</span>
+      <span class="section-charm" style="bottom:14%; left:3%; font-size:1.35rem; animation-delay:0.8s;" aria-hidden="true">💌</span>
+
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow eyebrow-center">Everything Cleanly Organised</div>
           <h2 class="display-heading">Explore every <span class="accent-italic">corner</span> of OTS.</h2>
-          <p class="lead">Dedicated pages built for effortless browsing — jump straight to what you need.</p>
+          <p class="lead">Every box, menu, and page is designed to feel effortless on <em>both phone &amp; desktop</em>.</p>
         </div>
 
         <div class="hub-grid">
-          <a href="studio.html" class="hub-card reveal"><div><span class="hub-card-num">01</span><h3>Demo / Studio</h3><p>Try your camera, upload photos, or load demo shots across all 15 layouts &amp; filters (preview only).</p></div><span class="hub-card-link">Try Studio <span>→</span></span></a>
-          <a href="layouts.html" class="hub-card reveal d1"><div><span class="hub-card-num">02</span><h3>Layouts</h3><p>Clean dropdown browser for Strips &amp; 1-, 2-, 3-, 4-Pose frames — hover any box to see live demo photos!</p></div><span class="hub-card-link">See Frames <span>→</span></span></a>
-          <a href="packages.html" class="hub-card reveal d2"><div><span class="hub-card-num">03</span><h3>Packages</h3><p>3 ascending 4-hour packages with optional extra time and a clear backdrop note.</p></div><span class="hub-card-link">View Packages <span>→</span></span></a>
-          <a href="booking.html" class="hub-card reveal d3"><div><span class="hub-card-num">04</span><h3>Booking</h3><p>Quick 4-step planner with custom event type &amp; guest count, sent right to WhatsApp or Email.</p></div><span class="hub-card-link">Book Now <span>→</span></span></a>
+          <a href="studio.html" class="hub-card fancy-box reveal"><div><span class="hub-card-num">01</span><h3>Studio</h3><p>Try demo photos, webcam, or uploads across all 15 layouts &amp; filters (preview only).</p></div><span class="hub-card-link">Try Studio <span>→</span></span></a>
+          <a href="layouts.html" class="hub-card fancy-box reveal d1"><div><span class="hub-card-num">02</span><h3>Layouts</h3><p>Dropdown browser for Strips &amp; 1-, 2-, 3-, 4-Pose frames — tap or hover to reveal photos!</p></div><span class="hub-card-link">See Frames <span>→</span></span></a>
+          <a href="packages.html" class="hub-card fancy-box reveal d2"><div><span class="hub-card-num">03</span><h3>Packages</h3><p>4 discounted 4-hour packages starting at ₹15,000, plus optional extra time.</p></div><span class="hub-card-link">View Packages <span>→</span></span></a>
+          <a href="booking.html" class="hub-card fancy-box reveal d3"><div><span class="hub-card-num">04</span><h3>Booking</h3><p>4-step guided booking with agreement checkbox &amp; instant confirmation right here.</p></div><span class="hub-card-link">Start Booking <span>→</span></span></a>
         </div>
 
-        <div class="charm-row" aria-hidden="true" style="margin-top:2.8rem;">
+        <div class="charm-row" aria-hidden="true" style="margin-top:2.6rem;">
           <span class="charm-twinkle">✦</span>
-          <span style="font-family:var(--font-script);font-size:1.15rem;color:var(--accent);">Try the Colors ▾ &amp; Intro ▾ menus up top!</span>
+          <span style="font-family:var(--font-script);font-size:1.15rem;color:var(--accent);">Try the Colors ▾ &amp; CTA ▾ pickers up top!</span>
           <span class="charm-twinkle">✦</span>
         </div>
       </div>
@@ -189,7 +226,7 @@
         </div>
 
         <div style="text-align:center; margin-top:3rem;">
-          <a href="booking.html" class="btn btn-primary">Plan Your Event With OTS <span class="btn-arrow">→</span></a>
+          <a href="booking.html" class="btn btn-primary" data-cta-target><span class="cta-text">Save My Date</span> <span class="btn-arrow">→</span></a>
         </div>
       </div>
     </section>
@@ -199,43 +236,54 @@
 
   <script src="shared.js"></script>
   <script>
-    /* Ensure pre-cloak overlay is removed immediately after shared.js injects intro */
-    (function () {
-      var bg = document.getElementById('otsPreCloakBg');
-      if (bg) bg.remove();
-    })();
+    (function () { var bg = document.getElementById('otsPreCloakBg'); if (bg) bg.remove(); })();
 
-    /* Crazy Kinetic Hero Flash & Pose Shuffle */
+    /* Playful Postage Stamp & Confetti Shuffle (NO harsh flash!) */
     (function () {
       const photos = [
         'assets/pose-couple.jpg', 'assets/pose-friends.jpg', 'assets/pose-celebration.jpg',
         'assets/pose-wink.jpg', 'assets/pose-birthday.jpg', 'assets/pose-solo.jpg',
       ];
       const stage = document.getElementById('kineticStage');
-      function flashShuffle() {
-        if (!stage) return;
-        stage.classList.remove('is-flashing');
-        void stage.offsetWidth;
-        stage.classList.add('is-flashing');
+      const confLayer = document.getElementById('confettiLayer');
+      const icons = ['✦', '♡', '✺', '✧', '🎀', '♡'];
+      const cols = ['var(--accent)', 'var(--metal)', '#e66c85', '#f3b7c2', 'var(--accent-deep)'];
+
+      function popConfettiAndShuffle() {
         const pick = [...photos].sort(() => Math.random() - 0.5);
         document.getElementById('hStrip1').src = pick[0];
         document.getElementById('hStrip2').src = pick[1];
         document.getElementById('hStrip3').src = pick[2];
         document.getElementById('heroPolLeft').src = pick[3];
         document.getElementById('heroPolRight').src = pick[4];
-      }
-      document.getElementById('heroFlashBtn').addEventListener('click', flashShuffle);
-      document.getElementById('heroShuffleBtn').addEventListener('click', flashShuffle);
 
-      /* Cursor tilt on kinetic collage */
-      if (stage && window.matchMedia('(hover: hover)').matches) {
-        stage.addEventListener('mousemove', (e) => {
+        if (!confLayer) return;
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('span');
+          el.className = 'confetti-bit';
+          el.textContent = icons[i % icons.length];
+          el.style.color = cols[i % cols.length];
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+          const dist = 110 + Math.random() * 145;
+          el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+          confLayer.appendChild(el);
+          setTimeout(() => el.remove(), 980);
+        }
+      }
+
+      document.getElementById('heroStampBtn').addEventListener('click', popConfettiAndShuffle);
+      document.getElementById('heroShuffleBtn').addEventListener('click', popConfettiAndShuffle);
+
+      if (stage) {
+        stage.addEventListener('pointermove', (e) => {
           const r = stage.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - 0.5;
           const y = (e.clientY - r.top) / r.height - 0.5;
           document.getElementById('heroStripCenter').style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg) rotate(-1deg) scale(1.04)`;
         });
-        stage.addEventListener('mouseleave', () => {
+        stage.addEventListener('pointerleave', () => {
           document.getElementById('heroStripCenter').style.transform = '';
         });
       }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Layouts — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Explore all 15 OTS PhotoBooths print layouts cleanly via our category dropdown. Hover any frame or numbered slot to preview demo photos!" />
+  <meta name="description" content="Explore all 15 OTS PhotoBooths print layouts cleanly via our category dropdown. Hover or tap any frame or numbered slot to preview demo photos!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,17 +18,19 @@
   <main>
     <section class="page-hero page-hero-ivory">
       <div class="container">
-        <div class="eyebrow eyebrow-center">All 15 Curated Templates</div>
-        <h1 class="display-heading">
-          Pick your <span class="accent-script">signature</span> <span class="accent-italic">frame.</span>
-        </h1>
-        <p class="lead">Choose any category from the dropdown below — and <em>hover over any frame</em> (or numbered box) to watch real demo photos appear inside!</p>
+        <div class="cute-doodle-badge">✺ Hover or Tap Any Frame to Preview</div>
+        <h1 class="display-heading">Pick your <span class="accent-script">signature</span> <span class="accent-italic">frame.</span></h1>
+        <p class="lead">Choose any category from the dropdown below — hover (on PC) or <em>tap any numbered box</em> (on mobile) to reveal real demo photos inside!</p>
       </div>
     </section>
 
+    <div class="scallop-divider" style="background:var(--parchment);" aria-hidden="true">
+      <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><path d="M0,22 L0,10 Q25,0 50,10 T100,10 T150,10 T200,10 T250,10 T300,10 T350,10 T400,10 T450,10 T500,10 T550,10 T600,10 T650,10 T700,10 T750,10 T800,10 T850,10 T900,10 T950,10 T1000,10 T1050,10 T1100,10 T1150,10 T1200,10 L1200,22 Z" fill="var(--ivory)"/></svg>
+    </div>
+
     <section class="section section-ivory" style="padding-top:3rem;">
       <div class="container">
-        <div class="layouts-control-bar reveal">
+        <div class="layouts-control-bar fancy-box reveal">
           <div class="dropdown-field">
             <label for="categoryDropdown">Select Layout Category</label>
             <div class="styled-select-wrap">
@@ -44,7 +46,7 @@
           </div>
 
           <div class="view-mode-switch" role="group" aria-label="Preview mode">
-            <button type="button" class="mode-btn is-active" id="modeBlueprintBtn">Blueprint (Hover)</button>
+            <button type="button" class="mode-btn is-active" id="modeBlueprintBtn">Blueprint (Hover/Tap)</button>
             <button type="button" class="mode-btn" id="modePhotoBtn">All Photos</button>
           </div>
         </div>
@@ -59,7 +61,7 @@
         <div class="charm-row" aria-hidden="true" style="margin-top:2.8rem;">
           <span class="charm-twinkle">✦</span>
           <span style="font-family:var(--font-italic);font-style:italic;font-size:1.05rem;color:var(--ink-muted);">Every frame displays your custom event name &amp; date!</span>
-          <span class="charm-twinkle">✦</span>
+          <span class="charm-bob">♡</span>
         </div>
       </div>
     </section>
@@ -67,7 +69,7 @@
 
   <!-- Lightbox Modal -->
   <div class="modal-backdrop" id="layoutModal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal-card">
+    <div class="modal-card fancy-box">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
       <div class="modal-preview-box" id="modalPreviewBox"></div>
       <div>
@@ -83,7 +85,7 @@
         </ul>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
           <a href="studio.html" id="modalStudioLink" class="btn btn-primary btn-sm">Try in Studio <span class="btn-arrow">→</span></a>
-          <a href="booking.html" id="modalBookLink" class="btn btn-outline btn-sm">Book This Frame</a>
+          <a href="booking.html" id="modalBookLink" class="btn btn-outline btn-sm">Select Frame</a>
         </div>
       </div>
     </div>
@@ -112,24 +114,42 @@
         const list = currentCat === 'all' ? OTS_LAYOUTS : OTS_LAYOUTS.filter((l) => l.category === currentCat);
         grid.className = 'layouts-grid' + (list.length === 2 ? ' count-2' : list.length === 3 ? ' count-3' : list.length === 4 ? ' count-4' : '');
         grid.innerHTML = list.map((l) => `
-          <article class="layout-card" data-id="${l.id}" tabindex="0">
+          <article class="layout-card fancy-box" data-id="${l.id}" tabindex="0">
             <div class="layout-card-head">
               <div><span class="layout-code">Layout ${l.code}</span><h3 class="layout-card-title">${l.name}</h3></div>
               <span class="layout-size-tag">${l.size}</span>
             </div>
             <div class="layout-preview-stage">
               ${renderPrintFrameHTML(l, viewMode, 1)}
-              ${viewMode === 'blueprint' ? '<span class="hover-hint-pill">Hover to preview ✦</span>' : ''}
+              ${viewMode === 'blueprint' ? '<span class="hover-hint-pill">Hover / Tap ✦</span>' : ''}
             </div>
             <div class="layout-card-foot">
               <span class="layout-poses-info">${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} • ${l.orientation}</span>
-              <span class="layout-pick-link">Preview →</span>
+              <button type="button" class="layout-pick-link" data-open-modal="${l.id}">Preview →</button>
             </div>
           </article>
         `).join('');
 
+        /* Full Desktop + Mobile Hover Parity:
+           - Desktop hover reveals photos immediately via CSS :hover.
+           - On touch devices, tapping a card toggles .is-touched to reveal its photos!
+           - Clicking "Preview →" (or tapping an already-revealed card) opens the full modal! */
+        const isTouch = window.matchMedia('(hover: none)').matches;
         grid.querySelectorAll('.layout-card').forEach((card) => {
-          card.addEventListener('click', () => openModal(card.dataset.id));
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-open-modal]')) {
+              e.stopPropagation();
+              openModal(card.dataset.id);
+              return;
+            }
+            if (isTouch && viewMode === 'blueprint' && !card.classList.contains('is-touched')) {
+              grid.querySelectorAll('.layout-card.is-touched').forEach((o) => o.classList.remove('is-touched'));
+              card.classList.add('is-touched');
+              window.otsToast('Tap Preview → or tap again for details!');
+              return;
+            }
+            openModal(card.dataset.id);
+          });
           card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card.dataset.id); } });
         });
       }
