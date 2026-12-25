@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Layouts Catalogue — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Browse all 15 official OTS PhotoBooths print layouts cleanly via our category dropdown menu: 2×6 Strips and 1-, 2-, 3- & 4-Pose 4×6 Frames." />
+  <title>Layouts — OTS PhotoBooths Mumbai</title>
+  <meta name="description" content="Explore all 15 OTS PhotoBooths print layouts cleanly via our category dropdown. Hover any frame or numbered slot to preview demo photos!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ots_theme') || 'velvet');</script>
 </head>
 <body data-page="layouts">
   <div id="siteHeaderSlot"></div>
@@ -17,53 +18,48 @@
   <main>
     <section class="page-hero page-hero-ivory">
       <div class="container">
-        <div class="eyebrow eyebrow-center">Official OTS Catalogue • All 15 Templates</div>
+        <div class="eyebrow eyebrow-center">All 15 Curated Templates</div>
         <h1 class="display-heading">
           Pick your <span class="accent-script">signature</span> <span class="accent-italic">frame.</span>
         </h1>
-        <p class="lead">Zero clutter — choose any exact category from the dropdown menu below to compare clean blueprint diagrams or real studio photos.</p>
+        <p class="lead">Choose any category from the dropdown below — and <em>hover over any frame</em> (or numbered box) to watch real demo photos appear inside!</p>
       </div>
     </section>
 
     <section class="section section-ivory" style="padding-top:3rem;">
       <div class="container">
-        <!-- Clean Dropdown Category Bar -->
         <div class="layouts-control-bar reveal">
           <div class="dropdown-field">
-            <label for="categoryDropdown">Select Catalogue Category</label>
+            <label for="categoryDropdown">Select Layout Category</label>
             <div class="styled-select-wrap">
-              <select id="categoryDropdown" class="styled-select" aria-label="Filter layouts by catalogue category">
+              <select id="categoryDropdown" class="styled-select" aria-label="Filter layouts by category">
                 <option value="strips">Category 01 — 2×6 Photo Strips (3 Layouts)</option>
                 <option value="1-pose">Category 02 · Sec 01 — 1-Pose Frames (2 Layouts)</option>
                 <option value="2-pose">Category 02 · Sec 02 — 2-Pose Frames (3 Layouts)</option>
                 <option value="3-pose">Category 02 · Sec 03 — 3-Pose Frames (4 Layouts)</option>
                 <option value="4-pose">Category 02 · Sec 04 — 4-Pose Frames (3 Layouts)</option>
-                <option value="all">View All 15 Catalogue Layouts</option>
+                <option value="all">View All 15 Layouts</option>
               </select>
             </div>
           </div>
 
           <div class="view-mode-switch" role="group" aria-label="Preview mode">
-            <button type="button" class="mode-btn is-active" id="modeBlueprintBtn">Blueprint</button>
-            <button type="button" class="mode-btn" id="modePhotoBtn">With Photos</button>
+            <button type="button" class="mode-btn is-active" id="modeBlueprintBtn">Blueprint (Hover)</button>
+            <button type="button" class="mode-btn" id="modePhotoBtn">All Photos</button>
           </div>
         </div>
 
-        <!-- Active Category Summary -->
         <div class="cat-summary-banner">
           <h2 id="catTitle">Category 01: 2×6 Strips</h2>
           <span id="catSubtitle">Classic pocket-sized keepsakes • 3 iconic strip styles</span>
         </div>
 
-        <!-- Clean, Focused Grid (Only Selected Category Shown!) -->
         <div class="layouts-grid count-3" id="layoutsGrid" aria-live="polite"></div>
 
-        <!-- PDF Reference Bar -->
-        <div class="catalogue-pdf-bar reveal">
-          <p><strong>Need the printable PDF?</strong> Open or share all 5 pages of the official OTS PhotoBooths Layout Catalogue.</p>
-          <a href="assets/OTS_PhotoBooths_Layout_Catalogue.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-            Open Catalogue PDF <span class="btn-arrow btn-arrow-up">↗</span>
-          </a>
+        <div class="charm-row" aria-hidden="true" style="margin-top:2.8rem;">
+          <span class="charm-twinkle">✦</span>
+          <span style="font-family:var(--font-italic);font-style:italic;font-size:1.05rem;color:var(--ink-muted);">Every frame displays your custom event name &amp; date!</span>
+          <span class="charm-twinkle">✦</span>
         </div>
       </div>
     </section>
@@ -76,13 +72,13 @@
       <div class="modal-preview-box" id="modalPreviewBox"></div>
       <div>
         <span class="layout-code" id="modalCode"></span>
-        <h3 id="modalTitle" style="font-family:var(--font-serif);font-size:1.65rem;color:var(--burgundy);margin:0.3rem 0 0.65rem;"></h3>
+        <h3 id="modalTitle" style="font-family:var(--font-serif);font-size:1.62rem;color:var(--accent);margin:0.3rem 0 0.6rem;"></h3>
         <p id="modalDesc" style="font-size:0.9rem;color:var(--ink-muted);line-height:1.6;"></p>
         <ul class="modal-specs">
           <li><span>Print Size</span><strong id="modalSize"></strong></li>
           <li><span>Photos</span><strong id="modalPoses"></strong></li>
           <li><span>Orientation</span><strong id="modalOrient"></strong></li>
-          <li><span>OTS Mark</span><strong id="modalBrand"></strong></li>
+          <li><span>Event Name Slot</span><strong id="modalBrand"></strong></li>
           <li><span>Ideal For</span><strong id="modalIdeal"></strong></li>
         </ul>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
@@ -121,7 +117,10 @@
               <div><span class="layout-code">Layout ${l.code}</span><h3 class="layout-card-title">${l.name}</h3></div>
               <span class="layout-size-tag">${l.size}</span>
             </div>
-            <div class="layout-preview-stage">${renderPrintFrameHTML(l, viewMode, 1)}</div>
+            <div class="layout-preview-stage">
+              ${renderPrintFrameHTML(l, viewMode, 1)}
+              ${viewMode === 'blueprint' ? '<span class="hover-hint-pill">Hover to preview ✦</span>' : ''}
+            </div>
             <div class="layout-card-foot">
               <span class="layout-poses-info">${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} • ${l.orientation}</span>
               <span class="layout-pick-link">Preview →</span>
@@ -139,7 +138,7 @@
         const l = OTS_LAYOUTS.find((x) => x.id === id);
         if (!l) return;
         const cat = LAYOUT_CATEGORIES.find((c) => c.id === l.category);
-        document.getElementById('modalPreviewBox').innerHTML = renderPrintFrameHTML(l, viewMode, 1.08);
+        document.getElementById('modalPreviewBox').innerHTML = renderPrintFrameHTML(l, 'photo', 1.08);
         document.getElementById('modalCode').textContent = `${cat ? cat.label : l.category} • Layout ${l.code}`;
         document.getElementById('modalTitle').textContent = l.name;
         document.getElementById('modalDesc').textContent = l.description;

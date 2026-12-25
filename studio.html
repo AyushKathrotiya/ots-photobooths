@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demo / Studio — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Step inside the virtual OTS PhotoBooths Studio. Try demo photos or your own camera, choose any of our 15 layouts from the dropdown menu, apply filters, and download your keepsake print." />
+  <meta name="description" content="Preview the OTS PhotoBooths experience in your browser — use demo photos, your webcam, or uploads across all 15 layouts with filters and custom frame colours." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ots_theme') || 'velvet');</script>
 </head>
 <body data-page="studio">
   <div id="siteHeaderSlot"></div>
@@ -17,48 +18,35 @@
   <main>
     <section class="page-hero page-hero-ivory">
       <div class="container">
-        <div class="eyebrow eyebrow-center">Virtual Photo Booth Experience</div>
-        <h1 class="display-heading">
-          Step behind <span class="accent-script">the curtain</span>.
-        </h1>
-        <p class="lead">Test how OTS works right inside your browser — use your camera, upload photos, or click <em>Try Demo Photos</em> to build and download a custom print.</p>
+        <div class="eyebrow eyebrow-center">Virtual Photo Booth Preview</div>
+        <h1 class="display-heading">Step behind <span class="accent-script">the curtain</span>.</h1>
+        <p class="lead">Experience how our booth works right here — pick any layout, try demo shots, switch filters &amp; preview <em>your event name</em> live.</p>
       </div>
     </section>
 
     <section class="section section-ivory" style="padding-top:3rem;">
       <div class="container studio-workspace">
-        <!-- Left Capture & Controls -->
         <div class="studio-stage-card">
           <div class="studio-camera-box" id="studioCamBox">
             <img src="assets/pose-couple.jpg" alt="Studio preview" class="studio-live-img" id="studioLiveImg" />
             <video id="studioVideo" autoplay playsinline muted></video>
             <div class="studio-flash-layer"></div>
-            <div class="studio-countdown-layer" id="studioCd">
-              <span id="studioCdNum">3</span>
-              <small id="studioCdTip">Pose 1</small>
-            </div>
+            <div class="studio-countdown-layer" id="studioCd"><span id="studioCdNum">3</span><small id="studioCdTip">Pose 1</small></div>
           </div>
 
           <div class="studio-action-bar">
             <button type="button" class="btn btn-primary btn-sm" id="btnSnapRun">Start Timed Session <span class="btn-arrow">→</span></button>
             <button type="button" class="btn btn-outline btn-sm" id="btnTryDemo">Try Demo Photos</button>
             <button type="button" class="btn btn-outline btn-sm" id="btnCamToggle">Start Camera</button>
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-              Upload Photos
-              <input type="file" id="inpUpload" accept="image/*" multiple hidden />
-            </label>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">Upload Photos<input type="file" id="inpUpload" accept="image/*" multiple hidden /></label>
           </div>
 
           <div class="studio-controls-grid">
-            <!-- Layout Dropdown Menu (All 15 Exact Catalogue Layouts!) -->
             <div class="dropdown-field" style="max-width:none;">
-              <label for="studioLayoutSelect">Print Layout (All 15 Catalogue Frames)</label>
-              <div class="styled-select-wrap">
-                <select id="studioLayoutSelect" class="styled-select"></select>
-              </div>
+              <label for="studioLayoutSelect">Print Layout (All 15 Frames)</label>
+              <div class="styled-select-wrap"><select id="studioLayoutSelect" class="styled-select"></select></div>
             </div>
 
-            <!-- Timer Interval -->
             <div>
               <span class="ctrl-row-label">Countdown Timer Between Shots</span>
               <div class="chip-row" id="timerChips">
@@ -68,7 +56,6 @@
               </div>
             </div>
 
-            <!-- Photo Filters -->
             <div>
               <span class="ctrl-row-label">Photo Filter</span>
               <div class="chip-row" id="filterChips">
@@ -81,44 +68,45 @@
               </div>
             </div>
 
-            <!-- Frame Color Swatches -->
             <div>
-              <span class="ctrl-row-label">Frame Paper Color</span>
+              <span class="ctrl-row-label">Frame Paper Colour</span>
               <div class="swatch-row" id="swatchRow">
                 <button type="button" class="swatch-btn is-active" data-color="#fffdf9" style="background:#fffdf9;" title="Warm Ivory"></button>
-                <button type="button" class="swatch-btn" data-color="#f5ecd9" style="background:#f5ecd9;" title="Vintage Parchment"></button>
+                <button type="button" class="swatch-btn" data-color="#f5ecd9" style="background:#f5ecd9;" title="Parchment"></button>
                 <button type="button" class="swatch-btn" data-color="#7A1624" style="background:#7A1624;" title="Velvet Burgundy"></button>
                 <button type="button" class="swatch-btn" data-color="#2B080E" style="background:#2B080E;" title="Deep Wine"></button>
-                <button type="button" class="swatch-btn" data-color="#6C2D18" style="background:#6C2D18;" title="Mahogany"></button>
+                <button type="button" class="swatch-btn" data-color="#365947" style="background:#365947;" title="Sage Green"></button>
                 <button type="button" class="swatch-btn" data-color="#191616" style="background:#191616;" title="Midnight Black"></button>
-                <input type="color" id="customFrameColor" value="#fffdf9" title="Custom frame color" style="width:30px;height:30px;border:none;border-radius:50%;cursor:pointer;background:none;" />
+                <input type="color" id="customFrameColor" value="#fffdf9" title="Custom frame colour" style="width:30px;height:30px;border:none;border-radius:50%;cursor:pointer;background:none;" />
               </div>
             </div>
 
-            <!-- Custom Footer Caption -->
             <div class="form-group">
-              <label for="studioCaption">Custom Event Label (Optional)</label>
-              <input type="text" id="studioCaption" value="OTS • MUMBAI" maxlength="28" placeholder="e.g. AANYA &amp; KABIR • 2026" />
+              <label for="studioCaption">Your Event Name / Date</label>
+              <input type="text" id="studioCaption" value="Your Event Name" maxlength="26" placeholder="e.g. Aanya &amp; Kabir • 2026" />
             </div>
+          </div>
+
+          <div class="charm-row" aria-hidden="true">
+            <span class="charm-twinkle">✦</span>
+            <span class="charm-bob">♡</span>
+            <span class="charm-spin">✺</span>
           </div>
         </div>
 
-        <!-- Right Sticky Live Canvas Export -->
+        <!-- Right Sticky Live Preview (Preview ONLY — No PNG Download!) -->
         <div class="studio-preview-panel">
           <div style="text-align:center;">
-            <span class="eyebrow eyebrow-dark eyebrow-center" style="margin-bottom:0.35rem;">Live Print Preview</span>
+            <span class="eyebrow eyebrow-dark eyebrow-center" style="margin-bottom:0.35rem;">Live Frame Preview</span>
             <p id="studioLayoutMeta" style="font-size:0.84rem;color:var(--ink-dark-muted);">2×6″ Strip • 3 Poses</p>
           </div>
 
-          <div class="studio-canvas-wrap">
-            <canvas id="studioExportCanvas" width="420" height="1060"></canvas>
+          <div class="studio-canvas-wrap" oncontextmenu="return false;">
+            <canvas id="studioExportCanvas" width="420" height="1060" oncontextmenu="return false;"></canvas>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;">
-            <button type="button" class="btn btn-gold btn-sm" id="btnDownloadPng">Download PNG <span class="btn-arrow">↓</span></button>
-            <button type="button" class="btn btn-outline-light btn-sm" id="btnPrintStrip">Print</button>
-            <a href="booking.html" id="studioBookBtn" class="btn btn-ivory btn-sm">Book This Frame <span class="btn-arrow">→</span></a>
-          </div>
+          <a href="booking.html" id="studioBookBtn" class="btn btn-gold btn-sm">Book This Frame <span class="btn-arrow">→</span></a>
+          <p class="preview-only-note">Interactive preview only — high-resolution prints are produced live at your event.</p>
         </div>
       </div>
     </section>
@@ -151,15 +139,13 @@
       let busy = false;
       let capturedSrcs = [...SAMPLE_PHOTOS];
 
-      /* Populate grouped <optgroup> dropdown with all 15 exact layouts */
       const cats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
       sel.innerHTML = cats.map((cat) => {
         const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
         return `<optgroup label="${cat.catalogueTitle}">${items.map((l) => `<option value="${l.id}">${l.name} (${l.size} · ${l.poses}P)</option>`).join('')}</optgroup>`;
       }).join('');
 
-      const params = new URLSearchParams(window.location.search);
-      const qLayout = params.get('layout');
+      const qLayout = new URLSearchParams(window.location.search).get('layout');
       if (qLayout && OTS_LAYOUTS.some((l) => l.id === qLayout)) {
         sel.value = qLayout;
         currentLayout = OTS_LAYOUTS.find((l) => l.id === qLayout);
@@ -167,275 +153,114 @@
 
       function isDark(hex) {
         const c = hex.replace('#', '');
-        const r = parseInt(c.slice(0, 2), 16);
-        const g = parseInt(c.slice(2, 4), 16);
-        const b = parseInt(c.slice(4, 6), 16);
-        return (0.299 * r + 0.587 * g + 0.114 * b) < 130;
+        return (0.299 * parseInt(c.slice(0,2),16) + 0.587 * parseInt(c.slice(2,4),16) + 0.114 * parseInt(c.slice(4,6),16)) < 130;
       }
 
       function loadImage(src) {
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = () => resolve(img);
-          img.onerror = () => resolve(null);
-          img.src = src;
-        });
+        return new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
       }
 
       function drawCover(img, x, y, w, h) {
         if (!img) return;
-        const ir = img.width / img.height;
-        const tr = w / h;
+        const ir = img.width / img.height, tr = w / h;
         let sx = 0, sy = 0, sw = img.width, sh = img.height;
         if (ir > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; }
         else { sh = img.width / tr; sy = (img.height - sh) * 0.2; }
-        ctx.save();
-        ctx.filter = currentFilter;
-        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-        ctx.restore();
+        ctx.save(); ctx.filter = currentFilter; ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h); ctx.restore();
       }
 
-      /* Compute crisp canvas coordinates matching every exact layout in OTS PDF Catalogue */
-      function getGeometry(id) {
-        const pad = 26, g = 18;
-        if (id === 'strip-3-vertical') return { W: 360, H: 960, rects: [
-          { t: 'p', x: pad, y: pad, w: 308, h: 252 },
-          { t: 'p', x: pad, y: pad + 270, w: 308, h: 252 },
-          { t: 'p', x: pad, y: pad + 540, w: 308, h: 252 },
-          { t: 'o', x: pad, y: pad + 810, w: 308, h: 98 },
-        ]};
-        if (id === 'strip-4-vertical') return { W: 360, H: 1020, rects: [
-          { t: 'p', x: pad, y: pad, w: 308, h: 204 },
-          { t: 'p', x: pad, y: pad + 220, w: 308, h: 204 },
-          { t: 'p', x: pad, y: pad + 440, w: 308, h: 204 },
-          { t: 'p', x: pad, y: pad + 660, w: 308, h: 204 },
-          { t: 'o', x: pad, y: pad + 880, w: 308, h: 88 },
-        ]};
-        if (id === 'strip-2-horizontal') return { W: 900, H: 330, rects: [
-          { t: 'o', x: pad, y: pad, w: 200, h: 278 },
-          { t: 'p', x: pad + 218, y: pad, w: 306, h: 278 },
-          { t: 'p', x: pad + 542, y: pad, w: 306, h: 278 },
-        ]};
-        if (id === '1p-portrait') return { W: 600, H: 860, rects: [
-          { t: 'p', x: pad, y: pad, w: 548, h: 660 },
-          { t: 'o', x: pad, y: pad + 680, w: 548, h: 128 },
-        ]};
-        if (id === '1p-landscape') return { W: 860, H: 600, rects: [
-          { t: 'p', x: pad, y: pad, w: 808, h: 422 },
-          { t: 'o', x: pad, y: pad + 442, w: 808, h: 106 },
-        ]};
-        if (id === '2p-left-column') return { W: 860, H: 600, rects: [
-          { t: 'p', x: pad, y: pad, w: 430, h: 265 },
-          { t: 'p', x: pad, y: pad + 283, w: 430, h: 265 },
-          { t: 'o', x: pad + 450, y: pad, w: 358, h: 548 },
-        ]};
-        if (id === '2p-stacked-portrait') return { W: 600, H: 880, rects: [
-          { t: 'p', x: pad, y: pad, w: 548, h: 332 },
-          { t: 'p', x: pad, y: pad + 350, w: 548, h: 332 },
-          { t: 'o', x: pad, y: pad + 700, w: 548, h: 128 },
-        ]};
-        if (id === '2p-side-by-side') return { W: 860, H: 600, rects: [
-          { t: 'p', x: pad, y: pad, w: 395, h: 424 },
-          { t: 'p', x: pad + 413, y: pad, w: 395, h: 424 },
-          { t: 'o', x: pad, y: pad + 442, w: 808, h: 106 },
-        ]};
-        if (id.startsWith('3p-ots-pos-')) {
-          const otsPos = Number(id.slice(-1)) - 1;
-          const coords = [[pad, pad], [pad + 413, pad], [pad, pad + 283], [pad + 413, pad + 283]];
-          return { W: 860, H: 600, rects: coords.map(([x, y], i) => ({ t: i === otsPos ? 'o' : 'p', x, y, w: 395, h: 265 })) };
+      function getGeo(id) {
+        const p = 26;
+        if (id === 'strip-3-vertical') return { W: 360, H: 960, r: [{t:'p',x:p,y:p,w:308,h:252},{t:'p',x:p,y:p+270,w:308,h:252},{t:'p',x:p,y:p+540,w:308,h:252},{t:'e',x:p,y:p+810,w:308,h:98}]};
+        if (id === 'strip-4-vertical') return { W: 360, H: 1020, r: [{t:'p',x:p,y:p,w:308,h:204},{t:'p',x:p,y:p+220,w:308,h:204},{t:'p',x:p,y:p+440,w:308,h:204},{t:'p',x:p,y:p+660,w:308,h:204},{t:'e',x:p,y:p+880,w:308,h:88}]};
+        if (id === 'strip-2-horizontal') return { W: 900, H: 330, r: [{t:'e',x:p,y:p,w:200,h:278},{t:'p',x:p+218,y:p,w:306,h:278},{t:'p',x:p+542,y:p,w:306,h:278}]};
+        if (id === '1p-portrait') return { W: 600, H: 860, r: [{t:'p',x:p,y:p,w:548,h:660},{t:'e',x:p,y:p+680,w:548,h:128}]};
+        if (id === '1p-landscape') return { W: 860, H: 600, r: [{t:'p',x:p,y:p,w:808,h:422},{t:'e',x:p,y:p+442,w:808,h:106}]};
+        if (id === '2p-left-column') return { W: 860, H: 600, r: [{t:'p',x:p,y:p,w:430,h:265},{t:'p',x:p,y:p+283,w:430,h:265},{t:'e',x:p+450,y:p,w:358,h:548}]};
+        if (id === '2p-stacked-portrait') return { W: 600, H: 880, r: [{t:'p',x:p,y:p,w:548,h:332},{t:'p',x:p,y:p+350,w:548,h:332},{t:'e',x:p,y:p+700,w:548,h:128}]};
+        if (id === '2p-side-by-side') return { W: 860, H: 600, r: [{t:'p',x:p,y:p,w:395,h:424},{t:'p',x:p+413,y:p,w:395,h:424},{t:'e',x:p,y:p+442,w:808,h:106}]};
+        if (id.startsWith('3p-pos-')) {
+          const ePos = Number(id.slice(-1)) - 1;
+          const coords = [[p,p],[p+413,p],[p,p+283],[p+413,p+283]];
+          return { W: 860, H: 600, r: coords.map(([x,y],i) => ({t: i===ePos?'e':'p',x,y,w:395,h:265}))};
         }
-        if (id === '4p-feature-bottom') return { W: 860, H: 600, rects: [
-          { t: 'p', x: pad, y: pad, w: 395, h: 280 },
-          { t: 'o', x: pad + 413, y: pad, w: 395, h: 280 },
-          { t: 'p', x: pad, y: pad + 298, w: 257, h: 250 },
-          { t: 'p', x: pad + 275, y: pad + 298, w: 258, h: 250 },
-          { t: 'p', x: pad + 551, y: pad + 298, w: 257, h: 250 },
-        ]};
-        if (id === '4p-2x2-frame') return { W: 640, H: 760, rects: [
-          { t: 'p', x: pad, y: pad, w: 285, h: 282 },
-          { t: 'p', x: pad + 303, y: pad, w: 285, h: 282 },
-          { t: 'p', x: pad, y: pad + 300, w: 285, h: 282 },
-          { t: 'p', x: pad + 303, y: pad + 300, w: 285, h: 282 },
-          { t: 'o', x: pad, y: pad + 600, w: 588, h: 108 },
-        ]};
-        return { W: 860, H: 620, rects: [
-          { t: 'p', x: pad, y: pad, w: 395, h: 222 },
-          { t: 'p', x: pad + 413, y: pad, w: 395, h: 222 },
-          { t: 'p', x: pad, y: pad + 240, w: 395, h: 222 },
-          { t: 'p', x: pad + 413, y: pad + 240, w: 395, h: 222 },
-          { t: 'o', x: pad, y: pad + 480, w: 808, h: 88 },
-        ]};
+        if (id === '4p-feature-bottom') return { W: 860, H: 600, r: [{t:'p',x:p,y:p,w:395,h:280},{t:'e',x:p+413,y:p,w:395,h:280},{t:'p',x:p,y:p+298,w:257,h:250},{t:'p',x:p+275,y:p+298,w:258,h:250},{t:'p',x:p+551,y:p+298,w:257,h:250}]};
+        if (id === '4p-2x2-frame') return { W: 640, H: 760, r: [{t:'p',x:p,y:p,w:285,h:282},{t:'p',x:p+303,y:p,w:285,h:282},{t:'p',x:p,y:p+300,w:285,h:282},{t:'p',x:p+303,y:p+300,w:285,h:282},{t:'e',x:p,y:p+600,w:588,h:108}]};
+        return { W: 860, H: 620, r: [{t:'p',x:p,y:p,w:395,h:222},{t:'p',x:p+413,y:p,w:395,h:222},{t:'p',x:p,y:p+240,w:395,h:222},{t:'p',x:p+413,y:p+240,w:395,h:222},{t:'e',x:p,y:p+480,w:808,h:88}]};
       }
 
-      async function renderExportCanvas() {
-        const geo = getGeometry(currentLayout.id);
-        canvas.width = geo.W;
-        canvas.height = geo.H;
-        const darkBg = isDark(frameColor);
-        const borderCol = darkBg ? '#e5c878' : '#7a1624';
-        const textCol = darkBg ? '#f8eed8' : '#7a1624';
-        const subCol = darkBg ? '#e5c878' : '#a87d2e';
-
-        ctx.fillStyle = frameColor;
-        ctx.fillRect(0, 0, geo.W, geo.H);
-        ctx.strokeStyle = borderCol;
-        ctx.lineWidth = 6;
-        ctx.strokeRect(3, 3, geo.W - 6, geo.H - 6);
-
-        let pIdx = 0;
-        const cap = (captionInput.value || 'OTS • MUMBAI').trim();
-        for (const r of geo.rects) {
+      async function renderCanvas() {
+        const g = getGeo(currentLayout.id);
+        canvas.width = g.W; canvas.height = g.H;
+        const dark = isDark(frameColor);
+        const bc = dark ? '#e8ca7a' : '#7a1624';
+        ctx.fillStyle = frameColor; ctx.fillRect(0, 0, g.W, g.H);
+        ctx.strokeStyle = bc; ctx.lineWidth = 6; ctx.strokeRect(3, 3, g.W - 6, g.H - 6);
+        let pi = 0;
+        const cap = (captionInput.value || 'Your Event Name').trim();
+        for (const r of g.r) {
           if (r.t === 'p') {
-            const img = await loadImage(capturedSrcs[pIdx % capturedSrcs.length]);
-            drawCover(img, r.x, r.y, r.w, r.h);
-            ctx.strokeStyle = borderCol;
-            ctx.lineWidth = 3;
-            ctx.strokeRect(r.x, r.y, r.w, r.h);
-            pIdx++;
+            drawCover(await loadImage(capturedSrcs[pi % capturedSrcs.length]), r.x, r.y, r.w, r.h);
+            ctx.strokeStyle = bc; ctx.lineWidth = 3; ctx.strokeRect(r.x, r.y, r.w, r.h); pi++;
           } else {
-            ctx.strokeStyle = darkBg ? '#e5c878' : '#b88d38';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(r.x, r.y, r.w, r.h);
-            ctx.fillStyle = textCol;
-            ctx.textAlign = 'center';
-            ctx.font = `700 ${Math.min(44, Math.max(24, r.h * 0.32))}px "Playfair Display", Georgia, serif`;
-            ctx.fillText('OTS', r.x + r.w / 2, r.y + r.h / 2 - 2);
-            ctx.fillStyle = subCol;
-            ctx.font = `700 ${Math.min(15, Math.max(10, r.h * 0.11))}px "Plus Jakarta Sans", sans-serif`;
-            ctx.fillText(cap, r.x + r.w / 2, r.y + r.h / 2 + Math.min(24, r.h * 0.2));
+            ctx.strokeStyle = dark ? '#e8ca7a' : '#b88d38'; ctx.lineWidth = 3; ctx.strokeRect(r.x, r.y, r.w, r.h);
+            ctx.fillStyle = dark ? '#f8eed8' : '#7a1624'; ctx.textAlign = 'center';
+            ctx.font = `700 ${Math.min(34, Math.max(18, r.w * 0.085))}px "Dancing Script", Georgia, serif`;
+            ctx.fillText(cap, r.x + r.w / 2, r.y + r.h / 2 + 8);
           }
         }
+        // Subtle "PREVIEW ONLY" corner watermark so demo prints aren't ripped
+        ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = dark ? '#fff' : '#2a1216';
+        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText('PREVIEW ONLY', g.W - 14, g.H - 10); ctx.restore();
 
         metaEl.textContent = `${currentLayout.size} • ${currentLayout.poses} ${currentLayout.poses === 1 ? 'Pose' : 'Poses'} • ${currentLayout.orientation}`;
         bookBtn.href = `booking.html?layout=${encodeURIComponent(currentLayout.id)}`;
       }
 
-      sel.addEventListener('change', () => {
-        currentLayout = OTS_LAYOUTS.find((l) => l.id === sel.value) || OTS_LAYOUTS[0];
-        renderExportCanvas();
-      });
-
-      document.querySelectorAll('#timerChips .chip-btn').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#timerChips .chip-btn').forEach((x) => x.classList.remove('is-active'));
-          b.classList.add('is-active');
-          timerSec = Number(b.dataset.timer);
-        });
-      });
-
-      document.querySelectorAll('#filterChips .chip-btn').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#filterChips .chip-btn').forEach((x) => x.classList.remove('is-active'));
-          b.classList.add('is-active');
-          currentFilter = b.dataset.filter;
-          liveImg.style.filter = currentFilter;
-          video.style.filter = currentFilter;
-          renderExportCanvas();
-        });
-      });
-
-      document.querySelectorAll('#swatchRow .swatch-btn').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#swatchRow .swatch-btn').forEach((x) => x.classList.remove('is-active'));
-          b.classList.add('is-active');
-          frameColor = b.dataset.color;
-          renderExportCanvas();
-        });
-      });
-      document.getElementById('customFrameColor').addEventListener('input', (e) => {
-        frameColor = e.target.value;
-        renderExportCanvas();
-      });
-      captionInput.addEventListener('input', renderExportCanvas);
-
-      document.getElementById('btnTryDemo').addEventListener('click', () => {
-        capturedSrcs = [...SAMPLE_PHOTOS].sort(() => Math.random() - 0.5);
-        liveImg.src = capturedSrcs[0];
-        renderExportCanvas();
-        window.otsToast('Loaded fresh studio demo photos!');
-      });
-
+      sel.addEventListener('change', () => { currentLayout = OTS_LAYOUTS.find((l) => l.id === sel.value) || OTS_LAYOUTS[0]; renderCanvas(); });
+      document.querySelectorAll('#timerChips .chip-btn').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('#timerChips .chip-btn').forEach((x) => x.classList.remove('is-active')); b.classList.add('is-active'); timerSec = Number(b.dataset.timer);
+      }));
+      document.querySelectorAll('#filterChips .chip-btn').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('#filterChips .chip-btn').forEach((x) => x.classList.remove('is-active')); b.classList.add('is-active');
+        currentFilter = b.dataset.filter; liveImg.style.filter = currentFilter; video.style.filter = currentFilter; renderCanvas();
+      }));
+      document.querySelectorAll('#swatchRow .swatch-btn').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('#swatchRow .swatch-btn').forEach((x) => x.classList.remove('is-active')); b.classList.add('is-active'); frameColor = b.dataset.color; renderCanvas();
+      }));
+      document.getElementById('customFrameColor').addEventListener('input', (e) => { frameColor = e.target.value; renderCanvas(); });
+      captionInput.addEventListener('input', renderCanvas);
+      document.getElementById('btnTryDemo').addEventListener('click', () => { capturedSrcs = [...SAMPLE_PHOTOS].sort(() => Math.random() - 0.5); liveImg.src = capturedSrcs[0]; renderCanvas(); window.otsToast('Fresh demo photos loaded!'); });
       document.getElementById('inpUpload').addEventListener('change', (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-        capturedSrcs = files.map((f) => URL.createObjectURL(f));
-        liveImg.src = capturedSrcs[0];
-        renderExportCanvas();
-        window.otsToast(`Loaded ${files.length} uploaded photo(s)!`);
+        const files = Array.from(e.target.files || []); if (!files.length) return;
+        capturedSrcs = files.map((f) => URL.createObjectURL(f)); liveImg.src = capturedSrcs[0]; renderCanvas(); window.otsToast(`Loaded ${files.length} photo(s)!`);
       });
-
       document.getElementById('btnCamToggle').addEventListener('click', async (e) => {
-        if (stream) {
-          stream.getTracks().forEach((t) => t.stop());
-          stream = null;
-          camBox.classList.remove('webcam-on');
-          e.target.textContent = 'Start Camera';
-          return;
-        }
-        try {
-          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-          video.srcObject = stream;
-          camBox.classList.add('webcam-on');
-          e.target.textContent = 'Stop Camera';
-        } catch (_) {
-          window.otsToast('Camera unavailable — try Demo Photos or Upload!');
-        }
+        if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; camBox.classList.remove('webcam-on'); e.target.textContent = 'Start Camera'; return; }
+        try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); video.srcObject = stream; camBox.classList.add('webcam-on'); e.target.textContent = 'Stop Camera'; }
+        catch (_) { window.otsToast('Camera unavailable — try Demo Photos or Upload!'); }
       });
 
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       document.getElementById('btnSnapRun').addEventListener('click', async () => {
-        if (busy) return;
-        busy = true;
-        const need = currentLayout.poses;
-        const pool = [...SAMPLE_PHOTOS].sort(() => Math.random() - 0.5);
-        const snaps = [];
-
+        if (busy) return; busy = true;
+        const need = currentLayout.poses, pool = [...SAMPLE_PHOTOS].sort(() => Math.random() - 0.5), snaps = [];
         for (let i = 0; i < need; i++) {
           if (!stream) liveImg.src = pool[i % pool.length];
-          cdTip.textContent = `Pose ${i + 1} of ${need}`;
-          cdLayer.classList.add('is-visible');
-          for (let c = timerSec; c >= 1; c--) {
-            cdNum.textContent = String(c);
-            await wait(700);
-          }
-          cdLayer.classList.remove('is-visible');
-          camBox.classList.remove('is-flashing');
-          void camBox.offsetWidth;
-          camBox.classList.add('is-flashing');
+          cdTip.textContent = `Pose ${i + 1} of ${need}`; cdLayer.classList.add('is-visible');
+          for (let c = timerSec; c >= 1; c--) { cdNum.textContent = String(c); await wait(680); }
+          cdLayer.classList.remove('is-visible'); camBox.classList.remove('is-flashing'); void camBox.offsetWidth; camBox.classList.add('is-flashing');
           if (stream && video.videoWidth > 0) {
-            const sc = document.createElement('canvas');
-            sc.width = 640; sc.height = 480;
-            const sx = sc.getContext('2d');
-            sx.translate(sc.width, 0); sx.scale(-1, 1);
-            sx.drawImage(video, 0, 0, sc.width, sc.height);
-            snaps.push(sc.toDataURL('image/jpeg', 0.9));
-          } else {
-            snaps.push(pool[i % pool.length]);
-          }
-          await wait(350);
+            const sc = document.createElement('canvas'); sc.width = 640; sc.height = 480;
+            const sx = sc.getContext('2d'); sx.translate(sc.width, 0); sx.scale(-1, 1); sx.drawImage(video, 0, 0, sc.width, sc.height); snaps.push(sc.toDataURL('image/jpeg', 0.9));
+          } else snaps.push(pool[i % pool.length]);
+          await wait(320);
         }
-        capturedSrcs = snaps;
-        await renderExportCanvas();
-        window.otsToast('Session complete! Download or print your frame.');
-        busy = false;
+        capturedSrcs = snaps; await renderCanvas(); window.otsToast('Session complete! Preview updated.'); busy = false;
       });
 
-      document.getElementById('btnDownloadPng').addEventListener('click', () => {
-        try {
-          const a = document.createElement('a');
-          a.download = `OTS-${currentLayout.id}.png`;
-          a.href = canvas.toDataURL('image/png');
-          a.click();
-          window.otsToast('Downloading your OTS print!');
-        } catch (_) {
-          window.otsToast('Download ready when served via HTTPS/localhost.');
-        }
-      });
-
-      document.getElementById('btnPrintStrip').addEventListener('click', () => window.print());
-
-      renderExportCanvas();
+      renderCanvas();
     })();
   </script>
 </body>

@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Booking &amp; Contact — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Reserve OTS PhotoBooths in Mumbai with our guided 4-step booking wizard or reach Ayush Kathrotiya (87796 15864), Prince Davra (88792 42292), and ots.photobooths@gmail.com." />
+  <meta name="description" content="Book OTS PhotoBooths in Mumbai — 4-hour sessions, custom event type, numeric guest count, ascending packages, and direct WhatsApp/Email/Instagram reach." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ots_theme') || 'velvet');</script>
 </head>
 <body data-page="booking">
   <div id="siteHeaderSlot"></div>
@@ -17,112 +18,138 @@
   <main>
     <section class="page-hero page-hero-dark">
       <div class="container">
-        <div class="eyebrow eyebrow-dark eyebrow-center">Mumbai Event Enquiries</div>
+        <div class="eyebrow eyebrow-dark eyebrow-center">Mumbai • 4-Hour Bookings</div>
         <h1 class="display-heading display-heading-dark">
           Reserve your <span class="accent-script">celebration</span> <span class="accent-italic">date.</span>
         </h1>
-        <p class="lead">Complete our quick 4-step planner — no payment taken here. Send straight to Ayush or Prince on WhatsApp or Email.</p>
+        <p class="lead">Share your event in 4 quick steps — no payment taken here. Send straight to Ayush or Prince on WhatsApp or Email.</p>
       </div>
     </section>
 
-    <section class="section section-ivory" style="padding-top:3.5rem;">
+    <section class="section section-ivory" style="padding-top:3.4rem;">
       <div class="container booking-layout">
         <!-- 4-Step Booking Wizard -->
         <div class="wizard-card">
-          <div class="wizard-steps-bar" role="tablist" aria-label="Booking progress">
+          <div class="wizard-steps-bar" role="tablist">
             <div class="wiz-pill is-active" data-pill="0"><b>1</b><span>Event</span></div>
-            <div class="wiz-pill" data-pill="1"><b>2</b><span>Frame</span></div>
+            <div class="wiz-pill" data-pill="1"><b>2</b><span>Package</span></div>
             <div class="wiz-pill" data-pill="2"><b>3</b><span>Details</span></div>
             <div class="wiz-pill" data-pill="3"><b>4</b><span>Review</span></div>
           </div>
 
-          <form id="wizardForm">
-            <!-- Step 1 -->
+          <form id="wizardForm" novalidate>
+            <!-- Step 1: Event Type (exact order, Other last -> reveals text box!) + Numeric Guest Count -->
             <div class="wiz-pane is-active" data-pane="0">
               <h2>Tell us about your event</h2>
-              <p class="wiz-sub">Where and when are we setting up the mahogany booth?</p>
+              <p class="wiz-sub">Every standard booking is <strong>4 hours</strong>. You can add extra time in Step 2.</p>
+
               <div class="form-grid">
                 <div class="form-group">
                   <label for="bEvent">Event Type</label>
                   <select id="bEvent">
-                    <option>Wedding / Reception</option>
-                    <option>Sangeet / Cocktail</option>
-                    <option>Milestone Birthday</option>
-                    <option>Corporate Gala</option>
-                    <option>College Fest</option>
-                    <option>House Party / Other</option>
+                    <option value="Wedding / Reception">Wedding / Reception</option>
+                    <option value="Haldi / Sangeet">Haldi / Sangeet</option>
+                    <option value="Cocktail Party">Cocktail Party</option>
+                    <option value="Birthday Party">Birthday Party</option>
+                    <option value="Anniversary Party">Anniversary Party</option>
+                    <option value="Corporate Events">Corporate Events</option>
+                    <option value="House Party">House Party</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
+
                 <div class="form-group">
                   <label for="bDate">Event Date</label>
                   <input type="date" id="bDate" />
                 </div>
-                <div class="form-group">
-                  <label for="bGuests">Estimated Guests</label>
-                  <select id="bGuests">
-                    <option>Under 80 guests</option>
-                    <option selected>80 – 200 guests</option>
-                    <option>200 – 400 guests</option>
-                    <option>400+ guests</option>
-                  </select>
+
+                <!-- Dynamic input shown ONLY when "Other" is selected -->
+                <div class="form-group full other-event-wrap" id="otherEventWrap">
+                  <label for="bEventOther">Specify Your Event</label>
+                  <input type="text" id="bEventOther" placeholder="Type what kind of event you're hosting…" />
                 </div>
+
+                <!-- Guest Count: Free input, NUMBERS ONLY (no suggested ranges!) -->
+                <div class="form-group">
+                  <label for="bGuests">Expected Guest Count</label>
+                  <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" placeholder="Enter number of guests" autocomplete="off" />
+                </div>
+
                 <div class="form-group">
                   <label for="bVenue">Mumbai Area / Venue</label>
-                  <input type="text" id="bVenue" placeholder="e.g. Bandra / South Mumbai / Juhu" />
+                  <input type="text" id="bVenue" placeholder="e.g. Bandra / Juhu / South Mumbai" />
                 </div>
+              </div>
+
+              <div class="backdrop-notice" style="margin-top:1.3rem;">
+                <span class="backdrop-notice-icon" aria-hidden="true">✦</span>
+                <div><strong>Backdrop Reminder:</strong> We don’t provide physical backdrops — please have your preferred backdrop ready at the venue.</div>
               </div>
             </div>
 
-            <!-- Step 2 -->
+            <!-- Step 2: 3 Ascending Packages + Optional Extra Time + Layout Picker -->
             <div class="wiz-pane" data-pane="1">
               <h2>Choose package &amp; layout</h2>
-              <p class="wiz-sub">Pick a package tier and preview your preferred layout right below.</p>
+              <p class="wiz-sub">All packages include <strong>4 hours</strong> of booth coverage.</p>
 
               <div class="pkg-select-grid" id="pkgGrid">
-                <button type="button" class="pkg-radio-card" data-pkg="Classic Strips"><strong>Classic Strips</strong><span>₹14,999 · 3 Hrs · 2×6″</span></button>
-                <button type="button" class="pkg-radio-card is-selected" data-pkg="Signature Frames"><strong>Signature Frames</strong><span>₹18,999 · 4 Hrs · Popular</span></button>
-                <button type="button" class="pkg-radio-card" data-pkg="Grand 4-Pose"><strong>Grand 4-Pose</strong><span>₹22,999 · All 15 Frames</span></button>
-                <button type="button" class="pkg-radio-card" data-pkg="Bespoke Event"><strong>Bespoke Event</strong><span>Custom Multi-Hour Quote</span></button>
+                <button type="button" class="pkg-radio-card" data-pkg="Classic Strips">
+                  <div><strong>Classic Strips</strong><span>4 Hours · 2×6″ Photo Strips</span></div>
+                  <div class="pkg-radio-price">₹16,000</div>
+                </button>
+                <button type="button" class="pkg-radio-card is-selected" data-pkg="Signature Frames">
+                  <div><strong>Signature Frames</strong><span>4 Hours · 2×6″ &amp; 4×6″ Frames</span></div>
+                  <div class="pkg-radio-price">₹18,000</div>
+                </button>
+                <button type="button" class="pkg-radio-card" data-pkg="Grand Collection">
+                  <div><strong>Grand Collection</strong><span>4 Hours · All 15 Catalogue Layouts</span></div>
+                  <div class="pkg-radio-price">₹20,000</div>
+                </button>
+              </div>
+
+              <div class="form-grid" style="margin-bottom:1.1rem;">
+                <div class="form-group full">
+                  <label for="bExtraHours">Additional Time (Optional Extra Hours beyond 4 hrs)</label>
+                  <input type="text" id="bExtraHours" inputmode="numeric" pattern="[0-9]*" value="0" placeholder="0" autocomplete="off" />
+                </div>
               </div>
 
               <div class="dropdown-field" style="max-width:none;">
-                <label for="bLayout">Preferred Print Layout (Optional)</label>
-                <div class="styled-select-wrap">
-                  <select id="bLayout" class="styled-select"></select>
-                </div>
+                <label for="bLayout">Preferred Print Layout</label>
+                <div class="styled-select-wrap"><select id="bLayout" class="styled-select"></select></div>
               </div>
 
               <div class="mini-layout-preview" id="bLayoutPreview"></div>
             </div>
 
-            <!-- Step 3 -->
+            <!-- Step 3: Contact Details -->
             <div class="wiz-pane" data-pane="2">
               <h2>Your contact details</h2>
-              <p class="wiz-sub">So Ayush or Prince can confirm availability and send your tailored quote.</p>
+              <p class="wiz-sub">So Ayush or Prince can confirm availability right away.</p>
               <div class="form-grid">
                 <div class="form-group">
                   <label for="bName">Full Name</label>
-                  <input type="text" id="bName" placeholder="e.g. Rohan Mehta" required />
+                  <input type="text" id="bName" placeholder="Your full name" required />
                 </div>
                 <div class="form-group">
                   <label for="bPhone">Phone / WhatsApp</label>
-                  <input type="tel" id="bPhone" placeholder="e.g. 98200 XXXXX" required />
+                  <input type="tel" id="bPhone" placeholder="Your phone number" required />
                 </div>
                 <div class="form-group full">
                   <label for="bEmail">Email (Optional)</label>
-                  <input type="email" id="bEmail" placeholder="e.g. rohan@example.com" />
+                  <input type="email" id="bEmail" placeholder="you@example.com" />
                 </div>
                 <div class="form-group full">
-                  <label for="bNotes">Custom Frame Title / Extra Notes</label>
-                  <textarea id="bNotes" rows="3" placeholder="e.g. 'Riya &amp; Dev • 14 Feb', need Guest Memory Book add-on..."></textarea>
+                  <label for="bNotes">Your Event Name for the Frame / Notes</label>
+                  <textarea id="bNotes" rows="3" placeholder="e.g. 'Riya &amp; Dev • 14 Feb', venue timing, any questions..."></textarea>
                 </div>
               </div>
             </div>
 
-            <!-- Step 4 -->
+            <!-- Step 4: Review & Send -->
             <div class="wiz-pane" data-pane="3">
               <h2>Review &amp; send enquiry</h2>
-              <p class="wiz-sub">Double-check your details — then open WhatsApp or Email in one click.</p>
+              <p class="wiz-sub">Everything look right? Send directly on WhatsApp or Email in one click.</p>
               <div class="review-summary" id="reviewSummary"></div>
               <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
                 <button type="button" class="btn btn-primary" id="btnSendWA" style="flex:1;">Send via WhatsApp <span class="btn-arrow">→</span></button>
@@ -135,19 +162,26 @@
               <button type="button" class="btn btn-dark btn-sm" id="btnNext">Continue <span class="btn-arrow">→</span></button>
             </div>
           </form>
+
+          <!-- Cute animated charm under the form -->
+          <div class="charm-row" aria-hidden="true">
+            <span class="charm-twinkle">✦</span>
+            <span style="font-family:var(--font-script);font-size:1.1rem;color:var(--accent);">4 hours of laughter &amp; glossy prints</span>
+            <span class="charm-bob">♡</span>
+          </div>
         </div>
 
-        <!-- Mumbai Contact Sidebar -->
+        <!-- Direct Contact Sidebar with Crisp SVG Icons -->
         <aside class="contact-sidebar" aria-label="Direct contact details">
-          <div style="margin-bottom:0.4rem;">
+          <div style="margin-bottom:0.3rem;">
             <span class="eyebrow">Direct Reach • Mumbai</span>
             <h2 class="display-heading" style="font-size:1.95rem;">Talk to us <span class="accent-italic">directly.</span></h2>
           </div>
 
           <div class="contact-card-dark">
-            <div>
-              <span class="contact-role">Ayush Kathrotiya</span>
-              <a href="tel:+918779615864" class="contact-value">87796 15864</a>
+            <div class="contact-card-left">
+              <span class="contact-icon-circle" id="icoPhone1"></span>
+              <div><span class="contact-role">Ayush Kathrotiya</span><a href="tel:+918779615864" class="contact-value">87796 15864</a></div>
             </div>
             <div class="contact-actions">
               <a href="https://wa.me/918779615864?text=Hi%20Ayush%2C%20I%27d%20love%20to%20book%20OTS%20PhotoBooths!" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
@@ -156,9 +190,9 @@
           </div>
 
           <div class="contact-card-dark">
-            <div>
-              <span class="contact-role">Prince Davra</span>
-              <a href="tel:+918879242292" class="contact-value">88792 42292</a>
+            <div class="contact-card-left">
+              <span class="contact-icon-circle" id="icoPhone2"></span>
+              <div><span class="contact-role">Prince Davra</span><a href="tel:+918879242292" class="contact-value">88792 42292</a></div>
             </div>
             <div class="contact-actions">
               <a href="https://wa.me/918879242292?text=Hi%20Prince%2C%20I%27d%20love%20to%20book%20OTS%20PhotoBooths!" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
@@ -167,19 +201,25 @@
           </div>
 
           <div class="contact-card-dark">
-            <div>
-              <span class="contact-role">Email Inquiries</span>
-              <a href="mailto:ots.photobooths@gmail.com" class="contact-value">ots.photobooths@gmail.com</a>
+            <div class="contact-card-left">
+              <span class="contact-icon-circle" id="icoMail"></span>
+              <div><span class="contact-role">Email ID</span><a href="mailto:ots.photobooths@gmail.com" class="contact-value">ots.photobooths@gmail.com</a></div>
             </div>
-            <div class="contact-actions">
-              <button type="button" class="mini-action-btn" data-copy="ots.photobooths@gmail.com">Copy</button>
-            </div>
+            <div class="contact-actions"><button type="button" class="mini-action-btn" data-copy="ots.photobooths@gmail.com">Copy</button></div>
           </div>
 
           <div class="contact-card-dark">
-            <div>
-              <span class="contact-role">Based In</span>
-              <span class="contact-value">📍 Mumbai, Maharashtra</span>
+            <div class="contact-card-left">
+              <span class="contact-icon-circle" id="icoInsta"></span>
+              <div><span class="contact-role">Instagram</span><a href="https://instagram.com/ots.photobooths" target="_blank" rel="noopener" class="contact-value">@ots.photobooths</a></div>
+            </div>
+            <div class="contact-actions"><button type="button" class="mini-action-btn" data-copy="@ots.photobooths">Copy</button></div>
+          </div>
+
+          <div class="contact-card-dark">
+            <div class="contact-card-left">
+              <span class="contact-icon-circle" id="icoPin"></span>
+              <div><span class="contact-role">Location</span><span class="contact-value">Mumbai, Maharashtra</span></div>
             </div>
           </div>
         </aside>
@@ -193,6 +233,38 @@
   <script src="shared.js"></script>
   <script>
     (function () {
+      /* Populate contact icons from shared.js */
+      if (window.OTS_ICONS) {
+        document.getElementById('icoPhone1').innerHTML = window.OTS_ICONS.phone;
+        document.getElementById('icoPhone2').innerHTML = window.OTS_ICONS.phone;
+        document.getElementById('icoMail').innerHTML = window.OTS_ICONS.mail;
+        document.getElementById('icoInsta').innerHTML = window.OTS_ICONS.insta;
+        document.getElementById('icoPin').innerHTML = window.OTS_ICONS.pin;
+      }
+
+      /* "Other" Event Type reveals custom text box */
+      const bEvent = document.getElementById('bEvent');
+      const otherWrap = document.getElementById('otherEventWrap');
+      const bEventOther = document.getElementById('bEventOther');
+      function syncOtherEvent() {
+        const isOther = bEvent.value === 'Other';
+        otherWrap.classList.toggle('is-show', isOther);
+        if (isOther) bEventOther.focus();
+      }
+      bEvent.addEventListener('change', syncOtherEvent);
+
+      /* Strictly NUMBERS ONLY on Guest Count & Additional Hours */
+      function enforceNumbersOnly(inputEl) {
+        inputEl.addEventListener('input', () => {
+          inputEl.value = inputEl.value.replace(/[^0-9]/g, '');
+        });
+      }
+      const bGuests = document.getElementById('bGuests');
+      const bExtraHours = document.getElementById('bExtraHours');
+      enforceNumbersOnly(bGuests);
+      enforceNumbersOnly(bExtraHours);
+
+      /* Wizard */
       const panes = Array.from(document.querySelectorAll('.wiz-pane'));
       const pills = Array.from(document.querySelectorAll('.wiz-pill'));
       const btnPrev = document.getElementById('btnPrev');
@@ -202,7 +274,6 @@
       let step = 0;
       let selectedPkg = 'Signature Frames';
 
-      /* Grouped layout dropdown */
       const cats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
       bLayout.innerHTML = `<option value="undecided">Undecided — Help me choose</option>` + cats.map((cat) => {
         const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
@@ -211,19 +282,16 @@
 
       function renderMiniPreview() {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value) || OTS_LAYOUTS[0];
-        bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--burgundy);display:block;">${bLayout.value === 'undecided' ? 'Example: ' : ''}${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
+        bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--accent);display:block;">${bLayout.value === 'undecided' ? 'Example: ' : ''}${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
       }
       bLayout.addEventListener('change', renderMiniPreview);
 
-      /* Read URL prefills (?package=... & ?layout=...) */
       const params = new URLSearchParams(window.location.search);
       if (params.get('package')) {
         selectedPkg = params.get('package');
         document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.toggle('is-selected', c.dataset.pkg === selectedPkg));
       }
-      if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) {
-        bLayout.value = params.get('layout');
-      }
+      if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) bLayout.value = params.get('layout');
       renderMiniPreview();
 
       document.querySelectorAll('.pkg-radio-card').forEach((card) => {
@@ -236,11 +304,14 @@
 
       function summaryObj() {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        const evVal = bEvent.value === 'Other' ? (bEventOther.value.trim() || 'Other (unspecified)') : bEvent.value;
+        const extra = Number(bExtraHours.value || '0');
         return {
-          Event: document.getElementById('bEvent').value,
+          Event: evVal,
           Date: document.getElementById('bDate').value || 'To be confirmed',
-          Guests: document.getElementById('bGuests').value,
+          'Guest Count': bGuests.value ? `${bGuests.value} guests` : 'Not entered',
           Venue: document.getElementById('bVenue').value || 'Mumbai (TBD)',
+          Duration: extra > 0 ? `4 Hours + ${extra} Extra Hour(s)` : '4 Hours',
           Package: selectedPkg,
           Layout: l ? `${l.name} (${l.size})` : 'Help me choose',
           Name: document.getElementById('bName').value || 'Not provided',
@@ -252,44 +323,37 @@
       function buildMsg() {
         const s = summaryObj();
         return [
-          'Hi OTS PhotoBooths! I would like to reserve a booth in Mumbai.',
+          'Hi OTS PhotoBooths! I would like to book a 4-hour photo booth in Mumbai.',
           '',
-          `• Name: ${s.Name}`,
-          `• Phone: ${s.Phone}`,
-          `• Event: ${s.Event} (${s.Guests})`,
-          `• Date: ${s.Date}`,
-          `• Venue: ${s.Venue}`,
-          `• Package: ${s.Package}`,
-          `• Preferred Layout: ${s.Layout}`,
-          s.Notes !== '—' ? `• Notes: ${s.Notes}` : null,
-        ].filter(Boolean).join('\n');
+          ...Object.entries(s).filter(([, v]) => v !== '—').map(([k, v]) => `• ${k}: ${v}`),
+        ].join('\n');
       }
 
       function showStep(n) {
         step = Math.max(0, Math.min(3, n));
         panes.forEach((p, i) => p.classList.toggle('is-active', i === step));
-        pills.forEach((p, i) => {
-          p.classList.toggle('is-active', i === step);
-          p.classList.toggle('is-done', i < step);
-        });
+        pills.forEach((p, i) => { p.classList.toggle('is-active', i === step); p.classList.toggle('is-done', i < step); });
         btnPrev.style.visibility = step === 0 ? 'hidden' : 'visible';
         btnNext.style.display = step === 3 ? 'none' : 'inline-flex';
         if (step === 3) {
-          const s = summaryObj();
-          document.getElementById('reviewSummary').innerHTML = Object.entries(s).map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+          document.getElementById('reviewSummary').innerHTML = Object.entries(summaryObj())
+            .map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
         }
       }
 
       btnPrev.addEventListener('click', () => showStep(step - 1));
       btnNext.addEventListener('click', () => {
+        if (step === 0 && bEvent.value === 'Other' && !bEventOther.value.trim()) {
+          window.otsToast('Please type what event you are hosting.');
+          bEventOther.focus(); return;
+        }
         if (step === 2 && !document.getElementById('bName').value.trim()) {
           window.otsToast('Please enter your name to continue.');
-          document.getElementById('bName').focus();
-          return;
+          document.getElementById('bName').focus(); return;
         }
         showStep(step + 1);
       });
-      pills.forEach((pill) => pill.addEventListener('click', () => showStep(Number(pill.dataset.pill))));
+      pills.forEach((p) => p.addEventListener('click', () => showStep(Number(p.dataset.pill))));
 
       document.getElementById('btnSendWA').addEventListener('click', () => {
         window.open(`https://wa.me/918779615864?text=${encodeURIComponent(buildMsg())}`, '_blank', 'noopener');
@@ -300,7 +364,6 @@
         window.location.href = `mailto:ots.photobooths@gmail.com?subject=${sub}&body=${encodeURIComponent(buildMsg())}`;
         window.otsToast('Opening your email app!');
       });
-
       showStep(0);
     })();
   </script>

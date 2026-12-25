@@ -1,6 +1,8 @@
 /* ============================================================
    OTS PhotoBooths — Exact Catalogue Data (All 15 Layouts)
-   Verified against OTS_PhotoBooths_Layout_Catalogue.pdf (Pages 1–5)
+   - Brand slot label updated to "Your Event Name"
+   - Every numbered slot (1, 2, 3, 4) includes a real studio demo photo
+     that blooms into view on hover OR in "With Photos" mode!
    ============================================================ */
 
 const SAMPLE_PHOTOS = [
@@ -24,7 +26,7 @@ const LAYOUT_CATEGORIES = [
     id: '1-pose',
     label: '1-Pose Frames',
     catalogueTitle: 'Category 02: 4×6 Frames — 1-Pose',
-    subtitle: 'Statement hero portraits with OTS signature footer • 2 layouts',
+    subtitle: 'Statement hero portraits with custom event footer • 2 layouts',
     count: 2,
   },
   {
@@ -38,7 +40,7 @@ const LAYOUT_CATEGORIES = [
     id: '3-pose',
     label: '3-Pose Frames',
     catalogueTitle: 'Category 02: 4×6 Frames — 3-Pose',
-    subtitle: '2×2 balanced grids with OTS mark at your chosen corner • 4 layouts',
+    subtitle: '2×2 balanced grids with your event name at your chosen corner • 4 layouts',
     count: 4,
   },
   {
@@ -51,14 +53,13 @@ const LAYOUT_CATEGORIES = [
   {
     id: 'all',
     label: 'All Layouts',
-    catalogueTitle: 'Complete OTS Catalogue',
+    catalogueTitle: 'Complete Layout Collection',
     subtitle: 'All 15 signature print templates • 2×6 Strips & 4×6 Frames',
     count: 15,
   },
 ];
 
 const OTS_LAYOUTS = [
-  /* ---------- PAGE 1: Category 01: 2x6 Strips ---------- */
   {
     id: 'strip-3-vertical',
     category: 'strips',
@@ -68,15 +69,15 @@ const OTS_LAYOUTS = [
     poses: 3,
     orientation: 'Portrait',
     brandSpot: 'Bottom Panel',
-    idealFor: 'Weddings, Birthdays, Sangeet & House Parties',
-    description: 'The timeless photo booth icon — three crisp stacked poses above the signature OTS emblem.',
+    idealFor: 'Weddings, Birthdays, Haldi / Sangeet & House Parties',
+    description: 'The timeless photo booth icon — three crisp stacked poses above your custom event name.',
     frameClass: 'pf-strip-v3',
     doubleBorder: false,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[3] },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[1] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
     ],
   },
   {
@@ -88,7 +89,7 @@ const OTS_LAYOUTS = [
     poses: 4,
     orientation: 'Portrait',
     brandSpot: 'Bottom Panel',
-    idealFor: 'College Fests, Best-Friend Squads & Cocktail Nights',
+    idealFor: 'Cocktail Nights, Best-Friend Squads & Birthdays',
     description: 'Extra room for playful transitions — four expressive frames telling one mini story.',
     frameClass: 'pf-strip-v4',
     doubleBorder: false,
@@ -97,7 +98,7 @@ const OTS_LAYOUTS = [
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[4] },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[0] },
       { type: 'photo', num: 4, img: SAMPLE_PHOTOS[1] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
     ],
   },
   {
@@ -109,18 +110,18 @@ const OTS_LAYOUTS = [
     poses: 2,
     orientation: 'Landscape',
     brandSpot: 'Left Panel',
-    idealFor: 'Corporate Mixers, Bookmark Favours & Couples',
-    description: 'A chic wide bookmark strip balancing two wide moments beside a clean left-aligned OTS seal.',
+    idealFor: 'Corporate Events, Bookmark Favours & Couples',
+    description: 'A chic wide bookmark strip balancing two wide moments beside your event name.',
     frameClass: 'pf-strip-h2',
     doubleBorder: false,
     slots: [
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[4] },
     ],
   },
 
-  /* ---------- PAGE 2: Category 02 / Section 01: 1-Pose Frames ---------- */
+  /* 1-Pose Frames */
   {
     id: '1p-portrait',
     category: '1-pose',
@@ -130,13 +131,13 @@ const OTS_LAYOUTS = [
     poses: 1,
     orientation: 'Portrait',
     brandSpot: 'Bottom Footer',
-    idealFor: 'Red-Carpet Arrivals, Gala Portraits & Bridal Solo',
-    description: 'Magazine-cover clarity for a single show-stopping portrait framed above the classic OTS footer.',
+    idealFor: 'Anniversaries, Gala Portraits & Bridal Solo',
+    description: 'Magazine-cover clarity for a single show-stopping portrait framed above your event footer.',
     frameClass: 'pf-1p-portrait',
     doubleBorder: false,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[5] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
     ],
   },
   {
@@ -154,11 +155,11 @@ const OTS_LAYOUTS = [
     doubleBorder: false,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[1] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
     ],
   },
 
-  /* ---------- PAGE 3: Category 02 / Section 02: 2-Pose Frames ---------- */
+  /* 2-Pose Frames */
   {
     id: '2p-left-column',
     category: '2-pose',
@@ -169,12 +170,12 @@ const OTS_LAYOUTS = [
     orientation: 'Landscape',
     brandSpot: 'Right Full Column',
     idealFor: 'Branded Corporate Launches & Monogrammed Weddings',
-    description: 'Editorial side-column architecture with two stacked photos left and a spacious gold-bordered OTS card right.',
+    description: 'Editorial side-column architecture with two stacked photos left and a spacious gold-bordered event card right.',
     frameClass: 'pf-2p-leftcol',
     doubleBorder: false,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0] },
-      { type: 'ots', style: 'gold-right', spanClass: 'span-row-2' },
+      { type: 'event', style: 'gold-right', spanClass: 'span-row-2' },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[3] },
     ],
   },
@@ -187,14 +188,14 @@ const OTS_LAYOUTS = [
     poses: 2,
     orientation: 'Portrait',
     brandSpot: 'Bottom Footer',
-    idealFor: 'Engagements, Anniversary Dinners & Duo Shoots',
-    description: 'Two generous stacked frames creating a clean vertical diptych finished with a gold-rimmed footer.',
+    idealFor: 'Anniversaries, Dinners & Duo Shoots',
+    description: 'Two generous stacked frames creating a clean vertical diptych finished with your event footer.',
     frameClass: 'pf-2p-stacked',
     doubleBorder: false,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[4] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[2] },
-      { type: 'ots', style: 'gold-footer' },
+      { type: 'event', style: 'gold-footer' },
     ],
   },
   {
@@ -213,93 +214,93 @@ const OTS_LAYOUTS = [
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[3] },
-      { type: 'ots', style: 'gold-footer', spanClass: 'span-col-2' },
+      { type: 'event', style: 'gold-footer', spanClass: 'span-col-2' },
     ],
   },
 
-  /* ---------- PAGE 4: Category 02 / Section 03: 3-Pose Frames ---------- */
+  /* 3-Pose Frames */
   {
-    id: '3p-ots-pos-1',
+    id: '3p-pos-1',
     category: '3-pose',
     code: '01',
-    name: 'OTS at Position 1',
+    name: 'Event Name at Position 1',
     size: '6×4″ Frame',
     poses: 3,
     orientation: 'Landscape',
     brandSpot: 'Top-Left (Slot 1)',
-    idealFor: 'Designer Event Branding & Guestbook Keepsakes',
-    description: 'Classic 2×2 balance introducing your custom event monogram or OTS mark right in the opening top-left tile.',
+    idealFor: 'Designer Event Branding & Keepsake Walls',
+    description: 'Classic 2×2 balance introducing your custom event name right in the opening top-left tile.',
     frameClass: 'pf-3p-grid',
     doubleBorder: true,
     slots: [
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[2] },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[4] },
     ],
   },
   {
-    id: '3p-ots-pos-2',
+    id: '3p-pos-2',
     category: '3-pose',
     code: '02',
-    name: 'OTS at Position 2',
+    name: 'Event Name at Position 2',
     size: '6×4″ Frame',
     poses: 3,
     orientation: 'Landscape',
     brandSpot: 'Top-Right (Slot 2)',
-    idealFor: 'Sangeet Nights, Milestone Birthdays & Showers',
-    description: 'Open with the hero pose on the left and anchor the top-right corner with your signature OTS seal.',
+    idealFor: 'Haldi / Sangeet Nights & Milestone Birthdays',
+    description: 'Open with the hero pose on the left and anchor the top-right corner with your custom event title.',
     frameClass: 'pf-3p-grid',
     doubleBorder: true,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[1] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[3] },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[2] },
     ],
   },
   {
-    id: '3p-ots-pos-3',
+    id: '3p-pos-3',
     category: '3-pose',
     code: '03',
-    name: 'OTS at Position 3',
+    name: 'Event Name at Position 3',
     size: '6×4″ Frame',
     poses: 3,
     orientation: 'Landscape',
     brandSpot: 'Bottom-Left (Slot 3)',
-    idealFor: 'Reception Lounges & Private Soirées',
-    description: 'Top row celebrates back-to-back candid poses while the lower-left tile presents the OTS crest cleanly.',
+    idealFor: 'Reception Lounges & Cocktail Parties',
+    description: 'Top row celebrates back-to-back candid poses while the lower-left tile presents your event crest.',
     frameClass: 'pf-3p-grid',
     doubleBorder: true,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[1] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[4] },
     ],
   },
   {
-    id: '3p-ots-pos-4',
+    id: '3p-pos-4',
     category: '3-pose',
     code: '04',
-    name: 'OTS at Position 4',
+    name: 'Event Name at Position 4',
     size: '6×4″ Frame',
     poses: 3,
     orientation: 'Landscape',
     brandSpot: 'Bottom-Right (Slot 4)',
-    idealFor: 'Timeless Wedding Favours & Keepsake Walls',
-    description: 'Most-loved reading order — three consecutive captures signed off gracefully by OTS in the bottom-right.',
+    idealFor: 'Timeless Wedding Favours & House Parties',
+    description: 'Most-loved reading order — three consecutive captures signed off gracefully by your event name.',
     frameClass: 'pf-3p-grid',
     doubleBorder: true,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[2] },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[3] },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[1] },
-      { type: 'ots', style: 'burgundy-border' },
+      { type: 'event', style: 'burgundy-border' },
     ],
   },
 
-  /* ---------- PAGE 5: Category 02 / Section 04: 4-Pose Frames ---------- */
+  /* 4-Pose Frames */
   {
     id: '4p-feature-bottom',
     category: '4-pose',
@@ -309,13 +310,13 @@ const OTS_LAYOUTS = [
     poses: 4,
     orientation: 'Landscape',
     brandSpot: 'Top-Right Accent Box',
-    idealFor: 'Editorial Weddings, Couple Spotlights & Birthdays',
-    description: 'One large hero feature photo paired with a dashed brass OTS badge and a dynamic trio running underneath.',
+    idealFor: 'Editorial Weddings, Anniversaries & Birthdays',
+    description: 'One large hero feature photo paired with a dashed event-name badge and a dynamic trio underneath.',
     frameClass: 'pf-4p-feature',
     doubleBorder: false,
     slots: [
       { type: 'photo', num: 1, img: SAMPLE_PHOTOS[0], spanClass: 'span-col-3', gold: true },
-      { type: 'ots', style: 'dashed', spanClass: 'span-col-3' },
+      { type: 'event', style: 'dashed', spanClass: 'span-col-3' },
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[2], spanClass: 'span-col-2', gold: true },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[4], spanClass: 'span-col-2', gold: true },
       { type: 'photo', num: 4, img: SAMPLE_PHOTOS[3], spanClass: 'span-col-2', gold: true },
@@ -331,7 +332,7 @@ const OTS_LAYOUTS = [
     orientation: 'Compact Grid',
     brandSpot: 'Bottom Footer',
     idealFor: 'High-Energy Dance Floors, Squads & Reunions',
-    description: 'Tightly framed four-shot story grid with warm gold borders and a crisp OTS signature strip along the base.',
+    description: 'Tightly framed four-shot story grid with warm gold borders and your event name along the base.',
     frameClass: 'pf-4p-2x2',
     doubleBorder: false,
     slots: [
@@ -339,20 +340,20 @@ const OTS_LAYOUTS = [
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[2], gold: true },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[4], gold: true },
       { type: 'photo', num: 4, img: SAMPLE_PHOTOS[0], gold: true },
-      { type: 'ots', style: 'gold-footer', spanClass: 'span-col-2' },
+      { type: 'event', style: 'gold-footer', spanClass: 'span-col-2' },
     ],
   },
   {
     id: '4p-2x2-wide',
     category: '4-pose',
     code: '03',
-    name: '2×2 Grid with OTS Footer',
+    name: '2×2 Grid with Event Footer',
     size: '6×4″ Frame',
     poses: 4,
     orientation: 'Landscape',
     brandSpot: 'Wide Bottom Footer',
-    idealFor: 'Large Families, Corporate Parties & Celebrations',
-    description: 'Wider postcard framing giving all four horizontal group shots maximum breathing room above the OTS footer.',
+    idealFor: 'Large Families, Corporate Events & Celebrations',
+    description: 'Wider postcard framing giving all four horizontal group shots room above your event footer.',
     frameClass: 'pf-4p-2x2-wide',
     doubleBorder: false,
     slots: [
@@ -360,36 +361,37 @@ const OTS_LAYOUTS = [
       { type: 'photo', num: 2, img: SAMPLE_PHOTOS[1], gold: true },
       { type: 'photo', num: 3, img: SAMPLE_PHOTOS[3], gold: true },
       { type: 'photo', num: 4, img: SAMPLE_PHOTOS[4], gold: true },
-      { type: 'ots', style: 'gold-footer', spanClass: 'span-col-2' },
+      { type: 'event', style: 'gold-footer', spanClass: 'span-col-2' },
     ],
   },
 ];
 
 /**
- * Renders an exact miniature HTML print frame matching the OTS PDF Catalogue.
- * @param {object} layout - item from OTS_LAYOUTS
- * @param {'blueprint'|'photo'} mode - blueprint diagram or real studio photos
- * @param {number} scale - optional CSS scale factor for modal view
+ * Renders a catalogue frame where numbered Blueprint slots (1, 2, 3, 4)
+ * ALWAYS embed a real hover-reveal demo photo that smoothly fades in when
+ * hovering the card OR an individual numbered slot!
  */
 function renderPrintFrameHTML(layout, mode = 'blueprint', scale = 1) {
   const doubleCls = layout.doubleBorder ? 'double-border' : '';
+  const modeCls = mode === 'photo' ? 'mode-photo' : 'mode-hover-blueprint';
   const slotsHTML = layout.slots
     .map((slot) => {
       const span = slot.spanClass ? slot.spanClass : '';
-      if (slot.type === 'ots') {
+      if (slot.type === 'event') {
         let extra = 'ots-slot';
         if (slot.style === 'dashed') extra += ' ots-dashed';
         if (slot.style === 'burgundy-border') extra += ' burgundy-border';
-        return `<div class="pf-slot ${extra} ${span}"><span>OTS</span></div>`;
+        return `<div class="pf-slot ${extra} ${span}"><span class="event-slot-text">Your Event<br/>Name</span></div>`;
       }
-      const outline = slot.gold && mode === 'blueprint' ? 'gold-outline' : '';
-      if (mode === 'photo') {
-        return `<div class="pf-slot ${outline} ${span}"><img src="${slot.img}" alt="Sample booth pose ${slot.num}" loading="lazy" /></div>`;
-      }
-      return `<div class="pf-slot ${outline} ${span}"><span class="slot-num-badge">${slot.num}</span></div>`;
+      const outline = slot.gold ? 'gold-outline' : '';
+      return `
+        <div class="pf-slot pf-photo-slot ${outline} ${span}">
+          <span class="slot-num-badge">${slot.num}</span>
+          <img src="${slot.img}" alt="Demo pose ${slot.num}" class="slot-hover-img" loading="lazy" />
+        </div>`;
     })
     .join('');
 
   const scaleStyle = scale !== 1 ? `style="transform: scale(${scale});"` : '';
-  return `<div class="print-frame ${layout.frameClass} ${doubleCls}" ${scaleStyle}>${slotsHTML}</div>`;
+  return `<div class="print-frame ${layout.frameClass} ${doubleCls} ${modeCls}" ${scaleStyle}>${slotsHTML}</div>`;
 }
