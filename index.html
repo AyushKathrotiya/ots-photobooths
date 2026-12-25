@@ -61,6 +61,8 @@
           <div class="hero-stats">
             <div class="hero-stat"><strong>4 Hours</strong><span>Every Booking</span></div>
             <div class="hero-stat-sep" aria-hidden="true"></div>
+            <div class="hero-stat"><strong>2 Attendants</strong><span>Booth &amp; Guests</span></div>
+            <div class="hero-stat-sep" aria-hidden="true"></div>
             <div class="hero-stat"><strong>15 Frames</strong><span>2×6 &amp; 4×6 Prints</span></div>
             <div class="hero-stat-sep" aria-hidden="true"></div>
             <div class="hero-stat"><strong>₹15,000+</strong><span>Starting Package</span></div>
@@ -162,15 +164,18 @@
         <div class="develop-scroll-grid">
           <div class="develop-sticky">
             <div class="live-strip-frame">
-              <div class="dev-slot" id="devSlot1"><img src="assets/pose-couple.jpg" alt="Pose 1" /><span class="dev-slot-label">Pose 1</span></div>
-              <div class="dev-slot" id="devSlot2"><img src="assets/pose-wink.jpg" alt="Pose 2" /><span class="dev-slot-label">Pose 2</span></div>
-              <div class="dev-slot" id="devSlot3"><img src="assets/pose-celebration.jpg" alt="Pose 3" /><span class="dev-slot-label">Pose 3</span></div>
-              <div class="live-strip-footer"><strong>Your Event Name</strong><small id="devStripStatus">Waiting for tap…</small></div>
+              <div class="dev-slots-wrap">
+                <div class="dev-slot" id="devSlot1"><img src="assets/pose-couple.jpg" alt="Pose 1" /><span class="dev-slot-label">Pose 1</span></div>
+                <div class="dev-slot" id="devSlot2"><img src="assets/pose-wink.jpg" alt="Pose 2" /><span class="dev-slot-label">Pose 2</span></div>
+                <div class="dev-slot" id="devSlot3"><img src="assets/pose-celebration.jpg" alt="Pose 3" /><span class="dev-slot-label">Pose 3</span></div>
+              </div>
+              <div class="live-strip-footer"><strong>Your Event Name</strong><small id="devStripStatus">Scroll to develop…</small></div>
+              <div class="dev-progress-bar" aria-hidden="true"><span id="devProgFill"></span></div>
             </div>
           </div>
 
           <div class="develop-steps">
-            <article class="dev-step-card is-active" data-dev-step="0"><span class="dev-step-num">01</span><h3>Tap the Touchscreen Display</h3><p>Gather your group, glance at the live screen, and tap <strong>Start</strong> — simple, cute, and instant.</p></article>
+            <article class="dev-step-card is-active" data-dev-step="0"><span class="dev-step-num">01</span><h3>Tap the Touchscreen Display</h3><p>Gather your group, glance at the live screen, and tap <strong>Start</strong> — our <strong>two on-site attendants</strong> coordinate guests and guide every turn.</p></article>
             <article class="dev-step-card" data-dev-step="1"><span class="dev-step-num">02</span><h3>Timer Before Every Shot</h3><p>A crisp <strong>3 · 2 · 1 · Flash!</strong> timer runs before all 3 photos, giving you time to swap poses between clicks.</p></article>
             <article class="dev-step-card" data-dev-step="2"><span class="dev-step-num">03</span><h3>Instant Glossy Print</h3><p>Our built-in printer places your shots into your custom event layout and feeds out a dry, smudge-free print in seconds.</p></article>
             <article class="dev-step-card" data-dev-step="3"><span class="dev-step-num">04</span><h3>Take Home Forever</h3><p>Walk straight back to the celebration with a tangible keepsake stamped with <strong>your event name</strong>.</p></article>
@@ -199,7 +204,7 @@
         <div class="hub-grid">
           <a href="studio.html" class="hub-card fancy-box reveal"><div><span class="hub-card-num">01</span><h3>Studio</h3><p>Try demo photos, webcam, or uploads across all 15 layouts &amp; filters (preview only).</p></div><span class="hub-card-link">Try Studio <span>→</span></span></a>
           <a href="layouts.html" class="hub-card fancy-box reveal d1"><div><span class="hub-card-num">02</span><h3>Layouts</h3><p>Dropdown browser for Strips &amp; 1-, 2-, 3-, 4-Pose frames — tap or hover to reveal photos!</p></div><span class="hub-card-link">See Frames <span>→</span></span></a>
-          <a href="packages.html" class="hub-card fancy-box reveal d2"><div><span class="hub-card-num">03</span><h3>Packages</h3><p>4 discounted 4-hour packages starting at ₹15,000, plus optional extra time.</p></div><span class="hub-card-link">View Packages <span>→</span></span></a>
+          <a href="packages.html" class="hub-card fancy-box reveal d2"><div><span class="hub-card-num">03</span><h3>Packages</h3><p>4 discounted 4-hour packages with 2 attendants (booth &amp; guest management), from ₹15,000.</p></div><span class="hub-card-link">View Packages <span>→</span></span></a>
           <a href="booking.html" class="hub-card fancy-box reveal d3"><div><span class="hub-card-num">04</span><h3>Booking</h3><p>4-step guided booking with agreement checkbox &amp; instant confirmation right here.</p></div><span class="hub-card-link">Start Booking <span>→</span></span></a>
         </div>
 
@@ -211,18 +216,62 @@
       </div>
     </section>
 
-    <!-- ==================== MOMENTS GALLERY ==================== -->
+    <!-- ==================== MOMENTS GALLERY (Actual Strip & Framed Prints!) ==================== -->
     <section class="section section-parchment">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow eyebrow-center">Warm Studio Flash Aesthetic</div>
+          <div class="eyebrow eyebrow-center">Actual Printed Formats</div>
           <h2 class="display-heading">Captured in <span class="accent-script">Mumbai</span>.</h2>
         </div>
 
         <div class="moments-grid">
-          <figure class="moment-tile m-col-4 tilt-l reveal reveal-arch"><img src="assets/pose-couple.jpg" alt="Sangeet couple portrait" loading="lazy" /><figcaption class="moment-caption"><span>Sangeet Giggles</span><small>4×6 Frame</small></figcaption></figure>
-          <figure class="moment-tile m-col-3 tall tilt-r reveal reveal-arch d1"><img src="assets/pose-solo.jpg" alt="Solo vintage sunglasses portrait" loading="lazy" /><figcaption class="moment-caption"><span>Main Character</span><small>1-Pose</small></figcaption></figure>
-          <figure class="moment-tile m-col-5 tilt-l reveal reveal-arch d2"><img src="assets/pose-friends.jpg" alt="Group of friends smiling" loading="lazy" /><figcaption class="moment-caption"><span>The Whole Squad</span><small>2×6 Strip</small></figcaption></figure>
+          <!-- Actual 4x6 Frame Mockup -->
+          <figure class="moment-tile m-col-4 tilt-l reveal reveal-arch">
+            <div class="moment-print-stage">
+              <div class="actual-4x6-print">
+                <div class="actual-4x6-grid">
+                  <img src="assets/pose-couple.jpg" alt="Sangeet couple pose 1" loading="lazy" />
+                  <img src="assets/pose-wink.jpg" alt="Sangeet couple pose 2" loading="lazy" />
+                  <img src="assets/pose-celebration.jpg" alt="Sangeet celebration pose 3" loading="lazy" />
+                  <img src="assets/pose-birthday.jpg" alt="Cheers pose 4" loading="lazy" />
+                </div>
+                <div class="print-event-foot">Your Event Name</div>
+              </div>
+            </div>
+            <figcaption class="moment-caption"><span>Sangeet Giggles</span><small>4×6 Frame</small></figcaption>
+          </figure>
+
+          <!-- Actual 1-Pose Portrait Print -->
+          <figure class="moment-tile m-col-3 tilt-r reveal reveal-arch d1">
+            <div class="moment-print-stage">
+              <div class="actual-1p-print">
+                <img src="assets/pose-solo.jpg" alt="Solo vintage sunglasses 1-pose print" loading="lazy" />
+                <div class="print-event-foot">Your Event Name</div>
+              </div>
+            </div>
+            <figcaption class="moment-caption"><span>Main Character</span><small>1-Pose</small></figcaption>
+          </figure>
+
+          <!-- Actual Paired 2x6 Photo Strips! -->
+          <figure class="moment-tile m-col-5 tilt-l reveal reveal-arch d2">
+            <div class="moment-print-stage">
+              <div class="actual-strip-print dual-strip">
+                <div class="single-2x6 s-left">
+                  <img src="assets/pose-friends.jpg" alt="Squad 2x6 strip pose 1" loading="lazy" />
+                  <img src="assets/pose-celebration.jpg" alt="Squad 2x6 strip pose 2" loading="lazy" />
+                  <img src="assets/pose-birthday.jpg" alt="Squad 2x6 strip pose 3" loading="lazy" />
+                  <div class="print-event-foot">Your Event Name</div>
+                </div>
+                <div class="single-2x6 s-right">
+                  <img src="assets/pose-couple.jpg" alt="Couple 2x6 strip pose 1" loading="lazy" />
+                  <img src="assets/pose-wink.jpg" alt="Couple 2x6 strip pose 2" loading="lazy" />
+                  <img src="assets/pose-solo.jpg" alt="Solo 2x6 strip pose 3" loading="lazy" />
+                  <div class="print-event-foot">Your Event Name</div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="moment-caption"><span>The Whole Squad</span><small>2×6 Strip</small></figcaption>
+          </figure>
         </div>
 
         <div style="text-align:center; margin-top:3rem;">
@@ -289,30 +338,90 @@
       }
     })();
 
-    /* Sticky "Watch It Develop" Scrubber */
+    /* Continuous Scroll-Scrubbed "Watch It Develop" (Works smoothly on iOS, Android & PC!) */
     (function () {
+      const section = document.getElementById('how-it-works');
       const steps = Array.from(document.querySelectorAll('.dev-step-card'));
-      const slots = [document.getElementById('devSlot1'), document.getElementById('devSlot2'), document.getElementById('devSlot3')];
+      const slots = [
+        document.getElementById('devSlot1'),
+        document.getElementById('devSlot2'),
+        document.getElementById('devSlot3'),
+      ];
+      const imgs = slots.map((s) => (s ? s.querySelector('img') : null));
+      const lbls = slots.map((s) => (s ? s.querySelector('.dev-slot-label') : null));
       const status = document.getElementById('devStripStatus');
-      const labels = ['Waiting for tap…', 'Developing Pose 1 & 2…', 'Printing Warm & Glossy…', 'Ready to Take Home!'];
-      function apply(idx) {
-        steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-        slots.forEach((slot, i) => {
-          if (!slot) return;
-          slot.classList.remove('is-soft', 'is-sharp');
-          if (idx === 0 && i === 0) slot.classList.add('is-soft');
-          else if (idx === 1) { if (i === 0) slot.classList.add('is-sharp'); else if (i === 1) slot.classList.add('is-soft'); }
-          else if (idx === 2) { if (i <= 1) slot.classList.add('is-sharp'); else slot.classList.add('is-soft'); }
-          else if (idx >= 3) slot.classList.add('is-sharp');
+      const progFill = document.getElementById('devProgFill');
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function paintProgress(p) {
+        const clamped = clamp(p, 0, 1);
+        if (progFill) progFill.style.transform = `scaleX(${clamped.toFixed(3)})`;
+
+        // Each pose smoothly develops over its scroll slice
+        const windows = [[0.04, 0.36], [0.30, 0.64], [0.58, 0.90]];
+        windows.forEach(([start, end], idx) => {
+          const t = clamp((clamped - start) / (end - start), 0, 1);
+          const img = imgs[idx];
+          const lbl = lbls[idx];
+          if (img) {
+            const blur = (1 - t) * 14;
+            const sepia = (1 - t) * 0.95;
+            const bright = 1 + (1 - t) * 0.22;
+            const op = 0.16 + t * 0.84;
+            const sc = 1.08 - t * 0.08;
+            img.style.filter = `sepia(${sepia.toFixed(2)}) brightness(${bright.toFixed(2)}) blur(${blur.toFixed(1)}px)`;
+            img.style.opacity = op.toFixed(2);
+            img.style.transform = `scale(${sc.toFixed(3)})`;
+          }
+          if (lbl) lbl.style.opacity = clamp(1 - t * 1.4, 0, 1).toFixed(2);
         });
-        if (status) status.textContent = labels[idx] || labels[0];
+
+        // Highlight active step card & caption
+        let activeIdx = 0;
+        if (clamped >= 0.78) activeIdx = 3;
+        else if (clamped >= 0.52) activeIdx = 2;
+        else if (clamped >= 0.26) activeIdx = 1;
+        steps.forEach((s, i) => s.classList.toggle('is-active', i === activeIdx));
+
+        if (status) {
+          status.textContent =
+            clamped < 0.12 ? 'Scroll to develop…' :
+            clamped < 0.42 ? 'Developing Pose 1…' :
+            clamped < 0.72 ? 'Developing Pose 2…' :
+            clamped < 0.92 ? 'Developing Pose 3…' :
+            'Ready to print ✦';
+        }
       }
-      steps.forEach((c) => c.addEventListener('click', () => apply(Number(c.dataset.devStep))));
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) apply(Number(e.target.dataset.devStep)); });
-      }, { rootMargin: '-38% 0px -42% 0px', threshold: 0.1 });
-      steps.forEach((c) => obs.observe(c));
-      apply(0);
+
+      let raf = false;
+      function updateFromScroll() {
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        // Progress 0 when section top enters mid-viewport; 1 as steps reach end
+        const travel = Math.max(260, rect.height - vh * 0.45);
+        const p = (vh * 0.52 - rect.top) / travel;
+        paintProgress(p);
+        raf = false;
+      }
+
+      function req() {
+        if (!raf) { raf = true; requestAnimationFrame(updateFromScroll); }
+      }
+
+      window.addEventListener('scroll', req, { passive: true });
+      window.addEventListener('touchmove', req, { passive: true });
+      window.addEventListener('resize', req, { passive: true });
+      window.addEventListener('pageshow', req);
+
+      // Clicking/tapping any step card previews its exact stage immediately
+      const clickTargets = [0.22, 0.50, 0.78, 1.0];
+      steps.forEach((card, i) => {
+        card.addEventListener('click', () => paintProgress(clickTargets[i]));
+      });
+
+      updateFromScroll();
     })();
   </script>
 </body>

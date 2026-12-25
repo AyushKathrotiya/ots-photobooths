@@ -44,7 +44,7 @@
             <!-- Step 1: Event (NO auto-fills! All required!) -->
             <div class="wiz-pane is-active" data-pane="0">
               <h2>Step 1 — Tell us about your event</h2>
-              <p class="wiz-sub">All fields below are required. Every standard booking is <strong>4 hours</strong>.</p>
+              <p class="wiz-sub">All fields below are required. Every standard booking is <strong>4 hours</strong> and includes <strong>two dedicated attendants</strong> to handle the photo booth, guest coordination, and management.</p>
 
               <div class="form-grid">
                 <div class="form-group">
@@ -75,18 +75,35 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="bStartTime">Preferred Start Time *</label>
-                  <input type="time" id="bStartTime" autocomplete="off" required />
-                </div>
-
-                <div class="form-group">
                   <label for="bGuests">Expected Guest Count *</label>
                   <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Numbers only (e.g. 120)" required />
                 </div>
 
+                <div class="form-group">
+                  <label for="bStartTime">Preferred Start Time *</label>
+                  <input type="time" id="bStartTime" autocomplete="off" required />
+                </div>
+
+                <div class="form-group full">
+                  <div class="extra-hrs-box" id="extraHrsBox">
+                    <label class="extra-hrs-check" for="bExtraToggle">
+                      <input type="checkbox" id="bExtraToggle" />
+                      <span>
+                        Additional Hours
+                        <small>Optional · Not compulsory · +₹2,500 / hr</small>
+                      </span>
+                    </label>
+                    <div class="hrs-stepper" aria-label="Choose additional hours">
+                      <button type="button" class="hrs-step-btn" id="hrsMinus" aria-label="Decrease additional hours" title="Decrease hours">▼</button>
+                      <span class="hrs-step-val" id="hrsValDisplay">1 hr</span>
+                      <button type="button" class="hrs-step-btn" id="hrsPlus" aria-label="Increase additional hours" title="Increase hours">▲</button>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="form-group full">
                   <div class="end-time-readout" id="endTimeReadout">
-                    <span>Auto-Calculated Session Window (4 hrs base)</span>
+                    <span id="endTimeLabel">Auto-Calculated Session Window (4 hrs base)</span>
                     <strong id="endTimeVal">Pick a start time above</strong>
                   </div>
                 </div>
@@ -108,50 +125,48 @@
               </div>
             </div>
 
-            <!-- Step 2: 4 Discounted Packages + Required Layout (NO auto-select!) -->
+            <!-- Step 2: Smart Coordinated Package OR Layout (Pick either — auto-matches the other!) -->
             <div class="wiz-pane" data-pane="1">
-              <h2>Step 2 — Choose package &amp; layout</h2>
-              <p class="wiz-sub">Select one <strong>4-hour</strong> package and one layout to continue.</p>
+              <h2>Step 2 — Choose package <span class="accent-italic">or</span> layout</h2>
+              <p class="wiz-sub">Pick <strong>either</strong> a package card <strong>or</strong> a print layout below — we’ll automatically match the other for you so you don’t have to choose twice!</p>
 
               <div class="pkg-select-grid" id="pkgGrid">
-                <button type="button" class="pkg-radio-card" data-pkg="Vintage Korean Strips" data-price="15000">
-                  <div><strong>Vintage Korean Strips</strong><span>Category 1 · 2×6″ Strips · 4 Hours</span></div>
+                <button type="button" class="pkg-radio-card" data-pkg="Vintage Korean Strips" data-price="15000" data-cats="strips">
+                  <div><strong>Vintage Korean Strips</strong><span>Category 1 · 2×6″ Strips · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹16,000</span><span class="pkg-radio-price">₹15,000</span></div>
                 </button>
-                <button type="button" class="pkg-radio-card" data-pkg="Studio Grid – 3/4 Pose" data-price="17000">
-                  <div><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · 4 Hours</span></div>
+                <button type="button" class="pkg-radio-card" data-pkg="Studio Grid – 3/4 Pose" data-price="17000" data-cats="3-pose,4-pose">
+                  <div><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹18,000</span><span class="pkg-radio-price">₹17,000</span></div>
                 </button>
-                <button type="button" class="pkg-radio-card" data-pkg="Twin Frame – 2 Pose" data-price="18000">
-                  <div><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · 4 Hours</span></div>
+                <button type="button" class="pkg-radio-card" data-pkg="Twin Frame – 2 Pose" data-price="18000" data-cats="2-pose">
+                  <div><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹19,000</span><span class="pkg-radio-price">₹18,000</span></div>
                 </button>
-                <button type="button" class="pkg-radio-card" data-pkg="Spotlight Portrait – 1 Pose" data-price="20000">
-                  <div><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · 4 Hours</span></div>
+                <button type="button" class="pkg-radio-card" data-pkg="Spotlight Portrait – 1 Pose" data-price="20000" data-cats="1-pose">
+                  <div><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹21,000</span><span class="pkg-radio-price">₹20,000</span></div>
                 </button>
               </div>
 
               <div class="form-grid" style="margin-bottom:1.1rem;">
                 <div class="form-group full">
-                  <label for="bExtraHours">Additional Time (Extra Hours beyond 4 hrs · +₹2,500/hr) *</label>
-                  <input type="text" id="bExtraHours" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Enter 0 if none" required />
-                </div>
-                <div class="form-group full">
                   <div class="end-time-readout">
-                    <span>Updated Event Timing</span>
+                    <span>Selected Event Timing</span>
                     <strong id="step2TimeVal">—</strong>
                   </div>
                 </div>
               </div>
 
               <div class="dropdown-field" style="max-width:none;">
-                <label for="bLayout">Preferred Print Layout *</label>
-                <div class="styled-select-wrap"><select id="bLayout" autocomplete="off" class="styled-select" required></select></div>
+                <label for="bLayout">Or Choose Directly From Layouts <small style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-muted);">(auto-selects matching package)</small></label>
+                <div class="styled-select-wrap"><select id="bLayout" autocomplete="off" class="styled-select"></select></div>
               </div>
 
+              <div id="syncMatchNote" style="display:none;margin-top:0.75rem;padding:0.65rem 0.9rem;border-radius:10px;background:var(--accent-soft);border:1px dashed var(--accent);font-size:0.84rem;color:var(--accent);font-weight:600;"></div>
+
               <div class="mini-layout-preview" id="bLayoutPreview">
-                <span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to see its preview here ✦</span>
+                <span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to preview it &amp; auto-match its package ✦</span>
               </div>
             </div>
 
@@ -191,6 +206,7 @@
                 <ul>
                   <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹0</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹0</span>) is due prior to or at event setup.</li>
                   <li><strong>Booking Duration:</strong> Standard coverage is <strong>4 continuous hours</strong>. Additional Time is billed at <strong>₹2,500/hr</strong>.</li>
+                  <li><strong>On-Site Team (2 Attendants):</strong> <strong>Two dedicated attendants</strong> will handle the photo booth, smooth guest coordination, and management according to the photo booth throughout your booking.</li>
                   <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops. Host agrees to arrange a backdrop/clean wall, a covered <strong>6×6 ft</strong> space, and one nearby power outlet.</li>
                   <li><strong>Cancellation &amp; Rescheduling:</strong> Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</li>
                   <li><strong>Equipment Care &amp; Privacy:</strong> Host agrees to provide a safe, dry setup area. Guest photos are never posted publicly without host consent.</li>
@@ -260,7 +276,12 @@
       const bGuests = document.getElementById('bGuests');
       const bVenue = document.getElementById('bVenue');
       const bCity = document.getElementById('bCity');
-      const bExtraHours = document.getElementById('bExtraHours');
+      const extraHrsBox = document.getElementById('extraHrsBox');
+      const bExtraToggle = document.getElementById('bExtraToggle');
+      const hrsMinus = document.getElementById('hrsMinus');
+      const hrsPlus = document.getElementById('hrsPlus');
+      const hrsValDisplay = document.getElementById('hrsValDisplay');
+      const endTimeLabel = document.getElementById('endTimeLabel');
       const endTimeVal = document.getElementById('endTimeVal');
       const step2TimeVal = document.getElementById('step2TimeVal');
       const bLayout = document.getElementById('bLayout');
@@ -273,6 +294,8 @@
       const btnConfirm = document.getElementById('btnConfirmBooking');
       const wizCard = document.getElementById('wizardCard');
 
+      let extraHours = 0;
+
       bEvent.addEventListener('change', () => {
         const isOther = bEvent.value === 'Other → The Wildcard';
         otherWrap.classList.toggle('is-show', isOther);
@@ -280,7 +303,7 @@
       });
 
       function numsOnly(el) { el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, ''); }); }
-      numsOnly(bGuests); numsOnly(bExtraHours); numsOnly(bPhone);
+      numsOnly(bGuests); numsOnly(bPhone);
 
       /* Format HH:MM + addHours into readable 12-hr time window (handles midnight wrap!) */
       function format12h(totalMins) {
@@ -296,7 +319,7 @@
         if (!bStartTime.value) return null;
         const [sh, sm] = bStartTime.value.split(':').map(Number);
         if (isNaN(sh) || isNaN(sm)) return null;
-        const extra = Number(bExtraHours.value || '0');
+        const extra = bExtraToggle.checked ? extraHours : 0;
         const totalHrs = 4 + extra;
         const startMins = sh * 60 + sm;
         const endMins = startMins + totalHrs * 60;
@@ -310,6 +333,20 @@
         };
       }
 
+      function syncStepperUI() {
+        const on = bExtraToggle.checked;
+        extraHrsBox.classList.toggle('is-enabled', on);
+        if (on && extraHours < 1) extraHours = 1;
+        if (!on) extraHours = 0;
+        if (hrsValDisplay) hrsValDisplay.textContent = on ? `${extraHours} ${extraHours === 1 ? 'hr' : 'hrs'}` : '0 hrs';
+        if (endTimeLabel) {
+          endTimeLabel.textContent = on
+            ? `Auto-Calculated Session Window (4 hrs + ${extraHours} extra)`
+            : 'Auto-Calculated Session Window (4 hrs base)';
+        }
+        refreshTimeReadouts();
+      }
+
       function refreshTimeReadouts() {
         const w = computeTimeWindow();
         if (!w) {
@@ -321,50 +358,130 @@
         if (step2TimeVal) step2TimeVal.textContent = w.display;
       }
 
+      bExtraToggle.addEventListener('change', syncStepperUI);
+      hrsMinus.addEventListener('click', () => {
+        if (!bExtraToggle.checked) return;
+        extraHours = Math.max(1, extraHours - 1);
+        syncStepperUI();
+      });
+      hrsPlus.addEventListener('click', () => {
+        if (!bExtraToggle.checked) return;
+        extraHours = Math.min(8, extraHours + 1);
+        syncStepperUI();
+      });
+
       bStartTime.addEventListener('input', refreshTimeReadouts);
       bStartTime.addEventListener('change', refreshTimeReadouts);
-      bExtraHours.addEventListener('input', refreshTimeReadouts);
-      refreshTimeReadouts();
+      syncStepperUI();
 
-      /* Populate layout dropdown starting BLANK (nothing auto-filled!) */
+      /* Populate layout dropdown with automatic package matching */
+      const CAT_TO_PKG = {
+        strips: 'Vintage Korean Strips',
+        '3-pose': 'Studio Grid – 3/4 Pose',
+        '4-pose': 'Studio Grid – 3/4 Pose',
+        '2-pose': 'Twin Frame – 2 Pose',
+        '1-pose': 'Spotlight Portrait – 1 Pose',
+      };
+      const pkgCards = Array.from(document.querySelectorAll('.pkg-radio-card'));
+      const syncMatchNote = document.getElementById('syncMatchNote');
       const cats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
-      bLayout.innerHTML = `<option value="">— Select your layout —</option>` + cats.map((cat) => {
-        const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
-        return `<optgroup label="${cat.catalogueTitle}">${items.map((l) => `<option value="${l.id}">${l.name} (${l.size})</option>`).join('')}</optgroup>`;
-      }).join('');
 
-      function renderMiniPreview() {
-        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
-        if (!l) {
-          bPreview.innerHTML = '<span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to see its preview here ✦</span>';
-          return;
-        }
-        bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--accent);display:block;">${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
+      function populateLayoutOptions(highlightPkgName = '') {
+        const currentVal = bLayout.value;
+        const sortedCats = highlightPkgName
+          ? [...cats].sort((a, b) => (CAT_TO_PKG[a.id] === highlightPkgName ? -1 : 1) - (CAT_TO_PKG[b.id] === highlightPkgName ? -1 : 1))
+          : cats;
+        bLayout.innerHTML = `<option value="">— Select a layout (optional if package picked) —</option>` + sortedCats.map((cat) => {
+          const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
+          const pkgForCat = CAT_TO_PKG[cat.id];
+          const suffix = highlightPkgName
+            ? (pkgForCat === highlightPkgName ? ' ✓ Included in selected package' : ` · switches to ${pkgForCat}`)
+            : ` · ${pkgForCat}`;
+          return `<optgroup label="${cat.catalogueTitle}${suffix}">${items.map((l) => `<option value="${l.id}">${l.name} (${l.size})</option>`).join('')}</optgroup>`;
+        }).join('');
+        if (currentVal && OTS_LAYOUTS.some((l) => l.id === currentVal)) bLayout.value = currentVal;
       }
-      bLayout.addEventListener('change', renderMiniPreview);
+      populateLayoutOptions('');
 
       let step = 0;
       let maxUnlocked = 0;
       let selectedPkg = '';
       let basePrice = 0;
 
-      /* Only pre-select package/layout if explicitly clicked from Packages/Layouts page via URL param */
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('package')) {
-        const match = Array.from(document.querySelectorAll('.pkg-radio-card')).find((c) => c.dataset.pkg === params.get('package'));
-        if (match) { match.classList.add('is-selected'); selectedPkg = match.dataset.pkg; basePrice = Number(match.dataset.price); }
-      }
-      if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) {
-        bLayout.value = params.get('layout');
-        renderMiniPreview();
+      function updateMatchBanner(msg) {
+        if (!syncMatchNote) return;
+        if (!msg) { syncMatchNote.style.display = 'none'; syncMatchNote.textContent = ''; return; }
+        syncMatchNote.textContent = msg;
+        syncMatchNote.style.display = 'block';
       }
 
-      document.querySelectorAll('.pkg-radio-card').forEach((card) => {
+      function selectPackageCard(pkgName, notify = false) {
+        const match = pkgCards.find((c) => c.dataset.pkg === pkgName);
+        if (!match) return;
+        pkgCards.forEach((c) => c.classList.remove('is-selected'));
+        match.classList.add('is-selected');
+        selectedPkg = match.dataset.pkg;
+        basePrice = Number(match.dataset.price);
+        if (notify) window.otsToast(`Auto-matched: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')})`);
+      }
+
+      function renderMiniPreview() {
+        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        if (!l) {
+          bPreview.innerHTML = '<span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to preview it &amp; auto-match its package ✦</span>';
+          return;
+        }
+        bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--accent);display:block;">${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
+      }
+
+      bLayout.addEventListener('change', () => {
+        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        if (l) {
+          const matchedPkg = CAT_TO_PKG[l.category];
+          const prevPkg = selectedPkg;
+          selectPackageCard(matchedPkg, prevPkg !== matchedPkg);
+          populateLayoutOptions(matchedPkg);
+          updateMatchBanner(`✓ Auto-matched package: ${matchedPkg} (₹${basePrice.toLocaleString('en-IN')}) — ready to Continue →`);
+        } else if (selectedPkg) {
+          updateMatchBanner(`✓ Selected package: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')}) — you can Continue right now, or pick a matching layout anytime.`);
+        } else {
+          updateMatchBanner('');
+        }
+        renderMiniPreview();
+      });
+
+      /* Only pre-select package/layout if explicitly clicked from Packages/Layouts page via URL param */
+      const normalizeDash = (s) => String(s || '').replace(/[\u2013\u2014]/g, '-').trim().toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('layout') && OTS_LAYOUTS.some((l) => l.id === params.get('layout'))) {
+        bLayout.value = params.get('layout');
+        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        const matchedPkg = CAT_TO_PKG[l.category];
+        selectPackageCard(matchedPkg, false);
+        populateLayoutOptions(matchedPkg);
+        renderMiniPreview();
+        updateMatchBanner(`✓ Auto-matched package: ${matchedPkg} (₹${basePrice.toLocaleString('en-IN')}) for ${l.name}`);
+      } else if (params.get('package')) {
+        const target = normalizeDash(params.get('package'));
+        const match = pkgCards.find((c) => normalizeDash(c.dataset.pkg) === target);
+        if (match) {
+          selectPackageCard(match.dataset.pkg, false);
+          populateLayoutOptions(match.dataset.pkg);
+          updateMatchBanner(`✓ Selected package: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')}) — ready to Continue, or pick a matching layout below.`);
+        }
+      }
+
+      pkgCards.forEach((card) => {
         card.addEventListener('click', () => {
-          document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.remove('is-selected'));
-          card.classList.add('is-selected');
-          selectedPkg = card.dataset.pkg;
-          basePrice = Number(card.dataset.price);
+          selectPackageCard(card.dataset.pkg, false);
+          // Clear layout only if it belonged to a different package
+          const currentLayout = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+          if (currentLayout && CAT_TO_PKG[currentLayout.category] !== selectedPkg) {
+            bLayout.value = '';
+            renderMiniPreview();
+          }
+          populateLayoutOptions(selectedPkg);
+          updateMatchBanner(`✓ Selected package: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')}) — you can Continue right now, or optionally pick a matching layout below.`);
         });
       });
 
@@ -394,9 +511,11 @@
           return true;
         }
         if (idx === 1) {
-          if (!selectedPkg) return shakeAlert('Please select one of our 4 packages.');
-          if (bExtraHours.value.trim() === '') return shakeAlert('Please enter additional hours (0 if none).', bExtraHours);
-          if (!bLayout.value) return shakeAlert('Please select your preferred print layout.', bLayout);
+          if (bLayout.value && !selectedPkg) {
+            const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+            if (l && CAT_TO_PKG[l.category]) selectPackageCard(CAT_TO_PKG[l.category], false);
+          }
+          if (!selectedPkg && !bLayout.value) return shakeAlert('Please choose either a package or a print layout to continue.');
           return true;
         }
         if (idx === 2) {
@@ -411,7 +530,7 @@
 
       function money(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
       function computeTotals() {
-        const extra = Number(bExtraHours.value || '0');
+        const extra = bExtraToggle.checked ? extraHours : 0;
         const total = basePrice + extra * 2500;
         const advance = Math.round(total * 0.25);
         return { extra, total, advance, balance: total - advance };
@@ -427,11 +546,14 @@
           Date: bDate.value,
           'Time Slot': w ? w.display : '—',
           'Guest Count': `${bGuests.value} guests`,
+          'On-Site Team': '2 Attendants (booth & guest management)',
           Venue: bVenue.value.trim(),
           City: bCity.value.trim(),
-          Package: `${selectedPkg} (${money(t.total)})`,
+          Package: t.extra > 0
+            ? `${selectedPkg} + ${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'} (${money(t.total)})`
+            : `${selectedPkg} (${money(t.total)})`,
           '25% Advance': money(t.advance),
-          Layout: l ? `${l.name} (${l.size})` : '',
+          Layout: l ? `${l.name} (${l.size})` : `Any ${selectedPkg} layout (finalize with team)`,
           Name: bName.value.trim(),
           Phone: bPhone.value.trim(),
           Email: bEmail.value.trim(),
@@ -522,11 +644,13 @@
 
       document.getElementById('btnNewBooking').addEventListener('click', () => {
         document.getElementById('wizardForm').reset();
-        selectedPkg = ''; basePrice = 0; maxUnlocked = 0;
-        document.querySelectorAll('.pkg-radio-card').forEach((c) => c.classList.remove('is-selected'));
+        selectedPkg = ''; basePrice = 0; maxUnlocked = 0; extraHours = 0;
+        pkgCards.forEach((c) => c.classList.remove('is-selected'));
         otherWrap.classList.remove('is-show');
+        populateLayoutOptions('');
+        updateMatchBanner('');
         renderMiniPreview();
-        refreshTimeReadouts();
+        syncStepperUI();
         agreeCheck.checked = false;
         btnConfirm.disabled = true;
         document.getElementById('bookingConfirmedView').style.display = 'none';

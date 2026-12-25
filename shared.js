@@ -375,24 +375,53 @@
     cloak.remove();
   }
 
-  /* Scroll Effects + Above-Viewport Reveal Sweep */
+  /* Scroll Effects (GPU-accelerated scaleX + passive touchmove/resize/pageshow for iOS Safari & PC parity!) */
   const filmFill = document.getElementById('filmProgressFill');
   const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]'));
   const dials = Array.from(document.querySelectorAll('[data-rotate]'));
+  const revealTargets = Array.from(document.querySelectorAll('.reveal, .reveal-arch, .mask-inner'));
+
+  function sweepVisibleReveals() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    revealTargets.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      if (el.getBoundingClientRect().top <= vh + 90) {
+        el.classList.add('is-visible');
+        el.querySelectorAll('.mask-inner').forEach((m) => m.classList.add('is-visible'));
+      }
+    });
+  }
+
   let ticking = false;
   function onScroll() {
-    const sy = window.scrollY;
-    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (filmFill) filmFill.style.width = `${Math.min(100, (sy / maxS) * 100).toFixed(2)}%`;
+    const sy = window.scrollY || window.pageYOffset || 0;
+    const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    const maxS = Math.max(1, docH - (window.innerHeight || 1));
+    const prog = Math.max(0, Math.min(1, sy / maxS));
+    if (filmFill) filmFill.style.transform = `scaleX(${prog.toFixed(4)})`;
     if (siteHeader) siteHeader.classList.toggle('is-scrolled', sy > 24);
-    parallaxItems.forEach((el) => { el.style.translate = `0 ${(sy * (parseFloat(el.dataset.parallax) || 0.05)).toFixed(1)}px`; });
-    dials.forEach((el) => { el.style.transform = `rotate(${(sy * (parseFloat(el.dataset.rotate) || 0.16)).toFixed(1)}deg)`; });
+    parallaxItems.forEach((el) => {
+      const f = parseFloat(el.dataset.parallax) || 0.05;
+      el.style.translate = `0 ${(sy * f).toFixed(1)}px`;
+    });
+    dials.forEach((el) => {
+      const r = parseFloat(el.dataset.rotate) || 0.16;
+      el.style.transform = `rotate(${(sy * r).toFixed(1)}deg)`;
+    });
+    sweepVisibleReveals();
     ticking = false;
   }
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+  function scheduleScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }
+
+  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  window.addEventListener('touchmove', scheduleScroll, { passive: true });
+  window.addEventListener('resize', scheduleScroll, { passive: true });
+  window.addEventListener('pageshow', scheduleScroll);
   onScroll();
 
-  const revealTargets = Array.from(document.querySelectorAll('.reveal, .reveal-arch, .mask-inner'));
   const revObs = new IntersectionObserver((entries, obs) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
@@ -401,21 +430,9 @@
         obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px 90px 0px' });
   revealTargets.forEach((el) => revObs.observe(el));
-
-  function sweepVisibleReveals() {
-    const vh = window.innerHeight || 800;
-    revealTargets.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      if (el.getBoundingClientRect().top <= vh + 80) {
-        el.classList.add('is-visible');
-        el.querySelectorAll('.mask-inner').forEach((m) => m.classList.add('is-visible'));
-      }
-    });
-  }
-  window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
-  setTimeout(sweepVisibleReveals, 120);
+  setTimeout(sweepVisibleReveals, 140);
 
   /* Global Copy Helper */
   document.addEventListener('click', async (e) => {
