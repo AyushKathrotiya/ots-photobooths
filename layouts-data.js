@@ -387,7 +387,7 @@ function renderPrintFrameHTML(layout, mode = 'blueprint', scale = 1) {
       return `
         <div class="pf-slot pf-photo-slot ${outline} ${span}">
           <span class="slot-num-badge">${slot.num}</span>
-          <img src="${slot.img}" alt="Demo pose ${slot.num}" class="slot-hover-img" loading="lazy" />
+          <img src="${slot.img}" alt="Demo pose ${slot.num}" class="slot-hover-img" loading="lazy" decoding="async" />
         </div>`;
     })
     .join('');

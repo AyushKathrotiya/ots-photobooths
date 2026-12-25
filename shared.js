@@ -1,44 +1,23 @@
 /* ============================================================
    OTS PhotoBooths — Shared Multi-Page Engine
    - ONLY Lens Iris & Flash Intro (NO Skip button! Centered countdown!)
-   - 6 Red / Pink / Rose Live UI Themes (Velvet & Blush kept + 4 new!)
-   - On-Website CTA Label Options Switcher ("Book Now" replacement tester)
+   - Official Locked Theme: Velvet & Ivory
+   - Official Locked CTA: Make It Yours
    - Creative Stitched Capsule Navbar + Mobile Touch/Hover Parity
    - Structured Multi-Column Footer with 4 separate icon contact rows
-   - Scroll Reveals + Floating Charms + Toast + Copy Helper
+   - Butter-Smooth Scroll Effects + Floating Charms + Toast + Copy Helper
    ============================================================ */
 
 (function () {
   const PAGE = document.body.dataset.page || 'home';
+  const CTA_LABEL = 'Make It Yours';
 
-  /* 6 Red / Pink / Rose Aesthetic Palettes */
-  const THEMES = [
-    { id: 'velvet', label: 'Velvet & Ivory', dots: ['#7A1624', '#FAF6F0', '#B88D38'] },
-    { id: 'blush', label: 'Blush & Crimson', dots: ['#A11516', '#FCE4E9', '#C76D7E'] },
-    { id: 'rosewater', label: 'Rosewater & Wine', dots: ['#6E142D', '#FBF0F2', '#C47A87'] },
-    { id: 'cherry', label: 'Cherry & Cream', dots: ['#B81D2B', '#FADEE1', '#D16C79'] },
-    { id: 'peony', label: 'Peony & Berry', dots: ['#8C1D40', '#FDEEF2', '#CF9664'] },
-    { id: 'ruby', label: 'Ruby & Velvet', dots: ['#9B112B', '#FAF0F1', '#C99A4E'] },
-  ];
-
-  /* On-Website CTA Button Name Options (replaces "Book Now" for user to pick!) */
-  const CTA_OPTIONS = [
-    'Save My Date',
-    'Lock Your Night',
-    'Bring the Booth',
-    'Claim Your Slot',
-    'Make It Yours',
-    'Book the Magic',
-  ];
-
-  const savedTheme = THEMES.some((t) => t.id === localStorage.getItem('ots_theme'))
-    ? localStorage.getItem('ots_theme')
-    : 'velvet';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-
-  let savedCta = CTA_OPTIONS.includes(localStorage.getItem('ots_cta_label'))
-    ? localStorage.getItem('ots_cta_label')
-    : CTA_OPTIONS[0];
+  // Lock official brand theme: Velvet & Ivory
+  document.documentElement.setAttribute('data-theme', 'velvet');
+  try {
+    localStorage.removeItem('ots_theme');
+    localStorage.removeItem('ots_cta_label');
+  } catch (_) {}
 
   /* Toast Helper */
   let toastEl = document.getElementById('toastMsg');
@@ -134,36 +113,11 @@
           </nav>
 
           <div class="nav-actions">
-            <!-- Red & Pink Theme Switcher -->
-            <div class="nav-dd" id="themeDd">
-              <button type="button" class="nav-dd-btn" data-dd-toggle="themeDd" aria-expanded="false">Colors ▾</button>
-              <div class="nav-dd-menu" role="menu">
-                <div class="nav-dd-label">Red &amp; Pink UI Themes</div>
-                ${THEMES.map((t) => `
-                  <button type="button" class="nav-dd-item" data-theme-pick="${t.id}">
-                    <span>${t.label}</span>
-                    <span class="theme-dots">${t.dots.map((d) => `<span class="theme-dot" style="background:${d};"></span>`).join('')}</span>
-                  </button>`).join('')}
-              </div>
-            </div>
-
-            <!-- CTA Button Name Tester (Choose replacement for "Book Now") -->
-            <div class="nav-dd" id="ctaDd">
-              <button type="button" class="nav-dd-btn" data-dd-toggle="ctaDd" aria-expanded="false">CTA ▾</button>
-              <div class="nav-dd-menu" role="menu">
-                <div class="nav-dd-label">Pick Button Name (Preview)</div>
-                ${CTA_OPTIONS.map((lbl, idx) => `
-                  <button type="button" class="nav-dd-item" data-cta-pick="${lbl}">
-                    <span>${lbl}</span><small>0${idx + 1}</small>
-                  </button>`).join('')}
-              </div>
-            </div>
-
             <button type="button" class="nav-replay-ico" id="replayLensBtn" title="Replay Lens Intro">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
             </button>
 
-            <a href="booking.html" class="btn btn-primary btn-sm" data-cta-target><span class="cta-text">${savedCta}</span> <span class="btn-arrow">→</span></a>
+            <a href="booking.html" class="btn btn-primary btn-sm" data-cta-target><span class="cta-text">${CTA_LABEL}</span> <span class="btn-arrow">→</span></a>
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
           </div>
         </div>
@@ -172,16 +126,7 @@
       <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
         ${navItems.map((n) => `<a href="${n.href}" class="${PAGE === n.id ? 'is-active' : ''}">${n.label}</a>`).join('')}
         <a href="terms.html" class="${PAGE === 'terms' ? 'is-active' : ''}" style="font-size:1.15rem;opacity:0.88;">Terms &amp; Policy</a>
-
-        <div style="font-size:0.64rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--metal-light);margin-top:0.35rem;">Try Color Theme</div>
-        <div class="mobile-chip-group">
-          ${THEMES.map((t) => `<button type="button" class="btn btn-outline-light btn-sm" style="padding:0.36rem 0.72rem;font-size:0.6rem;" data-theme-pick="${t.id}">${t.label.split(' ')[0]}</button>`).join('')}
-        </div>
-
-        <div style="font-size:0.64rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--metal-light);margin-top:0.25rem;">Try Button Name</div>
-        <div class="mobile-chip-group">
-          ${CTA_OPTIONS.map((lbl) => `<button type="button" class="btn btn-outline-light btn-sm" style="padding:0.34rem 0.68rem;font-size:0.58rem;" data-cta-pick="${lbl}">${lbl}</button>`).join('')}
-        </div>
+        <a href="booking.html" class="btn btn-gold btn-sm" style="margin-top:0.65rem;" data-cta-target><span class="cta-text">${CTA_LABEL}</span> <span class="btn-arrow">→</span></a>
       </div>
     `;
   }
@@ -281,31 +226,8 @@
     });
   }
 
-  /* Theme Switcher */
-  function applyTheme(id, notify = false) {
-    document.documentElement.setAttribute('data-theme', id);
-    localStorage.setItem('ots_theme', id);
-    document.querySelectorAll('[data-theme-pick]').forEach((b) => b.classList.toggle('is-selected', b.dataset.themePick === id));
-    const found = THEMES.find((t) => t.id === id);
-    if (notify && found) window.otsToast(`Theme: ${found.label}`);
-  }
-  applyTheme(savedTheme, false);
-  document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => { closeAllDD(); closeMobileMenu(); applyTheme(btn.dataset.themePick, true); });
-  });
-
-  /* CTA Button Label Live Preview Switcher */
-  function applyCtaLabel(lbl, notify = false) {
-    savedCta = lbl;
-    localStorage.setItem('ots_cta_label', lbl);
-    document.querySelectorAll('[data-cta-target] .cta-text').forEach((el) => { el.textContent = lbl; });
-    document.querySelectorAll('[data-cta-pick]').forEach((b) => b.classList.toggle('is-selected', b.dataset.ctaPick === lbl));
-    if (notify) window.otsToast(`Button preview: "${lbl} →"`);
-  }
-  applyCtaLabel(savedCta, false);
-  document.querySelectorAll('[data-cta-pick]').forEach((btn) => {
-    btn.addEventListener('click', () => { closeAllDD(); closeMobileMenu(); applyCtaLabel(btn.dataset.ctaPick, true); });
-  });
+  /* Apply official locked CTA text to any dynamic targets */
+  document.querySelectorAll('[data-cta-target] .cta-text').forEach((el) => { el.textContent = CTA_LABEL; });
 
   /* Mobile & Touch Hover Parity (only triggers on real taps on display cards, NEVER on form controls or scroll drags!) */
   const touchSelector = '.btn, .hub-card, .rate-card, .moment-tile, .dev-step-card, .faq-item, .terms-card, .term-pill-card, .backdrop-notice, .extra-time-card, .contact-card-dark, .nav-link, .k-pol-card, .k-stamp-seal, .live-strip-frame';
@@ -431,6 +353,8 @@
     });
   }
 
+  const isDesktopScroll = () => window.innerWidth > 1020;
+
   let ticking = false;
   function onScroll() {
     const sy = window.scrollY || window.pageYOffset || 0;
@@ -441,15 +365,17 @@
       lastScrolled = isSc;
       siteHeader.classList.toggle('is-scrolled', isSc);
     }
-    for (let i = 0; i < parallaxItems.length; i++) {
-      const el = parallaxItems[i];
-      const f = parseFloat(el.dataset.parallax) || 0.05;
-      el.style.translate = `0 ${(sy * f).toFixed(1)}px`;
-    }
-    for (let i = 0; i < dials.length; i++) {
-      const el = dials[i];
-      const r = parseFloat(el.dataset.rotate) || 0.16;
-      el.style.transform = `rotate(${(sy * r).toFixed(1)}deg)`;
+    if (isDesktopScroll()) {
+      for (let i = 0; i < parallaxItems.length; i++) {
+        const el = parallaxItems[i];
+        const f = parseFloat(el.dataset.parallax) || 0.05;
+        el.style.translate = `0 ${(sy * f).toFixed(1)}px`;
+      }
+      for (let i = 0; i < dials.length; i++) {
+        const el = dials[i];
+        const r = parseFloat(el.dataset.rotate) || 0.16;
+        el.style.transform = `rotate(${(sy * r).toFixed(1)}deg)`;
+      }
     }
     ticking = false;
   }

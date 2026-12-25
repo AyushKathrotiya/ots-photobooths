@@ -476,8 +476,8 @@ a { color: inherit; text-decoration: none; }
 /* ============================================================
    FLOATING TINY PHOTO OBJECTS (Active on Desktop & Mobile!)
    ============================================================ */
-.ambient-objects { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-.ambient-item { position: absolute; color: var(--accent); opacity: 0.12; will-change: transform, translate; }
+.ambient-objects { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; transform: translateZ(0); }
+.ambient-item { position: absolute; color: var(--accent); opacity: 0.12; }
 .ambient-item.gold { color: var(--metal); opacity: 0.24; }
 .a-1 { top: 14%; left: 3%; width: 40px; animation: floatSpin 22s linear infinite; }
 .a-2 { top: 22%; right: 5%; width: 22px; animation: twinkle 4.4s ease-in-out infinite; }
@@ -871,10 +871,15 @@ a { color: inherit; text-decoration: none; }
   background: var(--cream-card); border-radius: var(--r-md);
   padding: 1.65rem 1.45rem 1.35rem;
   border: 1.5px solid rgba(142,104,30,0.28); box-shadow: var(--shadow-soft);
-  transition: transform 0.38s var(--ease-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+  transition: border-color 0.25s ease, transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
   cursor: pointer;
+  contain: layout style;
 }
-.layout-card:hover, .layout-card.is-touched, .layout-card:active { transform: translateY(-9px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
+@media (hover: hover) {
+  .layout-card:hover { transform: translateY(-9px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
+  .layout-card:hover .print-frame { transform: scale(1.055); }
+}
+.layout-card.is-previewing, .layout-card.is-touched { border-color: var(--accent); }
 .layout-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; margin-bottom: 1.2rem; }
 .layout-code { font-family: var(--font-italic); font-style: italic; font-size: 1.02rem; font-weight: 700; color: var(--metal-dark); }
 .layout-card-title { font-family: var(--font-serif); font-size: 1.18rem; color: var(--ink); line-height: 1.25; }
@@ -893,14 +898,16 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255,255,255,0.9); color: var(--accent);
   border: 1px solid rgba(142,104,30,0.38); transition: opacity 0.25s ease;
 }
-.layout-card:hover .hover-hint-pill, .layout-card.is-touched .hover-hint-pill { opacity: 0; }
+.layout-card:hover .hover-hint-pill,
+.layout-card.is-previewing .hover-hint-pill,
+.layout-card.is-touched .hover-hint-pill { opacity: 0; }
 
 .print-frame {
   background: #fffdf9; border: 2px solid var(--accent); padding: 7px;
   box-shadow: 0 14px 28px -12px rgba(24,8,12,0.26);
-  display: grid; gap: 5px; transition: transform 0.45s var(--ease-spring);
+  display: grid; gap: 5px; transition: transform 0.4s var(--ease-expo);
 }
-.layout-card:hover .print-frame, .layout-card.is-touched .print-frame { transform: scale(1.055); }
+.layout-card.is-previewing .print-frame, .layout-card.is-touched .print-frame { transform: scale(1.03); }
 .print-frame.double-border { outline: 1.5px solid var(--metal); outline-offset: -4px; padding: 9px; }
 
 .pf-strip-v3 { width: 112px; height: 282px; grid-template-rows: 1fr 1fr 1fr 0.52fr; }
@@ -924,17 +931,19 @@ a { color: inherit; text-decoration: none; }
 .event-slot-text { font-family: var(--font-script); font-size: 0.64rem; font-weight: 700; line-height: 1.05; color: var(--accent); }
 .span-col-2 { grid-column: span 2; } .span-col-3 { grid-column: span 3; } .span-row-2 { grid-row: span 2; }
 
-.slot-hover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: 0; transform: scale(1.1); transition: opacity 0.42s var(--ease-expo), transform 0.55s var(--ease-expo); z-index: 2; }
-.slot-num-badge { position: relative; z-index: 1; transition: opacity 0.28s ease, transform 0.3s ease; }
+.slot-hover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: 0; transform: scale(1.06); transition: opacity 0.32s var(--ease-expo), transform 0.42s var(--ease-expo); z-index: 2; }
+.slot-num-badge { position: relative; z-index: 1; transition: opacity 0.24s ease, transform 0.26s ease; }
 
-/* Hover OR mobile tap (.is-touched) reveals photos cleanly! */
+/* Whole-card hover, touch, or scroll preview (.is-previewing / .is-touched) reveals photos cleanly! */
 .layout-card:hover .mode-hover-blueprint .slot-hover-img,
+.layout-card.is-previewing .mode-hover-blueprint .slot-hover-img,
 .layout-card.is-touched .mode-hover-blueprint .slot-hover-img,
 .pf-photo-slot:hover .slot-hover-img,
 .pf-photo-slot.is-touched .slot-hover-img,
 .print-frame.mode-photo .slot-hover-img { opacity: 1; transform: scale(1); }
 
 .layout-card:hover .mode-hover-blueprint .slot-num-badge,
+.layout-card.is-previewing .mode-hover-blueprint .slot-num-badge,
 .layout-card.is-touched .mode-hover-blueprint .slot-num-badge,
 .pf-photo-slot:hover .slot-num-badge,
 .pf-photo-slot.is-touched .slot-num-badge,

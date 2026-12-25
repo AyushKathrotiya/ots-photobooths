@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
   <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ots_theme') || 'velvet');</script>
+  <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="layouts">
   <div id="siteHeaderSlot"></div>
@@ -20,7 +20,7 @@
       <div class="container">
         <div class="cute-doodle-badge">✺ Hover or Tap Any Frame to Preview</div>
         <h1 class="display-heading">Pick your <span class="accent-script">signature</span> <span class="accent-italic">frame.</span></h1>
-        <p class="lead">Choose any category from the dropdown below — hover (on PC) or <em>tap any numbered box</em> (on mobile) to reveal real demo photos inside!</p>
+        <p class="lead">Choose any category from the dropdown below — hover, touch, or <em>scroll inside any card</em> to reveal real demo photos instantly!</p>
       </div>
     </section>
 
@@ -110,7 +110,55 @@
       let currentCat = (reqCat && LAYOUT_CATEGORIES.some((c) => c.id === reqCat)) ? reqCat : 'strips';
       if (dd) dd.value = currentCat;
 
+      let activePreviewCard = null;
+      let touchStartY = 0;
+      let touchStartX = 0;
+      let didDrag = false;
+      let moveRaf = false;
+      let lastTouchPt = null;
+
+      function setPreviewCard(card) {
+        if (!card || viewMode !== 'blueprint' || card === activePreviewCard) return;
+        if (activePreviewCard) activePreviewCard.classList.remove('is-previewing');
+        card.classList.add('is-previewing');
+        activePreviewCard = card;
+      }
+
+      /* Whole-card passive touch & scroll preview (zero preventDefault = butter-smooth scroll!) */
+      grid.addEventListener('touchstart', (e) => {
+        if (viewMode !== 'blueprint') return;
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        didDrag = false;
+        const card = e.target.closest('.layout-card');
+        if (card) setPreviewCard(card);
+      }, { passive: true });
+
+      grid.addEventListener('touchmove', (e) => {
+        if (viewMode !== 'blueprint') return;
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        if (Math.abs(t.clientY - touchStartY) > 10 || Math.abs(t.clientX - touchStartX) > 10) {
+          didDrag = true;
+        }
+        lastTouchPt = { x: t.clientX, y: t.clientY };
+        if (!moveRaf) {
+          moveRaf = true;
+          requestAnimationFrame(() => {
+            if (lastTouchPt) {
+              const hit = document.elementFromPoint(lastTouchPt.x, lastTouchPt.y);
+              const card = hit && hit.closest ? hit.closest('.layout-card') : null;
+              if (card) setPreviewCard(card);
+            }
+            moveRaf = false;
+          });
+        }
+      }, { passive: true });
+
       function render() {
+        activePreviewCard = null;
         const cat = LAYOUT_CATEGORIES.find((c) => c.id === currentCat) || LAYOUT_CATEGORIES[0];
         catTitle.textContent = cat.catalogueTitle;
         catSub.textContent = cat.subtitle;
@@ -124,7 +172,7 @@
             </div>
             <div class="layout-preview-stage">
               ${renderPrintFrameHTML(l, viewMode, 1)}
-              ${viewMode === 'blueprint' ? '<span class="hover-hint-pill">Hover / Tap ✦</span>' : ''}
+              ${viewMode === 'blueprint' ? '<span class="hover-hint-pill">Hover / Touch Card ✦</span>' : ''}
             </div>
             <div class="layout-card-foot">
               <span class="layout-poses-info">${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} • ${l.orientation}</span>
@@ -133,10 +181,6 @@
           </article>
         `).join('');
 
-        /* Full Desktop + Mobile Hover Parity:
-           - Desktop hover reveals photos immediately via CSS :hover.
-           - On touch devices, tapping a card toggles .is-touched to reveal its photos!
-           - Clicking "Preview →" (or tapping an already-revealed card) opens the full modal! */
         const isTouch = window.matchMedia('(hover: none)').matches;
         grid.querySelectorAll('.layout-card').forEach((card) => {
           card.addEventListener('click', (e) => {
@@ -145,10 +189,9 @@
               openModal(card.dataset.id);
               return;
             }
-            if (isTouch && viewMode === 'blueprint' && !card.classList.contains('is-touched')) {
-              grid.querySelectorAll('.layout-card.is-touched').forEach((o) => o.classList.remove('is-touched'));
-              card.classList.add('is-touched');
-              window.otsToast('Tap Preview → or tap again for details!');
+            if (didDrag) { didDrag = false; return; }
+            if (isTouch && viewMode === 'blueprint' && !card.classList.contains('is-previewing')) {
+              setPreviewCard(card);
               return;
             }
             openModal(card.dataset.id);
