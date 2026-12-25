@@ -878,11 +878,11 @@ a { color: inherit; text-decoration: none; }
    LAYOUTS — DROPDOWN + HOVER/TAP-TO-REVEAL DEMO PHOTOS
    ============================================================ */
 .layouts-control-bar {
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.2rem;
-  padding: 1.5rem 1.75rem; background: var(--cream-card); border-radius: var(--r-md);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem;
+  padding: 1.45rem 1.75rem; background: var(--cream-card); border-radius: var(--r-md);
   border: 1.5px solid var(--metal); box-shadow: var(--shadow-soft); margin-bottom: 2.2rem;
 }
-.dropdown-field { display: flex; flex-direction: column; gap: 0.42rem; min-width: min(100%, 310px); flex: 1; max-width: 460px; }
+.dropdown-field { display: flex; flex-direction: column; gap: 0.42rem; min-width: min(100%, 310px); flex: 1; max-width: 560px; }
 .dropdown-field label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
 .styled-select-wrap { position: relative; }
 .styled-select-wrap::after { content: '▾'; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1rem; pointer-events: none; }
@@ -1369,6 +1369,107 @@ a { color: inherit; text-decoration: none; }
 .ots-cal-btn.clear:hover { color: var(--accent); border-color: var(--accent); }
 .ots-cal-btn.today { color: var(--ivory); background: var(--accent); }
 .ots-cal-btn.today:hover { background: var(--accent-deep); transform: scale(1.04); }
+
+/* Theme-Matched Custom Analog Clock Time Picker (Matches Velvet & Ivory Booking!) */
+.ots-clk-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--accent);
+  color: var(--ivory);
+  border-bottom: 1.5px dashed var(--metal-light);
+}
+.ots-clk-readout {
+  display: inline-flex; align-items: baseline; gap: 0.14rem;
+  font-family: var(--font-serif); font-size: 2rem; font-weight: 700; line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ots-clk-part {
+  padding: 0.22rem 0.4rem; border-radius: 10px;
+  background: transparent; color: rgba(255,248,238,0.62);
+  font: inherit; line-height: 1; cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-spring);
+}
+.ots-clk-part:hover { color: var(--ivory); background: rgba(255,255,255,0.12); }
+.ots-clk-part.is-active {
+  background: rgba(255,248,238,0.18); color: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgba(232,202,122,0.52);
+}
+.ots-clk-colon { color: var(--metal-light); font-weight: 600; padding: 0 0.04rem; }
+.ots-clk-ampm {
+  display: flex; flex-direction: column; gap: 0.28rem;
+}
+.ots-clk-ampm button {
+  padding: 0.26rem 0.62rem; border-radius: 999px;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+  color: rgba(255,248,238,0.72);
+  border: 1px solid rgba(255,248,238,0.28);
+  background: transparent;
+  transition: all 0.18s var(--ease-spring);
+}
+.ots-clk-ampm button.is-active {
+  background: var(--metal-light); color: var(--dark-bg);
+  border-color: var(--metal-light);
+  box-shadow: 0 4px 10px -4px rgba(0,0,0,0.4);
+}
+.ots-clk-body {
+  padding: 1.05rem 1rem 0.75rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.72rem;
+}
+.ots-clk-dial {
+  position: relative; width: 226px; height: 226px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 44%, #fffdf8 0%, var(--ivory) 78%, var(--gold-tint) 100%);
+  border: 2px solid var(--metal);
+  box-shadow: inset 0 0 0 5px rgba(184,141,56,0.10), 0 10px 26px -14px rgba(24,8,12,0.34);
+  touch-action: none;
+}
+.ots-clk-hand {
+  position: absolute; left: 50%; bottom: 50%;
+  width: 2.5px; height: 74px; margin-left: -1.25px;
+  background: var(--accent);
+  border-radius: 999px;
+  transform-origin: 50% 100%;
+  transform: rotate(0deg);
+  transition: transform 0.24s var(--ease-spring);
+  pointer-events: none; z-index: 2;
+}
+.ots-clk-hand::after {
+  content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--metal-light);
+}
+.ots-clk-pivot {
+  position: absolute; left: 50%; top: 50%; width: 12px; height: 12px;
+  margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--metal-light); border: 2px solid var(--accent);
+  z-index: 4; pointer-events: none;
+}
+.ots-clk-num {
+  position: absolute; left: 50%; top: 50%;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.84rem; font-weight: 700; color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+  background: transparent; border: none; z-index: 3;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-spring);
+}
+.ots-clk-num:hover { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
+.ots-clk-num.is-selected {
+  background: var(--accent); color: var(--ivory);
+  box-shadow: 0 5px 12px -4px rgba(122,22,36,0.55);
+}
+.ots-clk-fine {
+  display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--metal-dark);
+  text-transform: uppercase;
+}
+.ots-clk-nudge {
+  padding: 0.24rem 0.62rem; border-radius: 999px;
+  border: 1px solid rgba(142,104,30,0.42); background: var(--ivory); color: var(--accent);
+  font-size: 0.72rem; font-weight: 800; line-height: 1.2;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-spring);
+}
+.ots-clk-nudge:hover, .ots-clk-nudge:active { background: var(--accent); color: var(--ivory); transform: scale(1.06); }
 .other-event-wrap { display: none; animation: fadeLift 0.3s var(--ease-expo); }
 .other-event-wrap.is-show { display: flex; }
 

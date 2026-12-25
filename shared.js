@@ -576,4 +576,211 @@
       }
     };
   }
+
+  /* Theme-Matched Custom Analog Clock Time Picker (Enhances all input[type="time"] on PC & Mobile!) */
+  const timeInputs = Array.from(document.querySelectorAll('input[type="time"]'));
+  if (timeInputs.length) {
+    const clkIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`;
+
+    const cBackdrop = document.createElement('div');
+    cBackdrop.className = 'ots-cal-backdrop';
+    cBackdrop.id = 'otsClkBackdrop';
+    cBackdrop.setAttribute('role', 'dialog');
+    cBackdrop.setAttribute('aria-modal', 'true');
+    cBackdrop.setAttribute('aria-label', 'Choose preferred start time');
+    cBackdrop.innerHTML = `
+      <div class="ots-cal-popover" id="otsClkPopover">
+        <div class="ots-clk-head">
+          <div class="ots-clk-readout">
+            <button type="button" class="ots-clk-part is-active" id="otsClkHrBtn" aria-label="Pick hour">07</button>
+            <span class="ots-clk-colon">:</span>
+            <button type="button" class="ots-clk-part" id="otsClkMinBtn" aria-label="Pick minutes">00</button>
+          </div>
+          <div class="ots-clk-ampm" role="group" aria-label="AM or PM">
+            <button type="button" id="otsClkAM">AM</button>
+            <button type="button" id="otsClkPM" class="is-active">PM</button>
+          </div>
+        </div>
+        <div class="ots-clk-body">
+          <div class="ots-clk-dial" id="otsClkDial">
+            <div class="ots-clk-hand" id="otsClkHand"></div>
+            <div class="ots-clk-pivot"></div>
+            <div id="otsClkNums"></div>
+          </div>
+          <div class="ots-clk-fine">
+            <button type="button" class="ots-clk-nudge" id="otsClkMinSub">−1m</button>
+            <span id="otsClkModeHint">Tap an hour</span>
+            <button type="button" class="ots-clk-nudge" id="otsClkMinAdd">+1m</button>
+          </div>
+        </div>
+        <div class="ots-cal-foot">
+          <button type="button" class="ots-cal-btn clear" id="otsClkClear">Clear</button>
+          <button type="button" class="ots-cal-btn today" id="otsClkDone">Set Time</button>
+        </div>
+      </div>`;
+    document.body.appendChild(cBackdrop);
+
+    const hrBtn = cBackdrop.querySelector('#otsClkHrBtn');
+    const minBtn = cBackdrop.querySelector('#otsClkMinBtn');
+    const amBtn = cBackdrop.querySelector('#otsClkAM');
+    const pmBtn = cBackdrop.querySelector('#otsClkPM');
+    const handEl = cBackdrop.querySelector('#otsClkHand');
+    const numsWrap = cBackdrop.querySelector('#otsClkNums');
+    const modeHint = cBackdrop.querySelector('#otsClkModeHint');
+
+    let activeTimeInput = null;
+    let activeTimeTrigger = null;
+    let clkMode = 'hour'; // 'hour' | 'min'
+    let selH12 = 7;
+    let selMin = 0;
+    let selPM = true;
+
+    function fmt24(h12, m, isPM) {
+      let h = h12 % 12;
+      if (isPM) h += 12;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+    function fmt12Label(val) {
+      if (!val || !val.includes(':')) return '';
+      const [hh, mm] = val.split(':').map(Number);
+      if (isNaN(hh) || isNaN(mm)) return '';
+      const suf = hh >= 12 ? 'PM' : 'AM';
+      const h12 = hh % 12 || 12;
+      return `${h12}:${String(mm).padStart(2, '0')} ${suf}`;
+    }
+    function syncTimeTrigger(input, trigger) {
+      const labelEl = trigger.querySelector('.ots-date-label');
+      const lbl = fmt12Label(input.value);
+      if (lbl) {
+        labelEl.textContent = lbl;
+        trigger.classList.remove('is-placeholder');
+      } else {
+        labelEl.textContent = 'Select start time';
+        trigger.classList.add('is-placeholder');
+      }
+    }
+    function renderClock() {
+      hrBtn.textContent = String(selH12).padStart(2, '0');
+      minBtn.textContent = String(selMin).padStart(2, '0');
+      hrBtn.classList.toggle('is-active', clkMode === 'hour');
+      minBtn.classList.toggle('is-active', clkMode === 'min');
+      amBtn.classList.toggle('is-active', !selPM);
+      pmBtn.classList.toggle('is-active', selPM);
+      modeHint.textContent = clkMode === 'hour' ? 'Tap an hour' : 'Tap minutes';
+
+      const angle = clkMode === 'hour' ? ((selH12 % 12) * 30) : (selMin * 6);
+      handEl.style.transform = `rotate(${angle}deg)`;
+
+      const R = 86;
+      let html = '';
+      if (clkMode === 'hour') {
+        for (let i = 1; i <= 12; i++) {
+          const deg = (i % 12) * 30 - 90;
+          const rad = deg * Math.PI / 180;
+          const x = Math.round(Math.cos(rad) * R * 10) / 10;
+          const y = Math.round(Math.sin(rad) * R * 10) / 10;
+          html += `<button type="button" class="ots-clk-num${selH12 === i ? ' is-selected' : ''}" data-val="${i}" style="transform:translate(${x}px,${y}px);">${i}</button>`;
+        }
+      } else {
+        for (let i = 0; i < 12; i++) {
+          const m = i * 5;
+          const deg = i * 30 - 90;
+          const rad = deg * Math.PI / 180;
+          const x = Math.round(Math.cos(rad) * R * 10) / 10;
+          const y = Math.round(Math.sin(rad) * R * 10) / 10;
+          html += `<button type="button" class="ots-clk-num${selMin === m ? ' is-selected' : ''}" data-val="${m}" style="transform:translate(${x}px,${y}px);">${String(m).padStart(2, '0')}</button>`;
+        }
+      }
+      numsWrap.innerHTML = html;
+    }
+    function closeClock() {
+      cBackdrop.classList.remove('is-open');
+      if (activeTimeTrigger) activeTimeTrigger.classList.remove('is-open');
+    }
+    function openClock(input, trigger) {
+      activeTimeInput = input;
+      activeTimeTrigger = trigger;
+      if (input.value && input.value.includes(':')) {
+        const [hh, mm] = input.value.split(':').map(Number);
+        selPM = hh >= 12;
+        selH12 = hh % 12 || 12;
+        selMin = isNaN(mm) ? 0 : mm;
+      } else {
+        selH12 = 7; selMin = 0; selPM = true;
+      }
+      clkMode = 'hour';
+      renderClock();
+      trigger.classList.add('is-open');
+      cBackdrop.classList.add('is-open');
+    }
+    function commitTime(val) {
+      if (!activeTimeInput || !activeTimeTrigger) return;
+      activeTimeInput.value = val;
+      syncTimeTrigger(activeTimeInput, activeTimeTrigger);
+      activeTimeInput.dispatchEvent(new Event('input', { bubbles: true }));
+      activeTimeInput.dispatchEvent(new Event('change', { bubbles: true }));
+      closeClock();
+    }
+
+    hrBtn.addEventListener('click', () => { clkMode = 'hour'; renderClock(); });
+    minBtn.addEventListener('click', () => { clkMode = 'min'; renderClock(); });
+    amBtn.addEventListener('click', () => { selPM = false; renderClock(); });
+    pmBtn.addEventListener('click', () => { selPM = true; renderClock(); });
+    numsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-val]');
+      if (!btn) return;
+      const v = Number(btn.dataset.val);
+      if (clkMode === 'hour') {
+        selH12 = v;
+        clkMode = 'min';
+      } else {
+        selMin = v;
+      }
+      renderClock();
+    });
+    cBackdrop.querySelector('#otsClkMinSub').addEventListener('click', () => {
+      selMin = (selMin + 59) % 60;
+      clkMode = 'min';
+      renderClock();
+    });
+    cBackdrop.querySelector('#otsClkMinAdd').addEventListener('click', () => {
+      selMin = (selMin + 1) % 60;
+      clkMode = 'min';
+      renderClock();
+    });
+    cBackdrop.querySelector('#otsClkClear').addEventListener('click', () => commitTime(''));
+    cBackdrop.querySelector('#otsClkDone').addEventListener('click', () => commitTime(fmt24(selH12, selMin, selPM)));
+    cBackdrop.addEventListener('click', (e) => { if (e.target === cBackdrop) closeClock(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cBackdrop.classList.contains('is-open')) closeClock(); });
+
+    timeInputs.forEach((input) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ots-date-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      input.classList.add('ots-native-date-hidden');
+      input.setAttribute('tabindex', '-1');
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'ots-date-trigger is-placeholder';
+      trigger.innerHTML = `<span class="ots-date-label">Select start time</span>${clkIco}`;
+      trigger.setAttribute('aria-label', 'Open clock to pick preferred start time');
+      wrap.appendChild(trigger);
+
+      syncTimeTrigger(input, trigger);
+      input._otsTimeTrigger = trigger;
+      trigger.addEventListener('click', () => openClock(input, trigger));
+      input.addEventListener('change', () => syncTimeTrigger(input, trigger));
+      if (input.form) {
+        input.form.addEventListener('reset', () => setTimeout(() => syncTimeTrigger(input, trigger), 0));
+      }
+    });
+    window.otsFocusTimeTrigger = function (input) {
+      if (input && input._otsTimeTrigger) {
+        input._otsTimeTrigger.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        input._otsTimeTrigger.focus({ preventScroll: true });
+      }
+    };
+  }
 })();

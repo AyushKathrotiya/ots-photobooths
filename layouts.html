@@ -44,11 +44,6 @@
               </select>
             </div>
           </div>
-
-          <div class="view-mode-switch" role="group" aria-label="Preview mode">
-            <button type="button" class="mode-btn is-active" id="modeBlueprintBtn">Blueprint (Hover/Tap)</button>
-            <button type="button" class="mode-btn" id="modePhotoBtn">All Photos</button>
-          </div>
         </div>
 
         <div class="cat-summary-banner">
@@ -101,10 +96,8 @@
       const grid = document.getElementById('layoutsGrid');
       const catTitle = document.getElementById('catTitle');
       const catSub = document.getElementById('catSubtitle');
-      const bpBtn = document.getElementById('modeBlueprintBtn');
-      const phBtn = document.getElementById('modePhotoBtn');
       const modal = document.getElementById('layoutModal');
-      let viewMode = 'blueprint';
+      const viewMode = 'blueprint';
       const params = new URLSearchParams(window.location.search);
       const reqCat = params.get('cat');
       let currentCat = (reqCat && LAYOUT_CATEGORIES.some((c) => c.id === reqCat)) ? reqCat : 'strips';
@@ -225,8 +218,6 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
       dd.addEventListener('change', () => { currentCat = dd.value; render(); });
-      bpBtn.addEventListener('click', () => { viewMode = 'blueprint'; bpBtn.classList.add('is-active'); phBtn.classList.remove('is-active'); render(); });
-      phBtn.addEventListener('click', () => { viewMode = 'photo'; phBtn.classList.add('is-active'); bpBtn.classList.remove('is-active'); render(); });
 
       render();
     })();

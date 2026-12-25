@@ -491,6 +491,8 @@
         wizCard.classList.add('shake');
         if (focusEl === bDate && window.otsFocusDateTrigger) {
           window.otsFocusDateTrigger(bDate);
+        } else if (focusEl === bStartTime && window.otsFocusTimeTrigger) {
+          window.otsFocusTimeTrigger(bStartTime);
         } else if (focusEl) {
           focusEl.focus();
         }
