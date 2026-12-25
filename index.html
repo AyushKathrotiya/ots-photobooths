@@ -118,27 +118,27 @@
         <div class="marquee-group">
           <span class="event-scene-pill"><span class="ev-ico">💍</span> Wedding : <em>The Big Day</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">✨</span> Reception : <em>The Grand Evening</em></span><span class="marquee-star">♡</span>
-          <span class="event-scene-pill"><span class="ev-ico">🌼</span> Haldi → <em>Haldi Madness</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🌼</span> Haldi : <em>Haldi Madness</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">🪩</span> Sangeet Night : <em>Let’s Nacho</em></span><span class="marquee-star">♡</span>
           <span class="event-scene-pill"><span class="ev-ico">🍸</span> Cocktail <em>&amp; Cheers</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">🎂</span> <em>Birthday</em> Bash</span><span class="marquee-star">♡</span>
           <span class="event-scene-pill"><span class="ev-ico">💌</span> Anniversary : <em>Love Rewind</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">🥂</span> Corporate <em>Gala</em></span><span class="marquee-star">♡</span>
           <span class="event-scene-pill"><span class="ev-ico">🌙</span> House Party : <em>Unfiltered Nights</em></span><span class="marquee-star">✦</span>
-          <span class="event-scene-pill"><span class="ev-ico">🎀</span> Other → <em>The Wildcard</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🎀</span> Other : <em>The Wildcard</em></span><span class="marquee-star">♡</span>
         </div>
         <!-- Seamless Pair 2 (exact clone for infinite seamless RTL loop) -->
         <div class="marquee-group" aria-hidden="true">
           <span class="event-scene-pill"><span class="ev-ico">💍</span> Wedding : <em>The Big Day</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">✨</span> Reception : <em>The Grand Evening</em></span><span class="marquee-star">♡</span>
-          <span class="event-scene-pill"><span class="ev-ico">🌼</span> Haldi → <em>Haldi Madness</em></span><span class="marquee-star">✦</span>
+          <span class="event-scene-pill"><span class="ev-ico">🌼</span> Haldi : <em>Haldi Madness</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">🪩</span> Sangeet Night : <em>Let’s Nacho</em></span><span class="marquee-star">♡</span>
           <span class="event-scene-pill"><span class="ev-ico">🍸</span> Cocktail <em>&amp; Cheers</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">🎂</span> <em>Birthday</em> Bash</span><span class="marquee-star">♡</span>
           <span class="event-scene-pill"><span class="ev-ico">💌</span> Anniversary : <em>Love Rewind</em></span><span class="marquee-star">✦</span>
           <span class="event-scene-pill"><span class="ev-ico">🥂</span> Corporate <em>Gala</em></span><span class="marquee-star">♡</span>
           <span class="event-scene-pill"><span class="ev-ico">🌙</span> House Party : <em>Unfiltered Nights</em></span><span class="marquee-star">✦</span>
-          <span class="event-scene-pill"><span class="ev-ico">🎀</span> Other → <em>The Wildcard</em></span><span class="marquee-star">♡</span>
+          <span class="event-scene-pill"><span class="ev-ico">🎀</span> Other : <em>The Wildcard</em></span><span class="marquee-star">♡</span>
         </div>
       </div>
     </div>
@@ -165,9 +165,9 @@
           <div class="develop-sticky">
             <div class="live-strip-frame">
               <div class="dev-slots-wrap">
-                <div class="dev-slot" id="devSlot1"><img src="assets/pose-couple.jpg" alt="Pose 1" /><span class="dev-slot-label">Pose 1</span></div>
-                <div class="dev-slot" id="devSlot2"><img src="assets/pose-wink.jpg" alt="Pose 2" /><span class="dev-slot-label">Pose 2</span></div>
-                <div class="dev-slot" id="devSlot3"><img src="assets/pose-celebration.jpg" alt="Pose 3" /><span class="dev-slot-label">Pose 3</span></div>
+                <div class="dev-slot" id="devSlot1"><img src="assets/pose-couple.jpg" alt="Pose 1" /><span class="dev-veil" aria-hidden="true"></span><span class="dev-slot-label">Pose 1</span></div>
+                <div class="dev-slot" id="devSlot2"><img src="assets/pose-wink.jpg" alt="Pose 2" /><span class="dev-veil" aria-hidden="true"></span><span class="dev-slot-label">Pose 2</span></div>
+                <div class="dev-slot" id="devSlot3"><img src="assets/pose-celebration.jpg" alt="Pose 3" /><span class="dev-veil" aria-hidden="true"></span><span class="dev-slot-label">Pose 3</span></div>
               </div>
               <div class="live-strip-footer"><strong>Your Event Name</strong><small id="devStripStatus">Scroll to develop…</small></div>
               <div class="dev-progress-bar" aria-hidden="true"><span id="devProgFill"></span></div>
@@ -338,7 +338,7 @@
       }
     })();
 
-    /* Continuous Scroll-Scrubbed "Watch It Develop" (Works smoothly on iOS, Android & PC!) */
+    /* GPU-Composited Scroll-Scrubbed "Watch It Develop" (Zero CPU blur = buttery 60/120fps on iOS, Android & PC!) */
     (function () {
       const section = document.getElementById('how-it-works');
       const steps = Array.from(document.querySelectorAll('.dev-step-card'));
@@ -348,60 +348,75 @@
         document.getElementById('devSlot3'),
       ];
       const imgs = slots.map((s) => (s ? s.querySelector('img') : null));
+      const veils = slots.map((s) => (s ? s.querySelector('.dev-veil') : null));
       const lbls = slots.map((s) => (s ? s.querySelector('.dev-slot-label') : null));
       const status = document.getElementById('devStripStatus');
       const progFill = document.getElementById('devProgFill');
 
       function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+      let lastActiveIdx = -1;
+      let lastStatus = '';
+      let cachedTop = 0;
+      let cachedTravel = 600;
+
+      function measureSection() {
+        if (!section) return;
+        const rect = section.getBoundingClientRect();
+        const sy = window.scrollY || window.pageYOffset || 0;
+        const vh = window.innerHeight || 800;
+        cachedTop = rect.top + sy;
+        cachedTravel = Math.max(260, rect.height - vh * 0.45);
+      }
+
       function paintProgress(p) {
         const clamped = clamp(p, 0, 1);
         if (progFill) progFill.style.transform = `scaleX(${clamped.toFixed(3)})`;
 
-        // Each pose smoothly develops over its scroll slice
+        // Each pose smoothly develops using ONLY GPU-composited opacity + transform!
         const windows = [[0.04, 0.36], [0.30, 0.64], [0.58, 0.90]];
         windows.forEach(([start, end], idx) => {
           const t = clamp((clamped - start) / (end - start), 0, 1);
           const img = imgs[idx];
+          const veil = veils[idx];
           const lbl = lbls[idx];
           if (img) {
-            const blur = (1 - t) * 14;
-            const sepia = (1 - t) * 0.95;
-            const bright = 1 + (1 - t) * 0.22;
-            const op = 0.16 + t * 0.84;
-            const sc = 1.08 - t * 0.08;
-            img.style.filter = `sepia(${sepia.toFixed(2)}) brightness(${bright.toFixed(2)}) blur(${blur.toFixed(1)}px)`;
+            const op = 0.25 + t * 0.75;
+            const sc = 1.06 - t * 0.06;
             img.style.opacity = op.toFixed(2);
             img.style.transform = `scale(${sc.toFixed(3)})`;
           }
+          if (veil) veil.style.opacity = ((1 - t) * 0.92).toFixed(2);
           if (lbl) lbl.style.opacity = clamp(1 - t * 1.4, 0, 1).toFixed(2);
         });
 
-        // Highlight active step card & caption
+        // Update active step card & caption ONLY when they change
         let activeIdx = 0;
         if (clamped >= 0.78) activeIdx = 3;
         else if (clamped >= 0.52) activeIdx = 2;
         else if (clamped >= 0.26) activeIdx = 1;
-        steps.forEach((s, i) => s.classList.toggle('is-active', i === activeIdx));
+        if (activeIdx !== lastActiveIdx) {
+          lastActiveIdx = activeIdx;
+          steps.forEach((s, i) => s.classList.toggle('is-active', i === activeIdx));
+        }
 
-        if (status) {
-          status.textContent =
-            clamped < 0.12 ? 'Scroll to develop…' :
-            clamped < 0.42 ? 'Developing Pose 1…' :
-            clamped < 0.72 ? 'Developing Pose 2…' :
-            clamped < 0.92 ? 'Developing Pose 3…' :
-            'Ready to print ✦';
+        const nextStatus =
+          clamped < 0.12 ? 'Scroll to develop…' :
+          clamped < 0.42 ? 'Developing Pose 1…' :
+          clamped < 0.72 ? 'Developing Pose 2…' :
+          clamped < 0.92 ? 'Developing Pose 3…' :
+          'Ready to print ✦';
+        if (status && nextStatus !== lastStatus) {
+          lastStatus = nextStatus;
+          status.textContent = nextStatus;
         }
       }
 
       let raf = false;
       function updateFromScroll() {
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
+        const sy = window.scrollY || window.pageYOffset || 0;
         const vh = window.innerHeight || 800;
-        // Progress 0 when section top enters mid-viewport; 1 as steps reach end
-        const travel = Math.max(260, rect.height - vh * 0.45);
-        const p = (vh * 0.52 - rect.top) / travel;
+        const p = (sy + vh * 0.52 - cachedTop) / cachedTravel;
         paintProgress(p);
         raf = false;
       }
@@ -411,9 +426,9 @@
       }
 
       window.addEventListener('scroll', req, { passive: true });
-      window.addEventListener('touchmove', req, { passive: true });
-      window.addEventListener('resize', req, { passive: true });
-      window.addEventListener('pageshow', req);
+      window.addEventListener('resize', () => { measureSection(); req(); }, { passive: true });
+      window.addEventListener('pageshow', () => { measureSection(); req(); });
+      window.addEventListener('load', () => { measureSection(); req(); });
 
       // Clicking/tapping any step card previews its exact stage immediately
       const clickTargets = [0.22, 0.50, 0.78, 1.0];
@@ -421,6 +436,7 @@
         card.addEventListener('click', () => paintProgress(clickTargets[i]));
       });
 
+      measureSection();
       updateFromScroll();
     })();
   </script>

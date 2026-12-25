@@ -53,14 +53,14 @@
                     <option value="">— Select your event —</option>
                     <option value="Wedding : The Big Day">Wedding : The Big Day</option>
                     <option value="Reception : The Grand Evening">Reception : The Grand Evening</option>
-                    <option value="Haldi → Haldi Madness">Haldi → Haldi Madness</option>
+                    <option value="Haldi : Haldi Madness">Haldi : Haldi Madness</option>
                     <option value="Sangeet Night : Let’s Nacho">Sangeet Night : Let’s Nacho</option>
                     <option value="Cocktail & Cheers">Cocktail &amp; Cheers</option>
                     <option value="Birthday Bash">Birthday Bash</option>
                     <option value="Anniversary : Love Rewind">Anniversary : Love Rewind</option>
                     <option value="Corporate Gala">Corporate Gala</option>
                     <option value="House Party : Unfiltered Nights">House Party : Unfiltered Nights</option>
-                    <option value="Other → The Wildcard">Other → The Wildcard</option>
+                    <option value="Other : The Wildcard">Other : The Wildcard</option>
                   </select>
                 </div>
 
@@ -102,8 +102,7 @@
                 </div>
 
                 <div class="form-group full">
-                  <div class="end-time-readout" id="endTimeReadout">
-                    <span id="endTimeLabel">Auto-Calculated Session Window (4 hrs base)</span>
+                  <div class="end-time-readout" id="endTimeReadout" style="justify-content:center;align-items:center;text-align:center;">
                     <strong id="endTimeVal">Pick a start time above</strong>
                   </div>
                 </div>
@@ -281,7 +280,6 @@
       const hrsMinus = document.getElementById('hrsMinus');
       const hrsPlus = document.getElementById('hrsPlus');
       const hrsValDisplay = document.getElementById('hrsValDisplay');
-      const endTimeLabel = document.getElementById('endTimeLabel');
       const endTimeVal = document.getElementById('endTimeVal');
       const step2TimeVal = document.getElementById('step2TimeVal');
       const bLayout = document.getElementById('bLayout');
@@ -297,7 +295,7 @@
       let extraHours = 0;
 
       bEvent.addEventListener('change', () => {
-        const isOther = bEvent.value === 'Other → The Wildcard';
+        const isOther = bEvent.value === 'Other : The Wildcard';
         otherWrap.classList.toggle('is-show', isOther);
         if (isOther) bEventOther.focus();
       });
@@ -323,13 +321,13 @@
         const totalHrs = 4 + extra;
         const startMins = sh * 60 + sm;
         const endMins = startMins + totalHrs * 60;
-        const nextDay = endMins >= 1440 ? ' (+1 day)' : '';
+        const nextDay = endMins >= 1440 ? ' next day' : '';
         return {
           totalHrs,
           extra,
           startLabel: format12h(startMins),
           endLabel: format12h(endMins) + nextDay,
-          display: `${format12h(startMins)} – ${format12h(endMins)}${nextDay} (${totalHrs} hrs)`,
+          display: `${format12h(startMins)} – ${format12h(endMins)} (${totalHrs} hrs${nextDay ? ', ends next day' : ''})`,
         };
       }
 
@@ -339,11 +337,6 @@
         if (on && extraHours < 1) extraHours = 1;
         if (!on) extraHours = 0;
         if (hrsValDisplay) hrsValDisplay.textContent = on ? `${extraHours} ${extraHours === 1 ? 'hr' : 'hrs'}` : '0 hrs';
-        if (endTimeLabel) {
-          endTimeLabel.textContent = on
-            ? `Auto-Calculated Session Window (4 hrs + ${extraHours} extra)`
-            : 'Auto-Calculated Session Window (4 hrs base)';
-        }
         refreshTimeReadouts();
       }
 
@@ -502,7 +495,7 @@
       function validateStep(idx) {
         if (idx === 0) {
           if (!bEvent.value) return shakeAlert('Please select your event type.', bEvent);
-          if (bEvent.value === 'Other → The Wildcard' && !bEventOther.value.trim()) return shakeAlert('Please describe your wildcard event.', bEventOther);
+          if (bEvent.value === 'Other : The Wildcard' && !bEventOther.value.trim()) return shakeAlert('Please describe your wildcard event.', bEventOther);
           if (!bDate.value) return shakeAlert('Please pick your event date.', bDate);
           if (!bStartTime.value) return shakeAlert('Please choose your preferred start time.', bStartTime);
           if (!bGuests.value || Number(bGuests.value) < 1) return shakeAlert('Please enter your expected guest count (numbers only).', bGuests);
@@ -538,12 +531,12 @@
 
       function summaryObj() {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
-        const evVal = bEvent.value === 'Other → The Wildcard' ? `Other: ${bEventOther.value.trim()}` : bEvent.value;
+        const evVal = bEvent.value === 'Other : The Wildcard' ? `Other: ${bEventOther.value.trim()}` : bEvent.value;
         const t = computeTotals();
         const w = computeTimeWindow();
         return {
           Event: evVal,
-          Date: bDate.value,
+          Date: window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value,
           'Time Slot': w ? w.display : '—',
           'Guest Count': `${bGuests.value} guests`,
           'On-Site Team': '2 Attendants (booth & guest management)',

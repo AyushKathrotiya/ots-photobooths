@@ -307,13 +307,36 @@
     btn.addEventListener('click', () => { closeAllDD(); closeMobileMenu(); applyCtaLabel(btn.dataset.ctaPick, true); });
   });
 
-  /* Mobile & Touch Hover Parity! Mirrors :hover animations cleanly via .is-touched on tap */
+  /* Mobile & Touch Hover Parity (only triggers on real taps, NOT mid-scroll drags!) */
   const touchSelector = '.btn, .hub-card, .rate-card, .moment-tile, .dev-step-card, .faq-item, .terms-card, .term-pill-card, .backdrop-notice, .extra-time-card, .contact-card-dark, .nav-link, .k-pol-card, .k-stamp-seal, .live-strip-frame, .fancy-box';
+  let touchTarget = null;
+  let touchStartY = 0;
+  let touchTimer = null;
   document.addEventListener('touchstart', (e) => {
-    const target = e.target.closest(touchSelector);
-    if (!target) return;
-    target.classList.add('is-touched');
-    setTimeout(() => target.classList.remove('is-touched'), 650);
+    const t = e.touches && e.touches[0];
+    touchTarget = e.target.closest(touchSelector);
+    if (!touchTarget || !t) return;
+    touchStartY = t.clientY;
+    clearTimeout(touchTimer);
+    // Slight delay so quick scroll flicks never trigger card hover jump
+    touchTimer = setTimeout(() => {
+      if (touchTarget) touchTarget.classList.add('is-touched');
+    }, 65);
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!touchTarget) return;
+    const t = e.touches && e.touches[0];
+    if (t && Math.abs(t.clientY - touchStartY) > 8) {
+      clearTimeout(touchTimer);
+      touchTarget.classList.remove('is-touched');
+      touchTarget = null;
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', () => {
+    clearTimeout(touchTimer);
+    const el = touchTarget;
+    touchTarget = null;
+    if (el) setTimeout(() => el.classList.remove('is-touched'), 420);
   }, { passive: true });
 
   /* ONLY Intro Animation: Lens Iris & Flash (NO Skip!) */
@@ -375,11 +398,18 @@
     cloak.remove();
   }
 
-  /* Scroll Effects (GPU-accelerated scaleX + passive touchmove/resize/pageshow for iOS Safari & PC parity!) */
+  /* Zero-jank scroll effects (cached layout metrics + GPU translate/scaleX + no per-frame thrashing!) */
   const filmFill = document.getElementById('filmProgressFill');
   const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]'));
   const dials = Array.from(document.querySelectorAll('[data-rotate]'));
   const revealTargets = Array.from(document.querySelectorAll('.reveal, .reveal-arch, .mask-inner'));
+
+  let cachedMaxScroll = 1;
+  let lastScrolled = null;
+  function measureScrollMetrics() {
+    const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    cachedMaxScroll = Math.max(1, docH - (window.innerHeight || 1));
+  }
 
   function sweepVisibleReveals() {
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
@@ -395,20 +425,23 @@
   let ticking = false;
   function onScroll() {
     const sy = window.scrollY || window.pageYOffset || 0;
-    const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    const maxS = Math.max(1, docH - (window.innerHeight || 1));
-    const prog = Math.max(0, Math.min(1, sy / maxS));
+    const prog = Math.max(0, Math.min(1, sy / cachedMaxScroll));
     if (filmFill) filmFill.style.transform = `scaleX(${prog.toFixed(4)})`;
-    if (siteHeader) siteHeader.classList.toggle('is-scrolled', sy > 24);
-    parallaxItems.forEach((el) => {
+    const isSc = sy > 24;
+    if (siteHeader && isSc !== lastScrolled) {
+      lastScrolled = isSc;
+      siteHeader.classList.toggle('is-scrolled', isSc);
+    }
+    for (let i = 0; i < parallaxItems.length; i++) {
+      const el = parallaxItems[i];
       const f = parseFloat(el.dataset.parallax) || 0.05;
       el.style.translate = `0 ${(sy * f).toFixed(1)}px`;
-    });
-    dials.forEach((el) => {
+    }
+    for (let i = 0; i < dials.length; i++) {
+      const el = dials[i];
       const r = parseFloat(el.dataset.rotate) || 0.16;
       el.style.transform = `rotate(${(sy * r).toFixed(1)}deg)`;
-    });
-    sweepVisibleReveals();
+    }
     ticking = false;
   }
 
@@ -417,9 +450,11 @@
   }
 
   window.addEventListener('scroll', scheduleScroll, { passive: true });
-  window.addEventListener('touchmove', scheduleScroll, { passive: true });
-  window.addEventListener('resize', scheduleScroll, { passive: true });
-  window.addEventListener('pageshow', scheduleScroll);
+  window.addEventListener('scrollend', sweepVisibleReveals, { passive: true });
+  window.addEventListener('resize', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); }, { passive: true });
+  window.addEventListener('pageshow', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); });
+  window.addEventListener('load', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); });
+  measureScrollMetrics();
   onScroll();
 
   const revObs = new IntersectionObserver((entries, obs) => {
@@ -441,4 +476,163 @@
     try { await navigator.clipboard.writeText(btn.dataset.copy); window.otsToast(`Copied: ${btn.dataset.copy}`); }
     catch (_) { window.otsToast(`Copy: ${btn.dataset.copy}`); }
   });
+
+  /* Theme-Matched Custom Calendar Date Picker (Enhances all input[type="date"] on PC & Mobile!) */
+  const dateInputs = Array.from(document.querySelectorAll('input[type="date"]'));
+  if (dateInputs.length) {
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const calIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'ots-cal-backdrop';
+    backdrop.id = 'otsCalBackdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', 'Choose event date');
+    backdrop.innerHTML = `
+      <div class="ots-cal-popover" id="otsCalPopover">
+        <div class="ots-cal-head">
+          <button type="button" class="ots-cal-nav" id="otsCalPrev" aria-label="Previous month">‹</button>
+          <span class="ots-cal-title" id="otsCalTitle"></span>
+          <button type="button" class="ots-cal-nav" id="otsCalNext" aria-label="Next month">›</button>
+        </div>
+        <div class="ots-cal-body">
+          <div class="ots-cal-weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="ots-cal-days" id="otsCalDays"></div>
+        </div>
+        <div class="ots-cal-foot">
+          <button type="button" class="ots-cal-btn clear" id="otsCalClear">Clear</button>
+          <button type="button" class="ots-cal-btn today" id="otsCalToday">Today</button>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+
+    const calTitle = backdrop.querySelector('#otsCalTitle');
+    const calDays = backdrop.querySelector('#otsCalDays');
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    let activeInput = null;
+    let activeTrigger = null;
+    let viewY = now.getFullYear();
+    let viewM = now.getMonth();
+
+    function parseIso(val) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val || '');
+      if (!m) return null;
+      return { y: Number(m[1]), m: Number(m[2]) - 1, d: Number(m[3]) };
+    }
+    function toIso(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+    const DAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    function fmtPretty(iso) {
+      const p = parseIso(iso);
+      if (!p) return 'Select event date';
+      const dow = new Date(p.y, p.m, p.d).getDay();
+      return `${p.d} ${MONTHS_SHORT[p.m]} ${p.y} (${DAYS_LONG[dow]})`;
+    }
+    window.otsFormatDateWithDay = fmtPretty;
+    function syncTrigger(input, trigger) {
+      const hasVal = !!input.value;
+      trigger.querySelector('.ots-date-label').textContent = hasVal ? fmtPretty(input.value) : 'Select event date';
+      trigger.classList.toggle('is-placeholder', !hasVal);
+    }
+    function closeCal() {
+      backdrop.classList.remove('is-open');
+      if (activeTrigger) activeTrigger.classList.remove('is-open');
+      activeInput = null;
+      activeTrigger = null;
+    }
+    function renderCal() {
+      calTitle.textContent = `${MONTHS[viewM]} ${viewY}`;
+      const firstDow = new Date(viewY, viewM, 1).getDay();
+      const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+      const prevDays = new Date(viewY, viewM, 0).getDate();
+      const selIso = activeInput ? activeInput.value : '';
+      let html = '';
+      for (let i = firstDow - 1; i >= 0; i--) {
+        const d = prevDays - i;
+        const pm = viewM === 0 ? 11 : viewM - 1;
+        const py = viewM === 0 ? viewY - 1 : viewY;
+        const iso = toIso(py, pm, d);
+        html += `<button type="button" class="ots-cal-day is-out${iso === selIso ? ' is-selected' : ''}" data-iso="${iso}">${d}</button>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = toIso(viewY, viewM, d);
+        const cls = ['ots-cal-day'];
+        if (iso === todayIso) cls.push('is-today');
+        if (iso === selIso) cls.push('is-selected');
+        if (iso < todayIso) cls.push('is-past');
+        html += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`;
+      }
+      const totalCells = firstDow + daysInMonth;
+      const tail = (7 - (totalCells % 7)) % 7;
+      for (let d = 1; d <= tail; d++) {
+        const nm = viewM === 11 ? 0 : viewM + 1;
+        const ny = viewM === 11 ? viewY + 1 : viewY;
+        const iso = toIso(ny, nm, d);
+        html += `<button type="button" class="ots-cal-day is-out${iso === selIso ? ' is-selected' : ''}" data-iso="${iso}">${d}</button>`;
+      }
+      calDays.innerHTML = html;
+    }
+    function openCal(input, trigger) {
+      activeInput = input;
+      activeTrigger = trigger;
+      const p = parseIso(input.value);
+      viewY = p ? p.y : now.getFullYear();
+      viewM = p ? p.m : now.getMonth();
+      renderCal();
+      trigger.classList.add('is-open');
+      backdrop.classList.add('is-open');
+    }
+    function pickDate(iso) {
+      if (!activeInput || !activeTrigger) return;
+      activeInput.value = iso;
+      syncTrigger(activeInput, activeTrigger);
+      activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+      activeInput.dispatchEvent(new Event('change', { bubbles: true }));
+      closeCal();
+    }
+
+    backdrop.querySelector('#otsCalPrev').addEventListener('click', () => {
+      viewM -= 1; if (viewM < 0) { viewM = 11; viewY -= 1; } renderCal();
+    });
+    backdrop.querySelector('#otsCalNext').addEventListener('click', () => {
+      viewM += 1; if (viewM > 11) { viewM = 0; viewY += 1; } renderCal();
+    });
+    backdrop.querySelector('#otsCalClear').addEventListener('click', () => pickDate(''));
+    backdrop.querySelector('#otsCalToday').addEventListener('click', () => pickDate(todayIso));
+    calDays.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-iso]');
+      if (btn) pickDate(btn.dataset.iso);
+    });
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeCal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeCal(); });
+
+    dateInputs.forEach((input) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'ots-date-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      input.classList.add('ots-native-date-hidden');
+      input.setAttribute('tabindex', '-1');
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'ots-date-trigger is-placeholder';
+      trigger.innerHTML = `<span class="ots-date-label">Select event date</span>${calIco}`;
+      trigger.setAttribute('aria-label', 'Open calendar to pick date');
+      wrap.appendChild(trigger);
+
+      syncTrigger(input, trigger);
+      trigger.addEventListener('click', () => openCal(input, trigger));
+      input.addEventListener('focus', () => { trigger.focus(); openCal(input, trigger); });
+      input.addEventListener('change', () => syncTrigger(input, trigger));
+      if (input.form) {
+        input.form.addEventListener('reset', () => setTimeout(() => syncTrigger(input, trigger), 0));
+      }
+    });
+  }
 })();

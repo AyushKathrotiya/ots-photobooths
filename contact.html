@@ -161,7 +161,8 @@
 
       function buildWAMsg() {
         const namePart = waName.value.trim() ? ` This is ${waName.value.trim()}.` : '';
-        const datePart = waDate.value ? `\nEvent Date: ${waDate.value}` : '';
+        const prettyDate = waDate.value ? (window.otsFormatDateWithDay ? window.otsFormatDateWithDay(waDate.value) : waDate.value) : '';
+        const datePart = prettyDate ? `\nEvent Date: ${prettyDate}` : '';
         return `Hey OTS PhotoBooths!${namePart}\n\n${TEMPLATES[topic.value] || TEMPLATES.booking}${datePart}\n\nLooking forward to hearing from you!`;
       }
 

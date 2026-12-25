@@ -105,7 +105,10 @@
       const phBtn = document.getElementById('modePhotoBtn');
       const modal = document.getElementById('layoutModal');
       let viewMode = 'blueprint';
-      let currentCat = 'strips';
+      const params = new URLSearchParams(window.location.search);
+      const reqCat = params.get('cat');
+      let currentCat = (reqCat && LAYOUT_CATEGORIES.some((c) => c.id === reqCat)) ? reqCat : 'strips';
+      if (dd) dd.value = currentCat;
 
       function render() {
         const cat = LAYOUT_CATEGORIES.find((c) => c.id === currentCat) || LAYOUT_CATEGORIES[0];
