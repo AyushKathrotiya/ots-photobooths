@@ -2,7 +2,7 @@
    OTS PhotoBooths — Shared Multi-Page Engine
    - ONLY Lens Iris & Flash Intro (NO Skip button! Centered countdown!)
    - Official Locked Theme: Velvet & Ivory
-   - Official Locked CTA: Make It Yours
+   - Official Locked CTA: Reserve Your Booth
    - Creative Stitched Capsule Navbar + Mobile Touch/Hover Parity
    - Structured Multi-Column Footer with 4 separate icon contact rows
    - Butter-Smooth Scroll Effects + Floating Charms + Toast + Copy Helper
@@ -10,7 +10,7 @@
 
 (function () {
   const PAGE = document.body.dataset.page || 'home';
-  const CTA_LABEL = 'Make It Yours';
+  const CTA_LABEL = 'Reserve Your Booth';
 
   // Lock official brand theme: Velvet & Ivory
   document.documentElement.setAttribute('data-theme', 'velvet');
