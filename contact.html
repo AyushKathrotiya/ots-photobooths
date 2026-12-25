@@ -42,7 +42,7 @@
               <div><span class="contact-role">Ayush Kathrotiya</span><a href="tel:+918779615864" class="contact-value">87796 15864</a></div>
             </div>
             <div class="contact-actions">
-              <a href="https://wa.me/918779615864?text=Hey%20OTS%20PhotoBooths!%20I%20would%20like%20to%20inquire%20about%20booking%20a%20photo%20booth%20for%20my%20event%20in%20Mumbai.%20Could%20you%20please%20share%20availability%20and%20details%3F" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
+              <a href="https://wa.me/918779615864?text=Hey%20OTS%20PhotoBooths%21%20%F0%9F%93%B8%0ALooking%20to%20book%20a%20photo%20booth%20for%20my%20event%20in%20Mumbai.%20Could%20you%20drop%20your%20availability%20and%20package%20details%3F" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
               <button type="button" class="mini-action-btn" data-copy="87796 15864">Copy</button>
             </div>
           </div>
@@ -53,7 +53,7 @@
               <div><span class="contact-role">Prince Davra</span><a href="tel:+918879242292" class="contact-value">88792 42292</a></div>
             </div>
             <div class="contact-actions">
-              <a href="https://wa.me/918879242292?text=Hey%20OTS%20PhotoBooths!%20I%20would%20like%20to%20inquire%20about%20booking%20a%20photo%20booth%20for%20my%20event%20in%20Mumbai.%20Could%20you%20please%20share%20availability%20and%20details%3F" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
+              <a href="https://wa.me/918879242292?text=Hey%20OTS%20PhotoBooths%21%20%F0%9F%93%B8%0ALooking%20to%20book%20a%20photo%20booth%20for%20my%20event%20in%20Mumbai.%20Could%20you%20drop%20your%20availability%20and%20package%20details%3F" target="_blank" rel="noopener" class="mini-action-btn">WhatsApp</a>
               <button type="button" class="mini-action-btn" data-copy="88792 42292">Copy</button>
             </div>
           </div>
@@ -151,19 +151,19 @@
       const preview = document.getElementById('waPreviewBox');
 
       const TEMPLATES = {
-        booking: 'I would like to inquire about booking a 4-hour photo booth for my upcoming event in Mumbai. Could you please share availability and the next steps to confirm?',
-        availability: 'I would like to check if OTS PhotoBooths is available for my upcoming event date in Mumbai. Could you please confirm your open slots?',
-        packages: 'I would like to inquire about your 4-hour photo booth packages (Vintage Korean Strips, Studio Grid – 3/4 Pose, Twin Frame – 2 Pose & Spotlight Portrait – 1 Pose) and advance payment details.',
-        layouts: 'I would like to inquire about your 15 layout options (2×6 Strips & 4×6 Frames) and how we can customize them with our event name.',
-        extra: 'I would like to inquire about adding Additional Time (extra hours) beyond the standard 4-hour photo booth booking.',
-        general: 'I have a quick query about OTS PhotoBooths and how the setup works at venues in Mumbai. Could you please help me out?',
+        booking: 'Looking to book a photo booth for my event in Mumbai. Could you drop your availability and package details?',
+        availability: 'Could you let me know if OTS PhotoBooths is available for my upcoming event date in Mumbai?',
+        packages: 'Could you share your 4-hour package details and advance payment info?',
+        layouts: 'Could you share more about your 15 layout options and how to add our event name?',
+        extra: 'Looking to add Additional Time (extra hours) beyond the standard 4-hour booking. Could you share details?',
+        general: 'Had a quick question about OTS PhotoBooths in Mumbai. Could you help me out?',
       };
 
       function buildWAMsg() {
-        const namePart = waName.value.trim() ? ` This is ${waName.value.trim()}.` : '';
+        const namePart = waName.value.trim() ? `\nName: ${waName.value.trim()}` : '';
         const prettyDate = waDate.value ? (window.otsFormatDateWithDay ? window.otsFormatDateWithDay(waDate.value) : waDate.value) : '';
         const datePart = prettyDate ? `\nEvent Date: ${prettyDate}` : '';
-        return `Hey OTS PhotoBooths!${namePart}\n\n${TEMPLATES[topic.value] || TEMPLATES.booking}${datePart}\n\nLooking forward to hearing from you!`;
+        return `Hey OTS PhotoBooths! 📸\n${TEMPLATES[topic.value] || TEMPLATES.booking}${namePart}${datePart}`;
       }
 
       function refresh() { preview.textContent = buildWAMsg(); }
