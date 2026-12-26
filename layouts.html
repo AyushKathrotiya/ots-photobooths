@@ -34,21 +34,29 @@
           <div class="dropdown-field">
             <label for="categoryDropdown">Select Layout Category</label>
             <div class="styled-select-wrap">
-              <select id="categoryDropdown" class="styled-select" aria-label="Filter layouts by category">
-                <option value="strips">Category 01 — 2×6 Photo Strips (3 Layouts)</option>
-                <option value="1-pose">Category 02 · Sec 01 — 1-Pose Frames (2 Layouts)</option>
-                <option value="2-pose">Category 02 · Sec 02 — 2-Pose Frames (3 Layouts)</option>
-                <option value="3-pose">Category 02 · Sec 03 — 3-Pose Frames (4 Layouts)</option>
-                <option value="4-pose">Category 02 · Sec 04 — 4-Pose Frames (3 Layouts)</option>
-                <option value="all">View All 15 Layouts</option>
-              </select>
+              <select id="categoryDropdown" class="styled-select" aria-label="Filter layouts by category"></select>
             </div>
           </div>
         </div>
 
         <div class="cat-summary-banner">
-          <h2 id="catTitle">Category 01: 2×6 Strips</h2>
-          <span id="catSubtitle">Classic pocket-sized keepsakes • 3 iconic strip styles</span>
+          <div class="cat-banner-left">
+            <h2 id="catTitle">Category 1: 2×6 Strips</h2>
+            <span id="catSubtitle">Vintage Korean Strips • Classic pocket-sized keepsakes • 3 iconic strip styles</span>
+          </div>
+          <div class="cat-pkg-bar" id="catPkgBar" style="display:none;">
+            <div class="cat-pkg-price">
+              <span class="price-old" id="catOldPrice">₹16,000</span>
+              <strong id="catNewPrice">₹15,000</strong>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-sm" id="catBookBtn"><span class="cta-text">Reserve Your Booth</span> <span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="cat-sub-chips" id="catSubChips" style="display:none;" role="tablist" aria-label="Filter Category 2 grids">
+          <button type="button" class="cat-sub-chip is-active" data-sub="all">All 7 Grids</button>
+          <button type="button" class="cat-sub-chip" data-sub="3-pose">3-Pose (4)</button>
+          <button type="button" class="cat-sub-chip" data-sub="4-pose">4-Pose (3)</button>
         </div>
 
         <div class="layouts-grid count-3" id="layoutsGrid" aria-live="polite"></div>
@@ -96,11 +104,32 @@
       const grid = document.getElementById('layoutsGrid');
       const catTitle = document.getElementById('catTitle');
       const catSub = document.getElementById('catSubtitle');
+      const catPkgBar = document.getElementById('catPkgBar');
+      const catOldPrice = document.getElementById('catOldPrice');
+      const catNewPrice = document.getElementById('catNewPrice');
+      const catBookBtn = document.getElementById('catBookBtn');
+      const catSubChips = document.getElementById('catSubChips');
       const modal = document.getElementById('layoutModal');
       const viewMode = 'blueprint';
+
+      /* Populate dropdown straight from single-source-of-truth LAYOUT_CATEGORIES (matches packages.html!) */
+      if (dd) {
+        dd.innerHTML = LAYOUT_CATEGORIES.map((c) => {
+          if (c.id === 'all') return `<option value="all">View All ${c.count} Layouts (Categories 1–4)</option>`;
+          return `<option value="${c.id}">Category ${c.num} — ${c.label.replace(/^Category \d+ · /, '')} · ₹${c.price.toLocaleString('en-IN')} (${c.count} Layouts)</option>`;
+        }).join('');
+      }
+
       const params = new URLSearchParams(window.location.search);
       const reqCat = params.get('cat');
-      let currentCat = (reqCat && LAYOUT_CATEGORIES.some((c) => c.id === reqCat)) ? reqCat : 'strips';
+      let gridSubFilter = 'all';
+      let currentCat = 'strips';
+      if (reqCat === '3-pose' || reqCat === '4-pose') {
+        currentCat = 'grid-34';
+        gridSubFilter = reqCat;
+      } else if (reqCat && LAYOUT_CATEGORIES.some((c) => c.id === reqCat)) {
+        currentCat = reqCat;
+      }
       if (dd) dd.value = currentCat;
 
       let activePreviewCard = null;
@@ -150,18 +179,55 @@
         }
       }, { passive: true });
 
+      function getFilteredList(cat) {
+        if (cat.id === 'all') {
+          return [...OTS_LAYOUTS].sort((a, b) => {
+            const ca = getPackageCategoryForLayout(a).num;
+            const cb = getPackageCategoryForLayout(b).num;
+            return ca - cb;
+          });
+        }
+        let list = OTS_LAYOUTS.filter((l) => cat.categories.includes(l.category));
+        if (cat.id === 'grid-34' && gridSubFilter !== 'all') {
+          list = list.filter((l) => l.category === gridSubFilter);
+        }
+        return list;
+      }
+
       function render() {
         activePreviewCard = null;
         const cat = LAYOUT_CATEGORIES.find((c) => c.id === currentCat) || LAYOUT_CATEGORIES[0];
         catTitle.textContent = cat.catalogueTitle;
         catSub.textContent = cat.subtitle;
-        const list = currentCat === 'all' ? OTS_LAYOUTS : OTS_LAYOUTS.filter((l) => l.category === currentCat);
+
+        if (cat.pkgName) {
+          catPkgBar.style.display = 'flex';
+          catOldPrice.textContent = `₹${cat.oldPrice.toLocaleString('en-IN')}`;
+          catNewPrice.textContent = `₹${cat.price.toLocaleString('en-IN')}`;
+          catBookBtn.href = `booking.html?package=${encodeURIComponent(cat.pkgName)}`;
+        } else {
+          catPkgBar.style.display = 'none';
+        }
+
+        if (cat.id === 'grid-34') {
+          catSubChips.style.display = 'flex';
+          catSubChips.querySelectorAll('.cat-sub-chip').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.sub === gridSubFilter);
+          });
+        } else {
+          catSubChips.style.display = 'none';
+        }
+
+        const list = getFilteredList(cat);
         grid.className = 'layouts-grid' + (list.length === 2 ? ' count-2' : list.length === 3 ? ' count-3' : list.length === 4 ? ' count-4' : '');
-        grid.innerHTML = list.map((l) => `
+        grid.innerHTML = list.map((l) => {
+          const pkgCat = getPackageCategoryForLayout(l);
+          const tagText = currentCat === 'all' ? `Cat ${pkgCat.num} · ${l.size}` : l.size;
+          return `
           <article class="layout-card fancy-box" data-id="${l.id}" tabindex="0">
             <div class="layout-card-head">
-              <div><span class="layout-code">Layout ${l.code}</span><h3 class="layout-card-title">${l.name}</h3></div>
-              <span class="layout-size-tag">${l.size}</span>
+              <div><span class="layout-code">${currentCat === 'all' ? pkgCat.pkgName + ' · ' : ''}Layout ${l.code}</span><h3 class="layout-card-title">${l.name}</h3></div>
+              <span class="layout-size-tag">${tagText}</span>
             </div>
             <div class="layout-preview-stage">
               ${renderPrintFrameHTML(l, viewMode, 1)}
@@ -171,8 +237,8 @@
               <span class="layout-poses-info">${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} • ${l.orientation}</span>
               <button type="button" class="layout-pick-link" data-open-modal="${l.id}">Preview →</button>
             </div>
-          </article>
-        `).join('');
+          </article>`;
+        }).join('');
 
         const isTouch = window.matchMedia('(hover: none)').matches;
         grid.querySelectorAll('.layout-card').forEach((card) => {
@@ -196,9 +262,9 @@
       function openModal(id) {
         const l = OTS_LAYOUTS.find((x) => x.id === id);
         if (!l) return;
-        const cat = LAYOUT_CATEGORIES.find((c) => c.id === l.category);
+        const pkgCat = getPackageCategoryForLayout(l);
         document.getElementById('modalPreviewBox').innerHTML = renderPrintFrameHTML(l, 'photo', 1.08);
-        document.getElementById('modalCode').textContent = `${cat ? cat.label : l.category} • Layout ${l.code}`;
+        document.getElementById('modalCode').textContent = `${pkgCat.label} · ${pkgCat.pkgName} • Layout ${l.code}`;
         document.getElementById('modalTitle').textContent = l.name;
         document.getElementById('modalDesc').textContent = l.description;
         document.getElementById('modalSize').textContent = l.size;
@@ -217,7 +283,13 @@
       modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
-      dd.addEventListener('change', () => { currentCat = dd.value; render(); });
+      dd.addEventListener('change', () => { currentCat = dd.value; gridSubFilter = 'all'; render(); });
+      catSubChips.querySelectorAll('.cat-sub-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          gridSubFilter = btn.dataset.sub;
+          render();
+        });
+      });
 
       render();
     })();

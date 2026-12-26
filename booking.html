@@ -390,11 +390,11 @@
       function populateLayoutOptions(highlightPkgName = '') {
         const currentVal = bLayout.value;
         const sortedCats = highlightPkgName
-          ? [...cats].sort((a, b) => (CAT_TO_PKG[a.id] === highlightPkgName ? -1 : 1) - (CAT_TO_PKG[b.id] === highlightPkgName ? -1 : 1))
+          ? [...cats].sort((a, b) => (a.pkgName === highlightPkgName ? -1 : 1) - (b.pkgName === highlightPkgName ? -1 : 1))
           : cats;
         bLayout.innerHTML = `<option value="">— Or choose directly from all 15 layouts —</option>` + sortedCats.map((cat) => {
-          const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
-          const pkgForCat = CAT_TO_PKG[cat.id];
+          const items = OTS_LAYOUTS.filter((l) => cat.categories.includes(l.category));
+          const pkgForCat = cat.pkgName;
           const suffix = highlightPkgName
             ? (pkgForCat === highlightPkgName ? ' ✓ Included in selected package' : ` · switches to ${pkgForCat}`)
             : ` · ${pkgForCat}`;

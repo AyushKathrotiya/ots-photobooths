@@ -141,8 +141,8 @@
 
       const cats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
       sel.innerHTML = cats.map((cat) => {
-        const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
-        return `<optgroup label="${cat.catalogueTitle}">${items.map((l) => `<option value="${l.id}">${l.name} (${l.size} · ${l.poses}P)</option>`).join('')}</optgroup>`;
+        const items = OTS_LAYOUTS.filter((l) => cat.categories.includes(l.category));
+        return `<optgroup label="${cat.catalogueTitle} · ${cat.pkgName}">${items.map((l) => `<option value="${l.id}">${l.name} (${l.size} · ${l.poses}P)</option>`).join('')}</optgroup>`;
       }).join('');
 
       const qLayout = new URLSearchParams(window.location.search).get('layout');
