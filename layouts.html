@@ -109,8 +109,7 @@
           <li><span>Ideal For</span><strong id="modalIdeal"></strong></li>
         </ul>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-          <a href="studio.html" id="modalStudioLink" class="btn btn-primary btn-sm">Try in Studio <span class="btn-arrow">→</span></a>
-          <a href="booking.html" id="modalBookLink" class="btn btn-outline btn-sm">Select Frame</a>
+          <a href="booking.html" id="modalBookLink" class="btn btn-primary btn-sm">Select Frame <span class="btn-arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -119,7 +118,7 @@
   <div id="siteFooterSlot"></div>
 
   <script src="layouts-data.js"></script>
-  <script src="shared.js?v=20261226c"></script>
+  <script src="shared.js?v=20261226d"></script>
   <script>
     (function () {
       const dd = document.getElementById('categoryDropdown');
@@ -339,7 +338,6 @@
         document.getElementById('modalOrient').textContent = l.orientation;
         document.getElementById('modalBrand').textContent = l.brandSpot;
         document.getElementById('modalIdeal').textContent = l.idealFor;
-        document.getElementById('modalStudioLink').href = `studio.html?layout=${encodeURIComponent(l.id)}`;
         document.getElementById('modalBookLink').href = `booking.html?layout=${encodeURIComponent(l.id)}`;
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
