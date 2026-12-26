@@ -141,6 +141,22 @@
   };
   window.OTS_ICONS = ICONS;
 
+  const EXPLORE_ICONS = {
+    home:     { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>` },
+    booth:    { cls: 'ico-spin', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v5h-5"/><circle cx="12" cy="12" r="2.2"/></svg>` },
+    studio:   { cls: 'ico-spin', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.2"/></svg>` },
+    layouts:  { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><rect x="8.5" y="5" width="7" height="4.2" rx="0.5"/><rect x="8.5" y="10.8" width="7" height="4.2" rx="0.5"/><line x1="9" y1="18.2" x2="15" y2="18.2"/></svg>` },
+    packages: { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.3"/></svg>` },
+    faqs:     { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.7 9a2.3 2.3 0 0 1 4.4.8c0 1.4-2.1 2-2.1 2"/><circle cx="12" cy="14.6" r="0.6" fill="currentColor"/></svg>` },
+    booking:  { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 15.5l2 2 4-4"/></svg>` },
+    contact:  { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>` },
+    terms:    { cls: 'ico-pop',  svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>` },
+  };
+  const footerExploreLink = (id, href, label) => {
+    const ic = EXPLORE_ICONS[id] || EXPLORE_ICONS.home;
+    return `<li><a href="${href}" class="${PAGE === id ? 'is-current' : ''}"><span class="fi-ico ${ic.cls}" aria-hidden="true">${ic.svg}</span><span>${label}</span></a></li>`;
+  };
+
   const footerSlot = document.getElementById('siteFooterSlot');
   if (footerSlot) {
     footerSlot.innerHTML = `
@@ -159,8 +175,8 @@
             <div class="footer-col">
               <h4>Explore</h4>
               <ul class="footer-nav-list">
-                ${navItems.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}
-                <li><a href="terms.html">Terms &amp; Policy</a></li>
+                ${navItems.map((n) => footerExploreLink(n.id, n.href, n.label)).join('')}
+                ${footerExploreLink('terms', 'terms.html', 'Terms &amp; Policy')}
               </ul>
             </div>
 

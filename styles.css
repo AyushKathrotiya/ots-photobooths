@@ -2473,9 +2473,52 @@ a { color: inherit; text-decoration: none; }
 .footer-logo-badge img { height: 52px; width: auto; }
 .footer-brand strong { display: block; font-family: var(--font-serif); font-size: 1.28rem; color: var(--ink-dark); }
 .footer-col h4 { font-family: var(--font-serif); font-size: 1.08rem; color: var(--metal-light); margin-bottom: 1rem; }
-.footer-nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
-.footer-nav-list a { transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
-.footer-nav-list a:hover, .footer-nav-list a:active { color: var(--metal-light); transform: translateX(4px); }
+/* Footer Explore — Option A: Slide-In Gold Icon + Sweeping Underline */
+.footer-nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.44rem; font-size: 0.92rem; }
+.footer-nav-list a {
+  position: relative; display: inline-flex; align-items: center; gap: 0;
+  padding: 0.22rem 0; color: var(--ink-dark-muted);
+  transition: color 0.22s ease, gap 0.28s var(--ease-expo);
+}
+.footer-nav-list a::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 0%;
+  background: linear-gradient(90deg, var(--metal-light), rgba(232,202,122,0.12));
+  transition: width 0.3s var(--ease-expo);
+}
+.footer-nav-list .fi-ico {
+  width: 0; height: 15px; opacity: 0; overflow: hidden; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--metal-light);
+  transform: translateX(-8px) scale(0.55) rotate(-14deg);
+  transition: width 0.28s var(--ease-expo), opacity 0.22s ease, transform 0.34s var(--ease-spring);
+}
+.footer-nav-list .fi-ico svg { width: 14px; height: 14px; flex-shrink: 0; }
+.footer-nav-list a:focus-visible,
+.footer-nav-list a:active,
+.footer-nav-list a.is-touched { color: var(--metal-light); gap: 0.5rem; }
+.footer-nav-list a:focus-visible::after,
+.footer-nav-list a:active::after,
+.footer-nav-list a.is-touched::after { width: 100%; }
+.footer-nav-list a:focus-visible .fi-ico,
+.footer-nav-list a:active .fi-ico,
+.footer-nav-list a.is-touched .fi-ico {
+  width: 17px; opacity: 1; transform: translateX(0) scale(1.06) rotate(0deg);
+}
+.footer-nav-list a:active .ico-spin,
+.footer-nav-list a.is-touched .ico-spin { animation: footerSpinOnce 0.8s var(--ease-expo); }
+.footer-nav-list a:active .ico-pop,
+.footer-nav-list a.is-touched .ico-pop { animation: footerPopBounce 0.45s var(--ease-spring); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-nav-list a:hover { color: var(--metal-light); gap: 0.5rem; }
+  .footer-nav-list a:hover::after { width: 100%; }
+  .footer-nav-list a:hover .fi-ico {
+    width: 17px; opacity: 1; transform: translateX(0) scale(1.06) rotate(0deg);
+  }
+  .footer-nav-list a:hover .ico-spin { animation: footerSpinOnce 0.8s var(--ease-expo); }
+  .footer-nav-list a:hover .ico-pop { animation: footerPopBounce 0.45s var(--ease-spring); }
+}
+@keyframes footerSpinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes footerPopBounce { 0% { transform: scale(0.6); } 60% { transform: scale(1.22); } 100% { transform: scale(1); } }
 .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
 .footer-contact-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; transition: transform 0.2s ease; }
 .footer-contact-item:hover, .footer-contact-item:active { transform: translateX(4px); }
