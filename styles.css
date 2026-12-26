@@ -845,20 +845,302 @@ a { color: inherit; text-decoration: none; }
    SECTIONS & PAGE HEROES
    ============================================================ */
 .section { position: relative; padding: clamp(4.2rem, 7.5vw, 6.6rem) 0; z-index: 2; overflow-x: clip; scroll-margin-top: 72px; }
-.section-ivory { background: var(--ivory); color: var(--ink); }
-.section-parchment { background: var(--parchment); color: var(--ink); }
+.section-ivory {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse 56% 42% at 14% 12%, rgba(202, 162, 92, 0.13) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 40% at 88% 84%, rgba(122, 22, 36, 0.065) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 36% at 86% 18%, rgba(218, 178, 108, 0.09) 0%, transparent 62%),
+    radial-gradient(rgba(142, 104, 30, 0.095) 1.05px, transparent 1.05px),
+    radial-gradient(rgba(122, 22, 36, 0.045) 0.9px, transparent 0.9px);
+  background-size: auto, auto, auto, 28px 28px, 56px 56px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 14px 14px;
+  color: var(--ink);
+}
+.section-parchment {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse 58% 46% at 84% 14%, rgba(202, 162, 92, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 48% 40% at 12% 86%, rgba(122, 22, 36, 0.06) 0%, transparent 64%),
+    repeating-linear-gradient(135deg, rgba(142, 104, 30, 0.036) 0 1px, transparent 1px 19px),
+    radial-gradient(rgba(142, 104, 30, 0.075) 1px, transparent 1px);
+  background-size: auto, auto, auto, 30px 30px;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(142, 104, 30, 0.14), inset 0 -1px 0 rgba(142, 104, 30, 0.14);
+}
 .section-dark {
-  background: radial-gradient(ellipse 68% 48% at 82% 14%, var(--dark-elevated) 0%, transparent 65%), var(--dark-bg);
+  background-color: var(--dark-bg);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 82% 14%, var(--dark-elevated) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 44% at 14% 86%, rgba(196, 152, 82, 0.10) 0%, transparent 64%),
+    radial-gradient(rgba(222, 190, 126, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 38px 38px;
   color: var(--ink-dark);
 }
 .page-hero { padding: clamp(6.6rem, 10.5vw, 8.5rem) 0 clamp(2.8rem, 4.5vw, 3.8rem); text-align: center; position: relative; overflow: hidden; }
-.page-hero-ivory { background: linear-gradient(180deg, var(--ivory) 0%, var(--parchment) 100%); }
-.page-hero-dark { background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--dark-elevated) 0%, transparent 68%), var(--dark-bg); color: var(--ink-dark); }
+.page-hero-ivory {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse 62% 72% at 50% 24%, rgba(218, 180, 112, 0.18) 0%, transparent 64%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(122, 22, 36, 0.055) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 90% 80%, rgba(122, 22, 36, 0.055) 0%, transparent 65%),
+    radial-gradient(rgba(142, 104, 30, 0.09) 1px, transparent 1px),
+    linear-gradient(180deg, var(--ivory) 0%, var(--parchment) 100%);
+  background-size: auto, auto, auto, 26px 26px, auto;
+}
+.page-hero-dark {
+  background-color: var(--dark-bg);
+  background-image:
+    radial-gradient(ellipse 66% 68% at 50% 8%, var(--dark-elevated) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 55% at 8% 82%, rgba(202, 162, 92, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 44% 55% at 92% 82%, rgba(202, 162, 92, 0.11) 0%, transparent 65%),
+    radial-gradient(rgba(222, 190, 126, 0.075) 1px, transparent 1px);
+  background-size: auto, auto, auto, 34px 34px;
+  color: var(--ink-dark);
+}
 .page-hero h1 { font-size: clamp(2.35rem, 5vw, 4.05rem); margin-bottom: 0.85rem; }
 .page-hero .lead { margin-inline: auto; }
 .section-head { text-align: center; max-width: 720px; margin: 0 auto clamp(2.4rem, 4.6vw, 3.6rem); }
 .section-head h2 { font-size: clamp(2.05rem, 4.1vw, 3.35rem); margin-bottom: 0.8rem; }
 .section-head .lead { margin-inline: auto; }
+
+/* ============================================================
+   EDITORIAL BACKGROUND ORNAMENT SYSTEM (Lightweight SVG + CSS)
+   Cohesive Velvet & Ivory stationery, filmstrip, seal & arch motifs
+   ============================================================ */
+.bg-ornament-layer {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+.bg-spotlight-halo {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(92vw, 980px); height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(214, 174, 102, 0.22) 0%, rgba(122, 22, 36, 0.055) 42%, transparent 72%);
+}
+.bg-stage-booking {
+  background-image:
+    radial-gradient(ellipse 58% 48% at 50% 42%, rgba(214, 172, 98, 0.24) 0%, rgba(122, 22, 36, 0.06) 44%, transparent 74%),
+    radial-gradient(ellipse 46% 36% at 8% 18%, rgba(122, 22, 36, 0.085) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 36% at 92% 82%, rgba(122, 22, 36, 0.085) 0%, transparent 66%),
+    radial-gradient(rgba(142, 104, 30, 0.115) 1.1px, transparent 1.1px),
+    radial-gradient(rgba(122, 22, 36, 0.055) 0.9px, transparent 0.9px);
+  background-size: auto, auto, auto, 26px 26px, 52px 52px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 13px 13px;
+}
+
+/* Vertical perforated 35mm filmstrip rails along outer desktop margins */
+.bg-film-rail {
+  position: absolute; top: 0; bottom: 0; width: 42px;
+  border-left: 1.5px solid rgba(142, 104, 30, 0.20);
+  border-right: 1.5px solid rgba(142, 104, 30, 0.20);
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(122, 22, 36, 0.06) 0 12px,
+      transparent 12px 26px
+    );
+  opacity: 0.72;
+}
+.bg-film-rail::before,
+.bg-film-rail::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 6px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(142, 104, 30, 0.26) 0 10px,
+    transparent 10px 24px
+  );
+}
+.bg-film-rail::before { left: 5px; }
+.bg-film-rail::after { right: 5px; }
+.bg-film-rail.left { left: clamp(10px, 2vw, 34px); }
+.bg-film-rail.right { right: clamp(10px, 2vw, 34px); }
+
+/* Delicate double-arch brass frame behind page heroes */
+.bg-hero-arch {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  width: min(94vw, 880px); height: calc(100% + 48px);
+  border-radius: 999px 999px 0 0;
+  border: 1.5px dashed rgba(142, 104, 30, 0.34);
+  border-bottom: none;
+  opacity: 0.85;
+}
+.bg-hero-arch::before {
+  content: ''; position: absolute; inset: 12px 14px 0;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(142, 104, 30, 0.16);
+  border-bottom: none;
+}
+.page-hero-dark .bg-hero-arch { border-color: rgba(224, 192, 130, 0.28); }
+.page-hero-dark .bg-hero-arch::before { border-color: rgba(224, 192, 130, 0.13); }
+.page-hero-dark .corner-drape path[fill] { fill: var(--metal); opacity: 0.08; }
+.page-hero-dark .corner-drape path[stroke] { stroke: var(--metal-light); opacity: 0.42; }
+
+/* Vintage brass album L-corner brackets */
+.bg-corner-bracket {
+  position: absolute; width: 48px; height: 48px; opacity: 0.45;
+  border-color: var(--metal); border-style: solid; border-width: 0;
+}
+.bg-corner-bracket::after {
+  content: '✦'; position: absolute; font-size: 0.62rem; color: var(--accent); line-height: 1;
+}
+.bg-corner-bracket.tl { top: 26px; left: 26px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 10px; }
+.bg-corner-bracket.tl::after { top: -6px; left: -6px; }
+.bg-corner-bracket.tr { top: 26px; right: 26px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 10px; }
+.bg-corner-bracket.tr::after { top: -6px; right: -6px; }
+.bg-corner-bracket.bl { bottom: 26px; left: 26px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 10px; }
+.bg-corner-bracket.bl::after { bottom: -6px; left: -6px; }
+.bg-corner-bracket.br { bottom: 26px; right: 26px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 10px; }
+.bg-corner-bracket.br::after { bottom: -6px; right: -6px; }
+
+/* Subtle floating vintage photo strip silhouette */
+.bg-photo-strip-ghost {
+  position: absolute; width: 86px; padding: 8px 8px 18px;
+  border-radius: 6px;
+  background: rgba(255, 250, 242, 0.78);
+  border: 1.5px solid rgba(142, 104, 30, 0.36);
+  box-shadow: 0 14px 30px -16px rgba(54, 16, 24, 0.24);
+  display: flex; flex-direction: column; gap: 6px;
+  color: var(--accent);
+  animation: ghostFloatA 9.5s ease-in-out infinite;
+}
+.bg-photo-strip-ghost i {
+  display: block; height: 52px; border-radius: 3px;
+  border: 1px dashed rgba(122, 22, 36, 0.32);
+  background: linear-gradient(135deg, rgba(122, 22, 36, 0.055), rgba(202, 162, 92, 0.11));
+  position: relative;
+}
+.bg-photo-strip-ghost i::after {
+  content: '✦'; position: absolute; inset: 0; display: grid; place-items: center;
+  font-style: normal; font-size: 0.76rem; color: rgba(122, 22, 36, 0.26);
+}
+.bg-photo-strip-ghost i:nth-child(2)::after { content: '♡'; font-size: 0.85rem; }
+.bg-photo-strip-ghost i:nth-child(3)::after { content: '✺'; font-size: 0.8rem; }
+.bg-photo-strip-ghost b {
+  font-family: var(--font-script); font-size: 0.66rem; font-weight: 700;
+  text-align: center; color: rgba(122, 22, 36, 0.56); line-height: 1.05; margin-top: 2px;
+}
+
+/* Subtle floating vintage Polaroid silhouette */
+.bg-polaroid-ghost {
+  position: absolute; width: 108px; padding: 9px 9px 26px;
+  border-radius: 5px;
+  background: rgba(255, 251, 244, 0.84);
+  border: 1.5px solid rgba(142, 104, 30, 0.36);
+  box-shadow: 0 16px 32px -16px rgba(54, 16, 24, 0.24);
+  animation: ghostFloatB 10.5s ease-in-out infinite;
+}
+.bg-polaroid-ghost i {
+  display: grid; place-items: center; height: 86px; border-radius: 2px;
+  border: 1px dashed rgba(142, 104, 30, 0.42);
+  background: radial-gradient(circle at 35% 32%, rgba(214, 174, 102, 0.22), rgba(122, 22, 36, 0.06));
+  font-style: normal; font-size: 1.25rem; color: rgba(122, 22, 36, 0.30);
+}
+.bg-polaroid-ghost span {
+  display: block; text-align: center; margin-top: 8px;
+  font-family: var(--font-script); font-size: 0.72rem; font-weight: 700;
+  color: rgba(122, 22, 36, 0.52);
+}
+
+/* Subtle notched vintage admission ticket silhouette */
+.bg-ticket-ghost {
+  position: absolute; width: 162px; padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(246, 234, 210, 0.65);
+  border: 1.5px dashed rgba(142, 104, 30, 0.52);
+  box-shadow: 0 12px 24px -16px rgba(54, 16, 24, 0.22);
+  text-align: center;
+  animation: ghostFloatA 11s ease-in-out infinite reverse;
+}
+.bg-ticket-ghost::before,
+.bg-ticket-ghost::after {
+  content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ivory); border: 1.5px solid rgba(142, 104, 30, 0.38);
+}
+.bg-ticket-ghost::before { left: -8px; }
+.bg-ticket-ghost::after { right: -8px; }
+.bg-ticket-ghost small {
+  display: block; font-size: 0.54rem; font-weight: 800; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(142, 104, 30, 0.85);
+}
+.bg-ticket-ghost strong {
+  display: block; font-family: var(--font-serif); font-size: 0.96rem;
+  color: rgba(122, 22, 36, 0.68); margin: 2px 0;
+}
+.bg-ticket-ghost span {
+  display: block; font-family: var(--font-script); font-size: 0.72rem;
+  color: rgba(122, 22, 36, 0.56);
+}
+
+/* Circular rotating antique brass stamp seal SVG */
+.bg-seal-ghost {
+  position: absolute; width: 148px; height: 148px;
+  color: var(--accent); opacity: 0.26;
+  animation: floatSpin 38s linear infinite;
+}
+
+/* Large faint shutter iris ring watermark */
+.bg-iris-ghost {
+  position: absolute; width: 280px; height: 280px;
+  color: var(--metal); opacity: 0.18;
+  animation: floatSpin 52s linear infinite reverse;
+}
+.bg-iris-ghost.crimson { color: var(--accent); opacity: 0.10; }
+
+/* Cute stationery doodle card (envelope / wax seal / FAQ stamp) */
+.bg-envelope-ghost {
+  position: absolute; width: 136px; height: 92px;
+  border-radius: 6px;
+  background: rgba(255, 250, 242, 0.78);
+  border: 1.5px solid rgba(142, 104, 30, 0.36);
+  box-shadow: 0 12px 26px -16px rgba(54, 16, 24, 0.22);
+  animation: ghostFloatB 10s ease-in-out infinite;
+}
+.bg-envelope-ghost svg { width: 100%; height: 100%; display: block; }
+
+/* Crisp safe-margin sparkle motif (visible on BOTH desktop & mobile!) */
+.bg-sparkle {
+  position: absolute; color: var(--metal); opacity: 0.44;
+  animation: twinkle 3.6s ease-in-out infinite;
+  line-height: 1;
+}
+.bg-sparkle.crimson { color: var(--accent); opacity: 0.26; }
+.bg-sparkle.light { color: var(--metal-light); opacity: 0.52; }
+
+/* Dashed gold vertical editorial thread lines flanking centered cards */
+.bg-guide-line {
+  position: absolute; top: 18px; bottom: 18px; width: 0;
+  border-left: 1px dashed rgba(142, 104, 30, 0.22);
+}
+
+@keyframes ghostFloatA {
+  0%, 100% { transform: translateY(0px) rotate(var(--g-rot, -7deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--g-rot, -7deg) + 2deg)); }
+}
+@keyframes ghostFloatB {
+  0%, 100% { transform: translateY(0px) rotate(var(--g-rot, 7deg)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--g-rot, 7deg) - 2.2deg)); }
+}
+
+@media (max-width: 1120px) {
+  .bg-film-rail { opacity: 0.36; width: 28px; }
+  .bg-photo-strip-ghost, .bg-polaroid-ghost, .bg-ticket-ghost, .bg-envelope-ghost { opacity: 0.52; scale: 0.85; }
+}
+@media (max-width: 900px) {
+  .bg-film-rail, .bg-guide-line { display: none; }
+  .bg-photo-strip-ghost, .bg-polaroid-ghost, .bg-ticket-ghost, .bg-envelope-ghost { opacity: 0.28; scale: 0.72; }
+  .bg-seal-ghost { width: 108px; height: 108px; opacity: 0.16; }
+  .bg-iris-ghost { width: 190px; height: 190px; opacity: 0.12; }
+  .bg-corner-bracket { width: 28px; height: 28px; opacity: 0.38; }
+  .bg-corner-bracket.tl { top: 12px; left: 10px; }
+  .bg-corner-bracket.tr { top: 12px; right: 10px; }
+  .bg-corner-bracket.bl { bottom: 12px; left: 10px; }
+  .bg-corner-bracket.br { bottom: 12px; right: 10px; }
+  .bg-hero-arch { width: 96vw; opacity: 0.55; }
+}
+@media (max-width: 640px) {
+  .bg-photo-strip-ghost, .bg-polaroid-ghost, .bg-ticket-ghost, .bg-envelope-ghost { display: none; }
+}
 
 /* ============================================================
    HOME HERO — PLAYFUL KINETIC COLLAGE (NO "FLASH!" BADGE!)

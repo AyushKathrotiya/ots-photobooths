@@ -17,6 +17,20 @@
 
   <main>
     <section class="page-hero page-hero-dark">
+      <div class="bg-ornament-layer" aria-hidden="true">
+        <div class="bg-hero-arch"></div>
+        <svg class="corner-drape left" viewBox="0 0 180 180" fill="none">
+          <path d="M0 0H180C120 26 78 68 42 150C22 108 10 56 0 0Z" fill="var(--metal)" opacity="0.1"/>
+          <path d="M0 0C42 20 74 44 102 8" stroke="var(--metal-light)" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+        </svg>
+        <svg class="corner-drape right" viewBox="0 0 180 180" fill="none">
+          <path d="M0 0H180C120 26 78 68 42 150C22 108 10 56 0 0Z" fill="var(--metal)" opacity="0.1"/>
+          <path d="M0 0C42 20 74 44 102 8" stroke="var(--metal-light)" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+        </svg>
+        <span class="bg-sparkle light" style="top:34%; left:12%; font-size:1.15rem;">✦</span>
+        <span class="bg-sparkle light" style="top:60%; right:13%; font-size:1.05rem; animation-delay:0.9s;">✧</span>
+        <span class="bg-sparkle light" style="bottom:22%; left:19%; font-size:0.95rem; animation-delay:1.5s;">♡</span>
+      </div>
       <div class="container">
         <div class="eyebrow eyebrow-dark eyebrow-center">We’re Just A Message Away</div>
         <h1 class="display-heading display-heading-dark">
@@ -26,7 +40,47 @@
       </div>
     </section>
 
-    <section class="section section-ivory" style="padding-top:3.4rem;">
+    <div class="scallop-divider" style="background:var(--dark-bg);" aria-hidden="true">
+      <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><path d="M0,22 L0,10 Q25,0 50,10 T100,10 T150,10 T200,10 T250,10 T300,10 T350,10 T400,10 T450,10 T500,10 T550,10 T600,10 T650,10 T700,10 T750,10 T800,10 T850,10 T900,10 T950,10 T1000,10 T1050,10 T1100,10 T1150,10 T1200,10 L1200,22 Z" fill="var(--ivory)"/></svg>
+    </div>
+
+    <section class="section section-ivory" style="padding-top:3.4rem; padding-bottom:4.4rem;">
+      <div class="bg-ornament-layer" aria-hidden="true">
+        <div class="bg-spotlight-halo"></div>
+        <div class="bg-film-rail left"></div>
+        <div class="bg-film-rail right"></div>
+        <div class="bg-corner-bracket tl"></div>
+        <div class="bg-corner-bracket tr"></div>
+        <div class="bg-corner-bracket bl"></div>
+        <div class="bg-corner-bracket br"></div>
+
+        <!-- Vintage stationery envelope peeking bottom-left -->
+        <div class="bg-envelope-ghost" style="bottom:6%; left:clamp(42px, 4.5vw, 90px); --g-rot:-7deg;">
+          <svg viewBox="0 0 136 92" fill="none">
+            <rect x="6" y="6" width="124" height="80" rx="4" stroke="#8e681e" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.55"/>
+            <path d="M6 10L68 54L130 10" stroke="#7a1624" stroke-width="1.5" opacity="0.38"/>
+            <circle cx="68" cy="54" r="10" fill="#7a1624" opacity="0.24"/>
+            <text x="68" y="58" text-anchor="middle" fill="#7a1624" font-size="10" opacity="0.65">♡</text>
+          </svg>
+        </div>
+
+        <!-- Circular postal seal top-right -->
+        <svg class="bg-seal-ghost" style="top:5%; right:clamp(42px, 5vw, 92px); width:132px; height:132px;" viewBox="0 0 160 160" fill="none">
+          <defs><path id="ctSealPath" d="M80,80 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+          <circle cx="80" cy="80" r="72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="80" cy="80" r="44" stroke="currentColor" stroke-width="1.2"/>
+          <text fill="currentColor" font-size="10.2" font-weight="700" letter-spacing="3.2" font-family="Plus Jakarta Sans, sans-serif">
+            <textPath href="#ctSealPath">SAY HELLO • MUMBAI • OTS BOOTH • </textPath>
+          </text>
+          <text x="80" y="86" text-anchor="middle" fill="currentColor" font-size="22">✉</text>
+        </svg>
+
+        <svg class="bg-iris-ghost crimson" style="top:28%; left:-105px; width:230px; height:230px;" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="80" cy="80" r="70" stroke-dasharray="4 6"/><circle cx="80" cy="80" r="48"/>
+        </svg>
+        <span class="bg-sparkle" style="top:9%; left:6%; font-size:1.1rem;">✦</span>
+        <span class="bg-sparkle crimson" style="bottom:14%; right:6%; font-size:1.05rem; animation-delay:0.8s;">✧</span>
+      </div>
       <div class="container contact-page-grid">
         <!-- Left: Separated Contact Cards with Crisp SVG Icons -->
         <aside class="contact-sidebar" aria-label="Direct contact details">
