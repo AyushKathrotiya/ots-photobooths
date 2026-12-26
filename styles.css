@@ -1735,6 +1735,117 @@ a { color: inherit; text-decoration: none; }
 .pkg-radio-old { display: block; font-size: 0.74rem; text-decoration: line-through; color: var(--ink-muted); }
 .pkg-radio-price { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 700; color: var(--accent); }
 
+/* Velvet & Ivory Custom Categorized Layout Picker Trigger + Modal Sheet */
+.ots-layout-trigger {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.76rem 1.05rem; border-radius: 12px; text-align: left;
+  background: var(--ivory); border: 1.5px solid rgba(24,8,12,0.2);
+  color: var(--ink); cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.ots-layout-trigger:hover { border-color: var(--metal); background: #fffdf8; }
+.ots-layout-trigger:focus, .ots-layout-trigger.is-open {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.ots-lt-left { display: flex; align-items: center; gap: 0.72rem; min-width: 0; }
+.ots-lt-ico {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent); font-size: 1rem; font-weight: 700;
+  border: 1px solid rgba(122,22,36,0.16);
+}
+.ots-lt-text { display: flex; flex-direction: column; min-width: 0; }
+.ots-lt-text strong {
+  font-family: var(--font-serif); font-size: 0.98rem; color: var(--accent);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ots-layout-trigger.is-placeholder .ots-lt-text strong { color: var(--ink); font-weight: 600; }
+.ots-lt-text small { font-size: 0.72rem; color: var(--ink-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ots-lt-chev { color: var(--accent); font-size: 0.95rem; flex-shrink: 0; transition: transform 0.22s ease; }
+.ots-layout-trigger.is-open .ots-lt-chev { transform: rotate(180deg); }
+
+.ots-lp-backdrop {
+  position: fixed; inset: 0; z-index: 430;
+  background: rgba(20, 6, 10, 0.62);
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+  overscroll-behavior: contain;
+}
+.ots-lp-backdrop.is-open { display: flex; animation: fadeInQuick 0.18s ease; }
+.ots-lp-sheet {
+  width: min(100%, 720px); max-height: min(86vh, 720px);
+  display: flex; flex-direction: column;
+  background: var(--cream-card); border: 1.5px solid var(--metal); border-radius: 22px;
+  overflow: hidden; box-shadow: 0 30px 80px -18px rgba(18,4,8,0.52);
+  animation: calPopIn 0.24s var(--ease-spring);
+}
+.ots-lp-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.25rem; background: var(--accent); color: var(--ivory);
+  border-bottom: 1.5px dashed var(--metal-light);
+}
+.ots-lp-eyebrow { display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--metal-light); }
+.ots-lp-head h3 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--ivory); margin: 0.12rem 0 0; }
+.ots-lp-close {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,255,255,0.16); color: var(--ivory); font-size: 1.45rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+}
+.ots-lp-close:hover { background: rgba(255,255,255,0.28); transform: scale(1.08); }
+.ots-lp-tabs {
+  display: flex; align-items: center; gap: 0.42rem;
+  padding: 0.78rem 1rem; background: var(--ivory);
+  border-bottom: 1px dashed rgba(142,104,30,0.34);
+  overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
+}
+.ots-lp-tabs::-webkit-scrollbar { display: none; }
+.ots-lp-tab {
+  flex-shrink: 0; white-space: nowrap;
+  padding: 0.38rem 0.8rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+  border: 1.5px solid rgba(142,104,30,0.34); background: var(--cream-card); color: var(--ink);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring);
+}
+.ots-lp-tab:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.ots-lp-tab.is-active { background: var(--accent); color: var(--ivory); border-color: var(--accent); }
+.ots-lp-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.85rem;
+  padding: 1rem; overflow-y: auto; overscroll-behavior: contain;
+}
+.ots-lp-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  padding: 0.72rem 0.65rem 0.8rem; border-radius: 14px; text-align: center;
+  background: var(--ivory); border: 1.5px solid rgba(142,104,30,0.32);
+  cursor: pointer; transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+.ots-lp-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 24px -14px rgba(24,8,12,0.34); }
+.ots-lp-card.is-chosen {
+  border: 2px solid var(--accent); background: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(122,22,36,0.12);
+}
+.ots-lp-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; }
+.ots-lp-cat-pill { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--metal-dark); }
+.ots-lp-status {
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.16rem 0.46rem; border-radius: 999px;
+  background: var(--gold-tint); color: var(--ink); border: 1px solid rgba(142,104,30,0.32);
+}
+.ots-lp-status.is-inc { background: rgba(122,22,36,0.08); color: var(--accent); border-color: rgba(122,22,36,0.28); }
+.ots-lp-status.is-sel { background: var(--accent); color: var(--ivory); border-color: var(--accent); }
+.ots-lp-stage { height: 142px; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ots-lp-stage .print-frame { transform: scale(0.46); transform-origin: center center; flex-shrink: 0; }
+.ots-lp-card:hover .mode-hover-blueprint .slot-hover-img,
+.ots-lp-card.is-chosen .mode-hover-blueprint .slot-hover-img { opacity: 1; transform: scale(1); }
+.ots-lp-card:hover .mode-hover-blueprint .slot-num-badge,
+.ots-lp-card.is-chosen .mode-hover-blueprint .slot-num-badge { opacity: 0; transform: scale(0.75); }
+.ots-lp-meta strong { display: block; font-family: var(--font-serif); font-size: 0.88rem; color: var(--ink); line-height: 1.24; }
+.ots-lp-meta small { display: block; font-size: 0.7rem; color: var(--ink-muted); margin-top: 0.12rem; }
+@media (max-width: 520px) {
+  .ots-lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; padding: 0.8rem; }
+  .ots-lp-stage { height: 122px; }
+  .ots-lp-stage .print-frame { transform: scale(0.40); }
+}
+
 /* Booking Step 2 — Interactive Package Layout Preview Gallery */
 .pkg-layout-gallery-wrap {
   margin-top: 1.15rem; padding: 1rem 1.05rem; border-radius: 14px;
