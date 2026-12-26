@@ -888,7 +888,7 @@
       function renderSectionedSummary(allowEdit, isConfirmed = false) {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
         const catInfo = (typeof getPackageCategoryForLayout === 'function' && l)
-          ? getPackageCategoryForLayout(l.id)
+          ? getPackageCategoryForLayout(l)
           : null;
         const isOther = bEvent.value === 'Other : The Wildcard';
         const evCustom = bEventOther.value.trim();
@@ -901,7 +901,7 @@
         const durationLabel = t.extra > 0
           ? `${4 + t.extra} Hours (4 hrs + ${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'})`
           : '4 Continuous Hours';
-        const pkgCatLabel = catInfo ? catInfo.title : (l ? l.category : '—');
+        const pkgCatLabel = catInfo ? catInfo.label : (l ? l.category : '—');
         const layoutLabel = l ? `${l.name} (${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'})` : '—';
         const agreeState = isConfirmed
           ? 'Accepted — “I agree” ticked ✓'
