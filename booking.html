@@ -277,8 +277,8 @@
                   <input type="text" id="bName" autocomplete="off" placeholder="Enter your full name" required />
                 </div>
                 <div class="form-group">
-                  <label for="bPhone">Phone Number *</label>
-                  <input type="tel" id="bPhone" inputmode="numeric" autocomplete="off" placeholder="10-digit mobile number" required />
+                  <label for="bPhone">Contact / WhatsApp Number *</label>
+                  <input type="tel" id="bPhone" inputmode="numeric" autocomplete="off" placeholder="10-digit contact / WhatsApp number" required />
                 </div>
                 <div class="form-group full">
                   <label for="bEmail">Email Address *</label>
@@ -839,7 +839,7 @@
         }
         if (idx === 2) {
           if (!bName.value.trim()) return shakeAlert('Please enter your full name.', bName);
-          if (bPhone.value.trim().length < 10) return shakeAlert('Please enter a valid 10-digit phone number.', bPhone);
+          if (bPhone.value.trim().length < 10) return shakeAlert('Please enter a valid 10-digit contact / WhatsApp number.', bPhone);
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bEmail.value.trim())) return shakeAlert('Please enter a valid email address.', bEmail);
           if (!bNotes.value.trim()) return shakeAlert('Please enter your event name for the frame.', bNotes);
           return true;
@@ -873,7 +873,7 @@
           '25% Advance': money(t.advance),
           Layout: l ? `${l.name} (${l.size})` : '—',
           Name: bName.value.trim(),
-          Phone: bPhone.value.trim(),
+          'Contact / WhatsApp': bPhone.value.trim(),
           Email: bEmail.value.trim(),
           'Frame Event Name': bNotes.value.trim(),
         };
