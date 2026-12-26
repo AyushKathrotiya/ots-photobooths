@@ -85,6 +85,7 @@
   /* Unified Creative Capsule Navbar */
   const navItems = [
     { id: 'home', label: 'Home', href: 'index.html' },
+    { id: 'booth', label: '360° Booth', href: 'booth.html' },
     { id: 'studio', label: 'Studio', href: 'studio.html' },
     { id: 'layouts', label: 'Layouts', href: 'layouts.html' },
     { id: 'packages', label: 'Packages', href: 'packages.html' },
@@ -125,8 +126,8 @@
 
       <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
         ${navItems.map((n) => `<a href="${n.href}" class="${PAGE === n.id ? 'is-active' : ''}">${n.label}</a>`).join('')}
-        <a href="terms.html" class="${PAGE === 'terms' ? 'is-active' : ''}" style="font-size:1.15rem;opacity:0.88;">Terms &amp; Policy</a>
-        <a href="booking.html" class="btn btn-gold btn-sm" style="margin-top:0.65rem;" data-cta-target><span class="cta-text">${CTA_LABEL}</span> <span class="btn-arrow">→</span></a>
+        <a href="terms.html" class="${PAGE === 'terms' ? 'is-active' : ''}" style="font-size:1.12rem;opacity:0.86;">Terms &amp; Policy</a>
+        <a href="booking.html" class="btn btn-gold mobile-cta-btn" data-cta-target><span class="cta-text">${CTA_LABEL}</span> <span class="btn-arrow">→</span></a>
       </div>
     `;
   }

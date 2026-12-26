@@ -162,10 +162,18 @@
                 <div class="styled-select-wrap"><select id="bLayout" autocomplete="off" class="styled-select"></select></div>
               </div>
 
+              <div id="pkgLayoutGalleryWrap" class="pkg-layout-gallery-wrap" style="display:none;">
+                <div class="pkg-layout-gallery-head">
+                  <strong id="pkgLayoutGalleryTitle">Choose your layout</strong>
+                  <span>Hover or tap any card to preview with demo photos ✦</span>
+                </div>
+                <div class="pkg-layout-gallery" id="pkgLayoutGallery"></div>
+              </div>
+
               <div id="syncMatchNote" style="display:none;margin-top:0.75rem;padding:0.65rem 0.9rem;border-radius:10px;background:var(--accent-soft);border:1px dashed var(--accent);font-size:0.84rem;color:var(--accent);font-weight:600;"></div>
 
               <div class="mini-layout-preview" id="bLayoutPreview">
-                <span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to preview it &amp; auto-match its package ✦</span>
+                <span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a package or layout above to preview frames &amp; choose yours ✦</span>
               </div>
             </div>
 
@@ -205,7 +213,6 @@
                 <ul>
                   <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹0</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹0</span>) is due prior to or at event setup.</li>
                   <li><strong>Booking Duration:</strong> Standard coverage is <strong>4 continuous hours</strong>. Additional Time is billed at <strong>₹2,500/hr</strong>.</li>
-                  <li><strong>On-Site Team (2 Attendants):</strong> <strong>Two dedicated attendants</strong> will handle the photo booth, smooth guest coordination, and management according to the photo booth throughout your booking.</li>
                   <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops. Host agrees to arrange a backdrop/clean wall, a covered <strong>6×6 ft</strong> space, and one nearby power outlet.</li>
                   <li><strong>Cancellation &amp; Rescheduling:</strong> Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</li>
                   <li><strong>Property &amp; Equipment Damage:</strong> If any damage is caused to any OTS PhotoBooths property or equipment (booth, camera, screen, lighting, printer, table setup, cables, or accessories) by <strong>you, your guests, or anyone from your side</strong>, the full repair or replacement cost will be <strong>payable by the host/client</strong>.</li>
@@ -385,7 +392,7 @@
         const sortedCats = highlightPkgName
           ? [...cats].sort((a, b) => (CAT_TO_PKG[a.id] === highlightPkgName ? -1 : 1) - (CAT_TO_PKG[b.id] === highlightPkgName ? -1 : 1))
           : cats;
-        bLayout.innerHTML = `<option value="">— Select a layout (optional if package picked) —</option>` + sortedCats.map((cat) => {
+        bLayout.innerHTML = `<option value="">— Or choose directly from all 15 layouts —</option>` + sortedCats.map((cat) => {
           const items = OTS_LAYOUTS.filter((l) => l.category === cat.id);
           const pkgForCat = CAT_TO_PKG[cat.id];
           const suffix = highlightPkgName
@@ -419,10 +426,61 @@
         if (notify) window.otsToast(`Auto-matched: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')})`);
       }
 
+      const galleryWrap = document.getElementById('pkgLayoutGalleryWrap');
+      const galleryEl = document.getElementById('pkgLayoutGallery');
+      const galleryTitle = document.getElementById('pkgLayoutGalleryTitle');
+
+      function renderPackageLayoutGallery(pkgName) {
+        if (!galleryWrap || !galleryEl) return;
+        if (!pkgName) { galleryWrap.style.display = 'none'; galleryEl.innerHTML = ''; return; }
+        const list = OTS_LAYOUTS.filter((l) => CAT_TO_PKG[l.category] === pkgName);
+        galleryWrap.style.display = 'block';
+        if (galleryTitle) galleryTitle.textContent = `Preview & Pick Your ${pkgName} Layout (${list.length})`;
+        galleryEl.innerHTML = list.map((l) => {
+          const active = bLayout.value === l.id;
+          return `
+            <button type="button" class="pkg-layout-card${active ? ' is-chosen' : ''}" data-pick-layout="${l.id}" aria-pressed="${active}">
+              <span class="pkg-layout-badge">${active ? '✓ Selected' : 'Tap to Pick'}</span>
+              <div class="pkg-layout-stage">${renderPrintFrameHTML(l, 'blueprint', 1)}</div>
+              <div class="pkg-layout-meta">
+                <strong>${l.name}</strong>
+                <small>${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'}</small>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        galleryEl.querySelectorAll('.pkg-layout-card').forEach((btn) => {
+          btn.addEventListener('pointerenter', () => btn.classList.add('is-previewing'));
+          btn.addEventListener('pointerleave', () => btn.classList.remove('is-previewing'));
+          btn.addEventListener('touchstart', () => {
+            galleryEl.querySelectorAll('.pkg-layout-card').forEach((c) => c.classList.remove('is-previewing'));
+            btn.classList.add('is-previewing');
+          }, { passive: true });
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.pickLayout;
+            bLayout.value = id;
+            const chosen = OTS_LAYOUTS.find((x) => x.id === id);
+            galleryEl.querySelectorAll('.pkg-layout-card').forEach((c) => {
+              const isMe = c.dataset.pickLayout === id;
+              c.classList.toggle('is-chosen', isMe);
+              c.setAttribute('aria-pressed', isMe);
+              const badge = c.querySelector('.pkg-layout-badge');
+              if (badge) badge.textContent = isMe ? '✓ Selected' : 'Tap to Pick';
+            });
+            renderMiniPreview();
+            if (chosen) {
+              updateMatchBanner(`✓ Chosen: ${chosen.name} (${selectedPkg} · ${money(basePrice)}) — ready to Continue →`);
+              window.otsToast(`Selected layout: ${chosen.name}`);
+            }
+          });
+        });
+      }
+
       function renderMiniPreview() {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
         if (!l) {
-          bPreview.innerHTML = '<span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a layout above to preview it &amp; auto-match its package ✦</span>';
+          bPreview.innerHTML = '<span style="font-size:0.86rem;color:var(--ink-muted);font-style:italic;">Select a package or layout above to preview frames &amp; choose yours ✦</span>';
           return;
         }
         bPreview.innerHTML = `${renderPrintFrameHTML(l, 'blueprint', 1)}<div><strong style="font-family:var(--font-serif);color:var(--accent);display:block;">${l.name}</strong><span style="font-size:0.82rem;color:var(--ink-muted);">${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${l.brandSpot}</span></div>`;
@@ -435,10 +493,13 @@
           const prevPkg = selectedPkg;
           selectPackageCard(matchedPkg, prevPkg !== matchedPkg);
           populateLayoutOptions(matchedPkg);
-          updateMatchBanner(`✓ Auto-matched package: ${matchedPkg} (₹${basePrice.toLocaleString('en-IN')}) — ready to Continue →`);
+          renderPackageLayoutGallery(matchedPkg);
+          updateMatchBanner(`✓ Chosen: ${l.name} (${matchedPkg} · ${money(basePrice)}) — ready to Continue →`);
         } else if (selectedPkg) {
-          updateMatchBanner(`✓ Selected package: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')}) — you can Continue right now, or pick a matching layout anytime.`);
+          renderPackageLayoutGallery(selectedPkg);
+          updateMatchBanner(`Now choose one of the ${selectedPkg} layouts above to continue →`);
         } else {
+          renderPackageLayoutGallery('');
           updateMatchBanner('');
         }
         renderMiniPreview();
@@ -453,15 +514,17 @@
         const matchedPkg = CAT_TO_PKG[l.category];
         selectPackageCard(matchedPkg, false);
         populateLayoutOptions(matchedPkg);
+        renderPackageLayoutGallery(matchedPkg);
         renderMiniPreview();
-        updateMatchBanner(`✓ Auto-matched package: ${matchedPkg} (₹${basePrice.toLocaleString('en-IN')}) for ${l.name}`);
+        updateMatchBanner(`✓ Chosen: ${l.name} (${matchedPkg} · ${money(basePrice)}) — ready to Continue →`);
       } else if (params.get('package')) {
         const target = normalizeDash(params.get('package'));
         const match = pkgCards.find((c) => normalizeDash(c.dataset.pkg) === target);
         if (match) {
           selectPackageCard(match.dataset.pkg, false);
           populateLayoutOptions(match.dataset.pkg);
-          updateMatchBanner(`✓ Selected package: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')}) — ready to Continue, or pick a matching layout below.`);
+          renderPackageLayoutGallery(match.dataset.pkg);
+          updateMatchBanner(`Now preview & choose your ${selectedPkg} layout above to continue →`);
         }
       }
 
@@ -475,7 +538,14 @@
             renderMiniPreview();
           }
           populateLayoutOptions(selectedPkg);
-          updateMatchBanner(`✓ Selected package: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')}) — you can Continue right now, or optionally pick a matching layout below.`);
+          renderPackageLayoutGallery(selectedPkg);
+          if (bLayout.value) {
+            const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+            updateMatchBanner(`✓ Chosen: ${l.name} (${selectedPkg} · ${money(basePrice)}) — ready to Continue →`);
+          } else {
+            updateMatchBanner(`Now preview & choose your ${selectedPkg} layout above to continue →`);
+            if (galleryWrap) galleryWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         });
       });
 
@@ -515,7 +585,8 @@
             const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
             if (l && CAT_TO_PKG[l.category]) selectPackageCard(CAT_TO_PKG[l.category], false);
           }
-          if (!selectedPkg && !bLayout.value) return shakeAlert('Please choose either a package or a print layout to continue.');
+          if (!selectedPkg) return shakeAlert('Please select a package to view its layouts.');
+          if (!bLayout.value) return shakeAlert('Please preview and choose your preferred layout to continue.');
           return true;
         }
         if (idx === 2) {
@@ -546,14 +617,13 @@
           Date: window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value,
           'Time Slot': w ? w.display : '—',
           'Guest Count': `${bGuests.value} guests`,
-          'On-Site Team': '2 Attendants (booth & guest management)',
           Venue: bVenue.value.trim(),
           City: bCity.value.trim(),
           Package: t.extra > 0
             ? `${selectedPkg} + ${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'} (${money(t.total)})`
             : `${selectedPkg} (${money(t.total)})`,
           '25% Advance': money(t.advance),
-          Layout: l ? `${l.name} (${l.size})` : `Any ${selectedPkg} layout (finalize with team)`,
+          Layout: l ? `${l.name} (${l.size})` : '—',
           Name: bName.value.trim(),
           Phone: bPhone.value.trim(),
           Email: bEmail.value.trim(),
