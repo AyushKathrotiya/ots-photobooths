@@ -73,8 +73,8 @@
     const L_BACK = norm([0.35, 0.65, -0.78]);
 
     // --- Camera & Animation State (EXACT 0.40 rad/sec auto-spin!) ---
-    const TARGET = [0, 1.54, 0];
-    const BASE_RADIUS = isCompact ? 6.20 : 6.75;
+    const TARGET = [0, 1.84, 0];
+    const BASE_RADIUS = isCompact ? 7.65 : 8.30;
     let theta = 0.54, phi = 1.45, radius = BASE_RADIUS;
     let tTheta = theta, tPhi = phi, tRadius = radius;
     let autoSpin = true;
@@ -553,6 +553,190 @@
       });
     }
 
+    // --- Brushed-Brass Mounted Studio Light Above the Crown ---
+    function drawTopLight() {
+      const ev = lerp(1.0, 0.72, evening);
+      const basePt = [0, 3.12, 0];
+      const stemTop = [0, 3.43, 0];
+      const headBack = [0, 3.58, -0.095];
+      const headMid  = [0, 3.57,  0.00];
+      const headFront = [0, 3.568, 0.016];
+
+      const pb = project(basePt);
+      const pt = project(stemTop);
+      const pHB = project(headBack);
+      const pHM = project(headMid);
+      const pHF = project(headFront);
+      if (!pb || !pt || !pHB || !pHM || !pHF) return;
+
+      // 1. Subtle warm studio lamp halo behind diffuser in Evening Neon / flash
+      const glowAmt = Math.max(evening * 0.42, lensFlash * 0.85);
+      if (glowAmt > 0.02) {
+        const hr = 0.78 * pHF.s;
+        const hg = ctx.createRadialGradient(pHF.x, pHF.y, hr * 0.06, pHF.x, pHF.y, hr);
+        hg.addColorStop(0.0, `rgba(255,244,210,${clamp(glowAmt * 0.75, 0, 0.85)})`);
+        hg.addColorStop(0.42, `rgba(246,192,102,${clamp(glowAmt * 0.28, 0, 0.4)})`);
+        hg.addColorStop(1.0, 'rgba(0,0,0,0)');
+        ctx.save(); ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(pHF.x, pHF.y, hr, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Brass mounting flange bolted into crown peak
+      ctx.beginPath();
+      ctx.ellipse(pb.x, pb.y, 0.098 * pb.s, Math.max(3, 0.026 * pb.s), 0, 0, Math.PI * 2);
+      ctx.fillStyle = shadeRGB(216, 178, 86, ev);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(72,46,12,0.55)'; ctx.lineWidth = 0.9; ctx.stroke();
+
+      // 3. Vertical antique brass riser neck pole
+      const wStem = Math.max(3, 0.025 * pt.s);
+      const sg = ctx.createLinearGradient(pt.x - wStem, pt.y, pt.x + wStem, pt.y);
+      sg.addColorStop(0.0, shadeRGB(115, 82, 26, ev));
+      sg.addColorStop(0.35, shadeRGB(238, 206, 122, ev));
+      sg.addColorStop(0.70, shadeRGB(196, 156, 68, ev));
+      sg.addColorStop(1.0, shadeRGB(96, 66, 20, ev));
+      ctx.fillStyle = sg;
+      ctx.fillRect(pt.x - wStem, pt.y, wStem * 2, pb.y - pt.y);
+
+      // Decorative turned brass locking collar mid-stem
+      const pCol = project([0, 3.26, 0]);
+      if (pCol) {
+        ctx.beginPath();
+        ctx.ellipse(pCol.x, pCol.y, 0.044 * pCol.s, Math.max(2, 0.015 * pCol.s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = shadeRGB(230, 194, 102, ev);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(72,46,12,0.45)'; ctx.lineWidth = 0.7; ctx.stroke();
+      }
+
+      // 4. U-shaped brass tilt yoke bracket + side thumb knob
+      const yokeL = project([-0.245, 3.57, 0.0]);
+      const yokeR = project([ 0.245, 3.57, 0.0]);
+      const yokeBL = project([-0.235, 3.43, 0.0]);
+      const yokeBR = project([ 0.235, 3.43, 0.0]);
+      if (yokeL && yokeR && yokeBL && yokeBR) {
+        ctx.save();
+        ctx.strokeStyle = shadeRGB(214, 174, 82, ev);
+        ctx.lineWidth = Math.max(2.2, 0.022 * pt.s);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(yokeL.x, yokeL.y);
+        ctx.lineTo(yokeBL.x, yokeBL.y);
+        ctx.lineTo(yokeBR.x, yokeBR.y);
+        ctx.lineTo(yokeR.x, yokeR.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Lamp head 3D orientation (front vs back shell sorted by camera dot!)
+      const frontN = norm([0, -0.14, 0.99]);
+      const frontVis = dot(frontN, sub(cam.eye, headMid)) > 0;
+      const fh = clamp(Math.abs(dot(frontN, cam.fwd)), 0.14, 1.0);
+      const rOuter = 0.228;
+      const rRear  = 0.105;
+
+      const drawBackShell = () => {
+        // Tapered dark-bronze cylindrical/conical lamp body connecting rear cap to rim
+        const dx = pHM.x - pHB.x, dy = pHM.y - pHB.y;
+        const rxF = Math.max(2, rOuter * pHM.s * fh), ryF = Math.max(2, rOuter * pHM.s);
+        const rxB = Math.max(2, rRear * pHB.s * fh),  ryB = Math.max(2, rRear * pHB.s);
+
+        ctx.save();
+        const bodyG = ctx.createLinearGradient(pHM.x, pHM.y - ryF, pHM.x, pHM.y + ryF);
+        bodyG.addColorStop(0.0, shadeRGB(88, 62, 42, ev));
+        bodyG.addColorStop(0.35, shadeRGB(46, 30, 20, ev));
+        bodyG.addColorStop(0.75, shadeRGB(30, 18, 12, ev));
+        bodyG.addColorStop(1.0, shadeRGB(18, 10, 6, ev));
+
+        // Side silhouette bridging back disc to front housing ring
+        ctx.beginPath();
+        ctx.moveTo(pHB.x, pHB.y - ryB);
+        ctx.lineTo(pHM.x, pHM.y - ryF);
+        ctx.lineTo(pHM.x, pHM.y + ryF);
+        ctx.lineTo(pHB.x, pHB.y + ryB);
+        ctx.closePath();
+        ctx.fillStyle = bodyG; ctx.fill();
+
+        // Main outer dark housing rim ellipse
+        ctx.beginPath(); ctx.ellipse(pHM.x, pHM.y, rxF, ryF, 0, 0, Math.PI * 2);
+        ctx.fillStyle = bodyG; ctx.fill();
+        ctx.strokeStyle = shadeRGB(218, 178, 86, ev);
+        ctx.lineWidth = Math.max(1.2, 0.016 * pHM.s);
+        ctx.stroke();
+
+        // Rear brass heat-sink cap when viewing from back/side
+        if (!frontVis || Math.abs(dx) > 6) {
+          ctx.beginPath(); ctx.ellipse(pHB.x, pHB.y, rxB, ryB, 0, 0, Math.PI * 2);
+          ctx.fillStyle = shadeRGB(212, 172, 82, ev); ctx.fill();
+          ctx.strokeStyle = 'rgba(65,42,10,0.6)'; ctx.lineWidth = 0.8; ctx.stroke();
+          // Tiny rear vent/power indicator dot
+          ctx.beginPath(); ctx.ellipse(pHB.x, pHB.y, Math.max(1.5, rxB * 0.48), Math.max(1.5, ryB * 0.48), 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#1a0f0a'; ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      const drawFrontDiffuser = () => {
+        const rx = Math.max(2, rOuter * pHF.s * fh);
+        const ry = Math.max(2, rOuter * pHF.s);
+        const rxIn = rx * 0.86, ryIn = ry * 0.86;
+        ctx.save();
+        // Outer brushed brass bezel ring
+        const bzG = ctx.createLinearGradient(pHF.x - rx, pHF.y - ry, pHF.x + rx, pHF.y + ry);
+        bzG.addColorStop(0.0, shadeRGB(244, 214, 134, ev));
+        bzG.addColorStop(0.5, shadeRGB(198, 156, 66, ev));
+        bzG.addColorStop(1.0, shadeRGB(142, 102, 34, ev));
+        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fillStyle = bzG; ctx.fill();
+        ctx.strokeStyle = 'rgba(65,42,10,0.52)'; ctx.lineWidth = 0.9; ctx.stroke();
+
+        // Dark slim recessed bevel rim
+        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rx * 0.91, ry * 0.91, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#241812'; ctx.fill();
+
+        // Glowing warm-ivory studio diffuser face!
+        const dfG = ctx.createRadialGradient(pHF.x, pHF.y, ryIn * 0.08, pHF.x, pHF.y, ryIn);
+        if (lensFlash > 0.05) {
+          dfG.addColorStop(0.0, '#ffffff');
+          dfG.addColorStop(0.7, '#fffdf4');
+          dfG.addColorStop(1.0, '#ffeec2');
+        } else {
+          dfG.addColorStop(0.0, evening > 0.35 ? '#fffaf0' : '#fffdf9');
+          dfG.addColorStop(0.58, evening > 0.35 ? '#ffebc0' : '#faf2e1');
+          dfG.addColorStop(0.88, evening > 0.35 ? '#f5cf84' : '#ebe0ca');
+          dfG.addColorStop(1.0, evening > 0.35 ? '#dba246' : '#d2c2a4');
+        }
+        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rxIn, ryIn, 0, 0, Math.PI * 2);
+        ctx.fillStyle = dfG; ctx.fill();
+
+        // Delicate concentric beauty-dish ring detail
+        ctx.strokeStyle = 'rgba(180,148,92,0.28)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rxIn * 0.56, ryIn * 0.56, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rxIn * 0.24, ryIn * 0.24, 0, 0, Math.PI * 2);
+        ctx.fillStyle = evening > 0.35 ? 'rgba(255,244,214,0.9)' : 'rgba(245,238,224,0.9)'; ctx.fill();
+        ctx.restore();
+      };
+
+      if (frontVis) {
+        drawBackShell();
+        drawFrontDiffuser();
+      } else {
+        drawFrontDiffuser();
+        drawBackShell();
+      }
+
+      // 6. Side brass tilt knobs
+      if (yokeL && yokeR) {
+        [yokeL, yokeR].forEach((kp) => {
+          const kr = Math.max(2, 0.026 * kp.s);
+          ctx.beginPath(); ctx.arc(kp.x, kp.y, kr, 0, Math.PI * 2);
+          ctx.fillStyle = shadeRGB(232, 194, 102, ev); ctx.fill();
+          ctx.strokeStyle = 'rgba(72,46,12,0.6)'; ctx.lineWidth = 0.8; ctx.stroke();
+        });
+      }
+    }
+
     function render() {
       const rect = canvas.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
@@ -594,6 +778,7 @@
         else if (bv) { drawBrassBracket(-1,1); drawBrassBracket(1,1); drawBackFace(); if (dd<=cd) drawDoor(); drawBrassBracket(-1,-1); drawBrassBracket(1,-1); }
         else { [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>drawBrassBracket(sx,sz)); }
         if (doorAngle>0.08 && !bv && dd<=cd) drawDoor();
+        drawTopLight();
       };
 
       drawBase(); drawCab();
