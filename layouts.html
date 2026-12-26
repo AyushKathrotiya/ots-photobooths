@@ -155,16 +155,31 @@
       if (dd) dd.value = currentCat;
 
       let activePreviewCard = null;
+      let justActivatedCard = null;
+      let justActivatedAt = 0;
       let touchStartY = 0;
       let touchStartX = 0;
       let didDrag = false;
       let moveRaf = false;
       let lastTouchPt = null;
 
-      function setPreviewCard(card) {
-        if (!card || viewMode !== 'blueprint' || card === activePreviewCard) return;
-        if (activePreviewCard) activePreviewCard.classList.remove('is-previewing');
-        card.classList.add('is-previewing');
+      function setPreviewCard(card, fromTouch = false) {
+        if (!card || viewMode !== 'blueprint') return;
+        const alreadyShowing = card.classList.contains('is-previewing');
+        if (activePreviewCard && activePreviewCard !== card) {
+          activePreviewCard.classList.remove('is-previewing');
+        }
+        // Clear any other lingering previewing card too
+        if (!alreadyShowing) {
+          grid.querySelectorAll('.layout-card.is-previewing').forEach((c) => {
+            if (c !== card) c.classList.remove('is-previewing');
+          });
+          card.classList.add('is-previewing');
+          if (fromTouch) {
+            justActivatedCard = card;
+            justActivatedAt = Date.now();
+          }
+        }
         activePreviewCard = card;
       }
 
@@ -177,7 +192,7 @@
         touchStartY = t.clientY;
         didDrag = false;
         const card = e.target.closest('.layout-card');
-        if (card) setPreviewCard(card);
+        if (card) setPreviewCard(card, true);
       }, { passive: true });
 
       grid.addEventListener('touchmove', (e) => {
@@ -194,10 +209,18 @@
             if (lastTouchPt) {
               const hit = document.elementFromPoint(lastTouchPt.x, lastTouchPt.y);
               const card = hit && hit.closest ? hit.closest('.layout-card') : null;
-              if (card) setPreviewCard(card);
+              if (card) setPreviewCard(card, true);
             }
             moveRaf = false;
           });
+        }
+      }, { passive: true });
+
+      /* Tapping outside any card resets preview cleanly so next card tap reveals fresh */
+      document.addEventListener('touchstart', (e) => {
+        if (!e.target.closest('.layout-card') && activePreviewCard) {
+          activePreviewCard.classList.remove('is-previewing');
+          activePreviewCard = null;
         }
       }, { passive: true });
 
@@ -289,8 +312,12 @@
               return;
             }
             if (didDrag) { didDrag = false; return; }
+            if (justActivatedCard === card && (Date.now() - justActivatedAt) < 650) {
+              justActivatedCard = null;
+              return;
+            }
             if (isTouch && viewMode === 'blueprint' && !card.classList.contains('is-previewing')) {
-              setPreviewCard(card);
+              setPreviewCard(card, false);
               return;
             }
             openModal(card.dataset.id);

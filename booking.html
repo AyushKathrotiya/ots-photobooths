@@ -621,6 +621,14 @@
         lpActiveCat = tab.dataset.lpCat;
         renderLayoutPickerModal();
       });
+      lpGrid.addEventListener('touchstart', (e) => {
+        const card = e.target.closest('[data-lp-pick]');
+        if (!card) return;
+        lpGrid.querySelectorAll('.ots-lp-card.is-previewing').forEach((c) => {
+          if (c !== card) c.classList.remove('is-previewing');
+        });
+        card.classList.add('is-previewing');
+      }, { passive: true });
       lpGrid.addEventListener('click', (e) => {
         const card = e.target.closest('[data-lp-pick]');
         if (!card) return;

@@ -208,6 +208,12 @@
   document.addEventListener('click', closeAllDD);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllDD(); });
 
+  function clearMobileMenuFocus() {
+    if (!mobileMenu) return;
+    if (document.activeElement && mobileMenu.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
   function closeMobileMenu() {
     if (!navToggle || !mobileMenu) return;
     navToggle.classList.remove('is-open');
@@ -215,10 +221,13 @@
     mobileMenu.classList.remove('is-open');
     mobileMenu.setAttribute('aria-hidden', 'true');
     if (siteHeader) siteHeader.classList.remove('menu-open');
+    clearMobileMenuFocus();
   }
+  window.addEventListener('pageshow', closeMobileMenu);
   if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', () => {
       const open = !mobileMenu.classList.contains('is-open');
+      if (open) clearMobileMenuFocus();
       navToggle.classList.toggle('is-open', open);
       navToggle.setAttribute('aria-expanded', String(open));
       mobileMenu.classList.toggle('is-open', open);
