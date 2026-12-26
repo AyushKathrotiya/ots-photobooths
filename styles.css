@@ -192,9 +192,41 @@ a { color: inherit; text-decoration: none; }
   opacity: 0.4;
 }
 
-/* Filmstrip Scroll Progress Bar (GPU scaleX for smooth iOS/Android/PC) */
-.film-progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 240; background: rgba(20, 8, 12, 0.14); pointer-events: none; overflow: hidden; }
-.film-progress-fill { height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); will-change: transform; background: repeating-linear-gradient(90deg, var(--accent) 0 22px, var(--metal) 22px 32px); }
+/* Filmstrip Scroll Progress Bar (GPU translate3d — stripes NEVER stretch, crisp playhead advances!) */
+.film-progress-track {
+  position: fixed; top: 0; left: 0; right: 0; height: 5px; z-index: 240;
+  pointer-events: none; overflow: hidden;
+  background-color: rgba(41, 7, 13, 0.14);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(142, 104, 30, 0.28) 0 3px,
+    transparent 3px 28px
+  );
+}
+.film-progress-fill {
+  position: relative; height: 100%; width: 100%;
+  transform: translate3d(-100%, 0, 0);
+  will-change: transform;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 22px,
+    var(--metal) 22px 26px,
+    var(--metal-light) 26px 28px
+  );
+  box-shadow: 0 0 10px rgba(122, 22, 36, 0.35);
+}
+.film-progress-fill::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 22px; height: 100%; border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, rgba(232, 202, 122, 0.2), var(--metal-light) 65%, #fff5d6 100%);
+  box-shadow: 0 0 12px rgba(232, 202, 122, 0.95);
+  transition: opacity 0.2s ease;
+  opacity: 0;
+}
+.film-progress-track.is-progressing .film-progress-fill::after {
+  opacity: 1;
+}
 
 /* ============================================================
    CUTE SCALLOPED DIVIDERS, VELVET DRAPES & FANCY BORDERS

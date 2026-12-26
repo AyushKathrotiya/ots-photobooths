@@ -329,6 +329,7 @@
 
   /* Zero-jank scroll effects (cached layout metrics + GPU translate/scaleX + no per-frame thrashing!) */
   const filmFill = document.getElementById('filmProgressFill');
+  const filmTrack = filmFill ? filmFill.parentElement : null;
   const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]'));
   const dials = Array.from(document.querySelectorAll('[data-rotate]'));
   const revealTargets = Array.from(document.querySelectorAll('.reveal, .reveal-arch, .mask-inner'));
@@ -360,7 +361,12 @@
   function onScroll() {
     const sy = window.scrollY || window.pageYOffset || 0;
     const prog = Math.max(0, Math.min(1, sy / cachedMaxScroll));
-    if (filmFill) filmFill.style.transform = `scaleX(${prog.toFixed(4)})`;
+    if (filmFill) {
+      filmFill.style.transform = `translate3d(${((prog - 1) * 100).toFixed(3)}%, 0, 0)`;
+    }
+    if (filmTrack) {
+      filmTrack.classList.toggle('is-progressing', prog > 0.004);
+    }
     const isSc = sy > 24;
     if (siteHeader && isSc !== lastScrolled) {
       lastScrolled = isSc;
@@ -390,6 +396,9 @@
   window.addEventListener('resize', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); }, { passive: true });
   window.addEventListener('pageshow', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); });
   window.addEventListener('load', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); });
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => { measureScrollMetrics(); scheduleScroll(); }).observe(document.body);
+  }
   measureScrollMetrics();
   onScroll();
 
