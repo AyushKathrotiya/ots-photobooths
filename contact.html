@@ -166,12 +166,7 @@
             </div>
           </div>
 
-          <div style="margin-top:1.15rem;">
-            <span class="wa-preview-label">Auto-typed WhatsApp Message Preview</span>
-            <div class="wa-msg-preview" id="waPreviewBox"></div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));gap:0.75rem;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));gap:0.75rem;margin-top:1.45rem;">
             <button type="button" class="btn btn-primary" id="waAyushBtn" style="width:100%;">WhatsApp Ayush <span class="btn-arrow">→</span></button>
             <button type="button" class="btn btn-primary" id="waPrinceBtn" style="width:100%;">WhatsApp Prince <span class="btn-arrow">→</span></button>
           </div>
@@ -202,7 +197,6 @@
       const topic = document.getElementById('waTopic');
       const waName = document.getElementById('waName');
       const waDate = document.getElementById('waDate');
-      const preview = document.getElementById('waPreviewBox');
 
       const TEMPLATES = {
         booking: 'Looking to book a photo booth for my event in Mumbai. Could you drop your availability and package details?',
@@ -219,12 +213,6 @@
         const datePart = prettyDate ? `\nEvent Date: ${prettyDate}` : '';
         return `Hey OTS PhotoBooths! 📸\n${TEMPLATES[topic.value] || TEMPLATES.booking}${namePart}${datePart}`;
       }
-
-      function refresh() { preview.textContent = buildWAMsg(); }
-      topic.addEventListener('change', refresh);
-      waName.addEventListener('input', refresh);
-      waDate.addEventListener('input', refresh);
-      refresh();
 
       document.getElementById('waAyushBtn').addEventListener('click', () => {
         window.open(`https://wa.me/918779615864?text=${encodeURIComponent(buildWAMsg())}`, '_blank', 'noopener');
