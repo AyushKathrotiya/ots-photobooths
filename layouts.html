@@ -264,7 +264,7 @@
 
         const buildCardHTML = (l) => {
           const pkgCat = getPackageCategoryForLayout(l);
-          const tagText = currentCat === 'all' ? `Cat ${pkgCat.num} · ${l.size}` : l.size;
+          const tagText = currentCat === 'all' ? `Category ${pkgCat.num} · ${l.size}` : l.size;
           return `
           <article class="layout-card fancy-box" data-id="${l.id}" tabindex="0">
             <div class="layout-card-head">
