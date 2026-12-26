@@ -879,6 +879,72 @@
         };
       }
 
+      function escHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function renderSectionedSummary(allowEdit) {
+        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        const evVal = bEvent.value === 'Other : The Wildcard' ? `Other: ${bEventOther.value.trim()}` : bEvent.value;
+        const dateVal = window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value;
+        const t = computeTotals();
+        const w = computeTimeWindow();
+        const pkgLabel = t.extra > 0
+          ? `${selectedPkg} (+${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'})`
+          : `${selectedPkg} (4 Hours)`;
+        const layoutLabel = l ? `${l.name} (${l.size})` : '—';
+        const editBtn = (idx) => allowEdit
+          ? `<button type="button" class="review-edit-btn" data-edit-step="${idx}">Edit</button>`
+          : '';
+
+        return `
+          <div class="review-sec-card">
+            <div class="review-sec-head">
+              <div class="review-sec-title"><span class="review-sec-num">01</span><span>Event Details</span></div>
+              ${editBtn(0)}
+            </div>
+            <div class="review-sec-grid">
+              <div class="review-kv is-full"><small>Event Type</small><strong>${escHtml(evVal)}</strong></div>
+              <div class="review-kv"><small>Event Date</small><strong>${escHtml(dateVal)}</strong></div>
+              <div class="review-kv"><small>Guest Count</small><strong>${escHtml(bGuests.value)} guests</strong></div>
+              <div class="review-kv is-full"><small>Time Slot</small><strong>${escHtml(w ? w.display : '—')}</strong></div>
+              <div class="review-kv"><small>Venue Name</small><strong>${escHtml(bVenue.value.trim())}</strong></div>
+              <div class="review-kv"><small>City</small><strong>${escHtml(bCity.value.trim())}</strong></div>
+            </div>
+          </div>
+
+          <div class="review-sec-card">
+            <div class="review-sec-head">
+              <div class="review-sec-title"><span class="review-sec-num">02</span><span>Package &amp; Layout</span></div>
+              ${editBtn(1)}
+            </div>
+            <div class="review-sec-grid">
+              <div class="review-kv is-accent"><small>Package</small><strong>${escHtml(pkgLabel)}</strong></div>
+              <div class="review-kv"><small>Selected Layout</small><strong>${escHtml(layoutLabel)}</strong></div>
+            </div>
+            <div class="review-pay-strip">
+              <div class="review-pay-pill is-total"><small>Total</small><strong>${money(t.total)}</strong></div>
+              <div class="review-pay-pill"><small>25% Advance</small><strong>${money(t.advance)}</strong></div>
+              <div class="review-pay-pill"><small>75% Balance</small><strong>${money(t.balance)}</strong></div>
+            </div>
+          </div>
+
+          <div class="review-sec-card">
+            <div class="review-sec-head">
+              <div class="review-sec-title"><span class="review-sec-num">03</span><span>Contact Details</span></div>
+              ${editBtn(2)}
+            </div>
+            <div class="review-sec-grid">
+              <div class="review-kv"><small>Full Name</small><strong>${escHtml(bName.value.trim())}</strong></div>
+              <div class="review-kv"><small>Contact / WhatsApp</small><strong>${escHtml(bPhone.value.trim())}</strong></div>
+              <div class="review-kv"><small>Email Address</small><strong>${escHtml(bEmail.value.trim())}</strong></div>
+              <div class="review-kv"><small>Frame Event Name</small><strong>${escHtml(bNotes.value.trim())}</strong></div>
+            </div>
+          </div>`;
+      }
+
       function showStep(n) {
         step = n;
         if (n > maxUnlocked) maxUnlocked = n;
@@ -894,8 +960,11 @@
           const t = computeTotals();
           document.getElementById('agrAdvance').textContent = money(t.advance);
           document.getElementById('agrBalance').textContent = money(t.balance);
-          document.getElementById('reviewSummary').innerHTML = Object.entries(summaryObj())
-            .map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+          const revEl = document.getElementById('reviewSummary');
+          revEl.innerHTML = renderSectionedSummary(true);
+          revEl.querySelectorAll('[data-edit-step]').forEach((btn) => {
+            btn.addEventListener('click', () => showStep(Number(btn.dataset.editStep)));
+          });
         }
         if (window.otsRefreshScrollMetrics) window.otsRefreshScrollMetrics();
         const cardTop = wizCard.getBoundingClientRect().top;
@@ -955,8 +1024,7 @@
         document.getElementById('confirmAdvAmt').textContent = money(t.advance);
         document.getElementById('confirmBalAmt').textContent = money(t.balance);
         document.getElementById('confirmTimestamp').textContent = nowStr;
-        document.getElementById('confirmSummary').innerHTML = Object.entries(summary)
-          .map(([k, v]) => `<div class="review-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+        document.getElementById('confirmSummary').innerHTML = renderSectionedSummary(false);
 
         document.getElementById('wizardForm').style.display = 'none';
         document.getElementById('wizBar').style.display = 'none';
