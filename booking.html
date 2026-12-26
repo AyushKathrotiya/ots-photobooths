@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261226c" />
+  <link rel="stylesheet" href="styles.css?v=20261226e" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -278,11 +278,13 @@
                 </div>
                 <div class="form-group">
                   <label for="bPhone">Contact / WhatsApp Number *</label>
-                  <input type="tel" id="bPhone" inputmode="numeric" autocomplete="off" placeholder="10-digit contact / WhatsApp number" required />
+                  <input type="tel" id="bPhone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="off" placeholder="10-digit contact / WhatsApp number" required />
+                  <small class="field-feedback" id="bPhoneFeedback" aria-live="polite"></small>
                 </div>
                 <div class="form-group full">
                   <label for="bEmail">Email Address *</label>
                   <input type="email" id="bEmail" autocomplete="off" placeholder="Enter your email address" required />
+                  <small class="field-feedback" id="bEmailFeedback" aria-live="polite"></small>
                 </div>
                 <div class="form-group full">
                   <label for="bNotes">Your Event Name for the Frame *</label>
@@ -400,7 +402,94 @@
       });
 
       function numsOnly(el) { el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, ''); }); }
-      numsOnly(bGuests); numsOnly(bPhone);
+      numsOnly(bGuests);
+
+      const bPhoneFeedback = document.getElementById('bPhoneFeedback');
+      const bEmailFeedback = document.getElementById('bEmailFeedback');
+
+      function normalizePhoneInput(raw) {
+        let digits = String(raw || '').replace(/[^0-9]/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+        else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        return digits.slice(0, 10);
+      }
+
+      function isValidPhone(val) {
+        const p = String(val || '').trim();
+        return /^[6-9]\d{9}$/.test(p) && !/^(\d)\1{9}$/.test(p);
+      }
+
+      function isValidEmail(val) {
+        const e = String(val || '').trim();
+        if (!e || e.length > 254 || /\s/.test(e)) return false;
+        const parts = e.split('@');
+        if (parts.length !== 2) return false;
+        const [local, domain] = parts;
+        if (!local || local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+        if (!/^[A-Za-z0-9._%+-]+$/.test(local)) return false;
+        if (!domain || !domain.includes('.') || domain.startsWith('.') || domain.endsWith('.') || domain.includes('..')) return false;
+        const labels = domain.split('.');
+        if (labels.some((lbl) => !lbl || lbl.length > 63 || !/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(lbl))) return false;
+        const tld = labels[labels.length - 1];
+        return /^[A-Za-z]{2,24}$/.test(tld);
+      }
+
+      function setFeedback(input, fbEl, state, msg) {
+        input.classList.remove('is-invalid', 'is-valid');
+        fbEl.classList.remove('is-error', 'is-ok');
+        if (state === 'error') {
+          input.classList.add('is-invalid');
+          fbEl.classList.add('is-error');
+          fbEl.textContent = msg;
+        } else if (state === 'ok') {
+          input.classList.add('is-valid');
+          fbEl.classList.add('is-ok');
+          fbEl.textContent = msg;
+        } else {
+          fbEl.textContent = '';
+        }
+      }
+
+      function checkPhoneUI(showIncomplete) {
+        const v = bPhone.value.trim();
+        if (!v) { setFeedback(bPhone, bPhoneFeedback, '', ''); return; }
+        if (!/^[6-9]/.test(v)) {
+          setFeedback(bPhone, bPhoneFeedback, 'error', 'Enter a valid mobile number starting with 6, 7, 8, or 9.');
+        } else if (v.length === 10 && /^(\d)\1{9}$/.test(v)) {
+          setFeedback(bPhone, bPhoneFeedback, 'error', 'Please enter a real 10-digit mobile number.');
+        } else if (v.length < 10) {
+          if (showIncomplete) setFeedback(bPhone, bPhoneFeedback, 'error', `Enter all 10 digits (${v.length}/10 entered).`);
+          else setFeedback(bPhone, bPhoneFeedback, '', '');
+        } else {
+          setFeedback(bPhone, bPhoneFeedback, 'ok', '✓ Valid 10-digit contact number');
+        }
+      }
+
+      function checkEmailUI(showError) {
+        const v = bEmail.value.trim();
+        if (!v) { setFeedback(bEmail, bEmailFeedback, '', ''); return; }
+        if (isValidEmail(v)) {
+          setFeedback(bEmail, bEmailFeedback, 'ok', '✓ Valid email address');
+        } else if (showError) {
+          setFeedback(bEmail, bEmailFeedback, 'error', 'Please enter a valid email (e.g. name@gmail.com).');
+        } else {
+          setFeedback(bEmail, bEmailFeedback, '', '');
+        }
+      }
+
+      bPhone.addEventListener('input', () => {
+        const clean = normalizePhoneInput(bPhone.value);
+        if (bPhone.value !== clean) bPhone.value = clean;
+        checkPhoneUI(false);
+      });
+      bPhone.addEventListener('blur', () => checkPhoneUI(true));
+
+      bEmail.addEventListener('input', () => {
+        const clean = bEmail.value.replace(/\s+/g, '');
+        if (bEmail.value !== clean) bEmail.value = clean;
+        checkEmailUI(isValidEmail(clean) || bEmail.classList.contains('is-invalid'));
+      });
+      bEmail.addEventListener('blur', () => checkEmailUI(true));
 
       /* Format HH:MM + addHours into readable 12-hr time window (handles midnight wrap!) */
       function format12h(totalMins) {
@@ -848,8 +937,14 @@
         }
         if (idx === 2) {
           if (!bName.value.trim()) return shakeAlert('Please enter your full name.', bName);
-          if (bPhone.value.trim().length < 10) return shakeAlert('Please enter a valid 10-digit contact / WhatsApp number.', bPhone);
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bEmail.value.trim())) return shakeAlert('Please enter a valid email address.', bEmail);
+          if (!isValidPhone(bPhone.value)) {
+            checkPhoneUI(true);
+            return shakeAlert('Please enter a valid 10-digit mobile / WhatsApp number (starting with 6–9).', bPhone);
+          }
+          if (!isValidEmail(bEmail.value)) {
+            checkEmailUI(true);
+            return shakeAlert('Please enter a valid email address (e.g. name@gmail.com).', bEmail);
+          }
           if (!bNotes.value.trim()) return shakeAlert('Please enter your event name for the frame.', bNotes);
           return true;
         }

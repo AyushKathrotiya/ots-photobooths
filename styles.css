@@ -1842,6 +1842,11 @@ a { color: inherit; text-decoration: none; }
 }
 .form-group input:hover, .form-group select:hover, .form-group textarea:hover { border-color: var(--metal); }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.form-group input.is-invalid { border-color: #b4232c !important; background-color: #fff6f6; box-shadow: 0 0 0 3px rgba(180, 35, 44, 0.14); }
+.form-group input.is-valid { border-color: #2f7d4c !important; box-shadow: 0 0 0 3px rgba(47, 125, 76, 0.12); }
+.field-feedback { font-size: 0.74rem; font-weight: 600; line-height: 1.35; display: none; }
+.field-feedback.is-error { display: block; color: #b4232c; }
+.field-feedback.is-ok { display: block; color: #2f7d4c; }
 .form-group input[type="date"], .form-group input[type="time"] { accent-color: var(--accent); }
 
 /* Theme-Matched Custom Calendar Date Picker (Matches all 6 Red/Pink/Rose themes live!) */
