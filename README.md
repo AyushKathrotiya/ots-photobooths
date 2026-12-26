@@ -8,7 +8,7 @@ Official website for **OTS PhotoBooths** in Mumbai, built with clean HTML, Vanil
 - **How It Works Walkthrough** — Scroll-driven sticky booth simulator guiding first-time guests through every step from screen tap to instant glossy print.
 - **Complete 15-Layout Catalogue** — Organised cleanly into **Strips**, **1-Pose Frames**, **2-Pose Frames**, **3-Pose Frames**, and **4-Pose Frames**, with a **Blueprint / With Photos** toggle, lightbox preview modal, and downloadable PDF catalogue.
 - **Responsive Design** — Verified across desktop, tablet, and mobile viewports.
-- **Direct Booking & Contact** — One-click WhatsApp, Email, and copy actions for **Ayush Kathrotiya (`87796 15864`)**, **Prince Davra (`88792 42292`)**, and **`ots.photobooths@gmail.com`**.
+- **Direct Booking & Contact** — One-click WhatsApp, Email, and copy actions for **Ayush Patel (`87796 15864`)**, **Prince Davra (`88792 42292`)**, and **`ots.photobooths@gmail.com`**.
 
 ## Local Preview
 Open `index.html` in a browser or serve the folder with any static HTTP server:

@@ -167,7 +167,7 @@
             <div class="footer-col">
               <h4>Get in Touch</h4>
               <ul class="footer-contact-list">
-                <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.phone}</span><div><small>Ayush Kathrotiya</small><a href="tel:+918779615864">87796 15864</a></div></li>
+                <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.phone}</span><div><small>Ayush Patel</small><a href="tel:+918779615864">87796 15864</a></div></li>
                 <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.phone}</span><div><small>Prince Davra</small><a href="tel:+918879242292">88792 42292</a></div></li>
                 <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.mail}</span><div><small>Email ID</small><a href="mailto:ots.photobooths@gmail.com">ots.photobooths@gmail.com</a></div></li>
                 <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.insta}</span><div><small>Instagram</small><a href="https://instagram.com/ots.photobooths" target="_blank" rel="noopener">@ots.photobooths</a></div></li>

@@ -1740,7 +1740,8 @@ a { color: inherit; text-decoration: none; }
 .wiz-pane { display: none; }
 .wiz-pane.is-active { display: block; animation: fadeLift 0.35s var(--ease-expo); }
 @keyframes fadeLift { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.wiz-pane h2 { font-family: var(--font-serif); font-size: 1.65rem; color: var(--accent); margin-bottom: 0.35rem; }
+.wiz-pane h2 { font-family: var(--font-serif); font-size: clamp(1.36rem, 2.8vw, 1.68rem); line-height: 1.18; color: var(--accent); margin-bottom: 0.38rem; }
+.wiz-pane h2 .accent-italic { color: var(--metal-dark); font-size: 1.12em; }
 .wiz-pane .wiz-sub { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.35rem; }
 
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; min-width: 0; }

@@ -112,16 +112,16 @@
       <div class="container booking-single-wrap">
         <div class="wizard-card fancy-box" id="wizardCard">
           <div class="wizard-steps-bar" id="wizBar" role="tablist">
-            <button type="button" class="wiz-pill is-active" data-pill="0"><b>1</b><span>Event</span></button>
-            <button type="button" class="wiz-pill is-locked" data-pill="1"><b>2</b><span>Package</span></button>
-            <button type="button" class="wiz-pill is-locked" data-pill="2"><b>3</b><span>Details</span></button>
-            <button type="button" class="wiz-pill is-locked" data-pill="3"><b>4</b><span>Agreement</span></button>
+            <button type="button" class="wiz-pill is-active" data-pill="0" title="Tell us where &amp; when the memories happen!"><b>1</b><span>Event</span></button>
+            <button type="button" class="wiz-pill is-locked" data-pill="1" title="Pick how you want your memories framed."><b>2</b><span>Package</span></button>
+            <button type="button" class="wiz-pill is-locked" data-pill="2" title="Who’s hosting &amp; what goes on the frame?"><b>3</b><span>Details</span></button>
+            <button type="button" class="wiz-pill is-locked" data-pill="3" title="Review your booking &amp; seal the agreement."><b>4</b><span>Agreement</span></button>
           </div>
 
           <form id="wizardForm" autocomplete="off" novalidate>
             <!-- Step 1: Event (NO auto-fills! All required!) -->
             <div class="wiz-pane is-active" data-pane="0">
-              <h2>Step 1 — Tell us about your event</h2>
+              <h2>Step 1 — Tell us where &amp; when the <span class="accent-italic">memories</span> happen!</h2>
               <p class="wiz-sub">All fields below are required. Every standard booking is <strong>4 hours</strong> and includes <strong>two dedicated attendants</strong> to handle the photo booth, guest coordination, and management.</p>
 
               <div class="form-grid">
@@ -204,7 +204,7 @@
 
             <!-- Step 2: Smart Coordinated Package OR Layout (Pick either — auto-matches the other!) -->
             <div class="wiz-pane" data-pane="1">
-              <h2>Step 2 — Choose package <span class="accent-italic">or</span> layout</h2>
+              <h2>Step 2 — Pick how you want your memories <span class="accent-italic">framed.</span></h2>
               <p class="wiz-sub">Pick <strong>either</strong> a package card <strong>or</strong> a print layout below — we’ll automatically match the other for you so you don’t have to choose twice!</p>
 
               <div class="pkg-select-grid" id="pkgGrid">
@@ -269,7 +269,7 @@
 
             <!-- Step 3: Contact Details (ALL required, zero auto-fill!) -->
             <div class="wiz-pane" data-pane="2">
-              <h2>Step 3 — Your contact details</h2>
+              <h2>Step 3 — Who’s hosting &amp; what goes on the <span class="accent-italic">frame?</span></h2>
               <p class="wiz-sub">All fields are required to unlock the Booking Agreement.</p>
               <div class="form-grid">
                 <div class="form-group">
@@ -293,8 +293,8 @@
 
             <!-- Step 4: Locked Until Steps 1–3 Complete! -->
             <div class="wiz-pane" data-pane="3">
-              <h2>Step 4 — Review &amp; Booking Agreement</h2>
-              <p class="wiz-sub">Please review every detail and tick <strong>I agree</strong> to confirm directly on the website.</p>
+              <h2>Step 4 — Review your booking &amp; seal the <span class="accent-italic">agreement.</span></h2>
+              <p class="wiz-sub">Check all four sections below, read the full agreement underneath, and tick <strong>I agree</strong> to confirm directly on the website.</p>
 
               <div class="review-summary" id="reviewSummary"></div>
 
@@ -885,16 +885,27 @@
         }[ch]));
       }
 
-      function renderSectionedSummary(allowEdit) {
+      function renderSectionedSummary(allowEdit, isConfirmed = false) {
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
-        const evVal = bEvent.value === 'Other : The Wildcard' ? `Other: ${bEventOther.value.trim()}` : bEvent.value;
+        const catInfo = (typeof getPackageCategoryForLayout === 'function' && l)
+          ? getPackageCategoryForLayout(l.id)
+          : null;
+        const isOther = bEvent.value === 'Other : The Wildcard';
+        const evCustom = bEventOther.value.trim();
         const dateVal = window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value;
         const t = computeTotals();
         const w = computeTimeWindow();
-        const pkgLabel = t.extra > 0
-          ? `${selectedPkg} (+${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'})`
-          : `${selectedPkg} (4 Hours)`;
-        const layoutLabel = l ? `${l.name} (${l.size})` : '—';
+        const extraLabel = t.extra > 0
+          ? `+${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'} (+${money(t.extra * 2500)})`
+          : 'None (Standard 4 hrs)';
+        const durationLabel = t.extra > 0
+          ? `${4 + t.extra} Hours (4 hrs + ${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'})`
+          : '4 Continuous Hours';
+        const pkgCatLabel = catInfo ? catInfo.title : (l ? l.category : '—');
+        const layoutLabel = l ? `${l.name} (${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'})` : '—';
+        const agreeState = isConfirmed
+          ? 'Accepted — “I agree” ticked ✓'
+          : (agreeCheck.checked ? 'Ready — “I agree” ticked ✓' : 'Pending — tick “I agree” below');
         const editBtn = (idx) => allowEdit
           ? `<button type="button" class="review-edit-btn" data-edit-step="${idx}">Edit</button>`
           : '';
@@ -902,14 +913,18 @@
         return `
           <div class="review-sec-card">
             <div class="review-sec-head">
-              <div class="review-sec-title"><span class="review-sec-num">01</span><span>Event Details</span></div>
+              <div class="review-sec-title"><span class="review-sec-num">01</span><span>Tell us where &amp; when the memories happen!</span></div>
               ${editBtn(0)}
             </div>
             <div class="review-sec-grid">
-              <div class="review-kv is-full"><small>Event Type</small><strong>${escHtml(evVal)}</strong></div>
-              <div class="review-kv"><small>Event Date</small><strong>${escHtml(dateVal)}</strong></div>
-              <div class="review-kv"><small>Guest Count</small><strong>${escHtml(bGuests.value)} guests</strong></div>
-              <div class="review-kv is-full"><small>Time Slot</small><strong>${escHtml(w ? w.display : '—')}</strong></div>
+              <div class="review-kv ${isOther && evCustom ? '' : 'is-full'}"><small>Event Type</small><strong>${escHtml(bEvent.value || '—')}</strong></div>
+              ${isOther && evCustom ? `<div class="review-kv"><small>Custom Event Description</small><strong>${escHtml(evCustom)}</strong></div>` : ''}
+              <div class="review-kv"><small>Event Date</small><strong>${escHtml(dateVal || '—')}</strong></div>
+              <div class="review-kv"><small>Expected Guest Count</small><strong>${escHtml(bGuests.value)} guests</strong></div>
+              <div class="review-kv"><small>Preferred Start Time</small><strong>${escHtml(w ? w.startLabel : '—')}</strong></div>
+              <div class="review-kv"><small>Estimated End Time</small><strong>${escHtml(w ? w.endLabel : '—')}</strong></div>
+              <div class="review-kv"><small>Additional Hours</small><strong>${escHtml(extraLabel)}</strong></div>
+              <div class="review-kv"><small>Total Session Window</small><strong>${escHtml(w ? w.display : '—')}</strong></div>
               <div class="review-kv"><small>Venue Name</small><strong>${escHtml(bVenue.value.trim())}</strong></div>
               <div class="review-kv"><small>City</small><strong>${escHtml(bCity.value.trim())}</strong></div>
             </div>
@@ -917,12 +932,14 @@
 
           <div class="review-sec-card">
             <div class="review-sec-head">
-              <div class="review-sec-title"><span class="review-sec-num">02</span><span>Package &amp; Layout</span></div>
+              <div class="review-sec-title"><span class="review-sec-num">02</span><span>Pick how you want your memories framed.</span></div>
               ${editBtn(1)}
             </div>
             <div class="review-sec-grid">
-              <div class="review-kv is-accent"><small>Package</small><strong>${escHtml(pkgLabel)}</strong></div>
-              <div class="review-kv"><small>Selected Layout</small><strong>${escHtml(layoutLabel)}</strong></div>
+              <div class="review-kv is-accent"><small>Selected Package</small><strong>${escHtml(selectedPkg)} (${money(basePrice)})</strong></div>
+              <div class="review-kv"><small>Category</small><strong>${escHtml(pkgCatLabel)}</strong></div>
+              <div class="review-kv is-full"><small>Selected Print Layout</small><strong>${escHtml(layoutLabel)}</strong></div>
+              <div class="review-kv is-full"><small>Coverage Duration &amp; Add-on</small><strong>${escHtml(durationLabel)}</strong></div>
             </div>
             <div class="review-pay-strip">
               <div class="review-pay-pill is-total"><small>Total</small><strong>${money(t.total)}</strong></div>
@@ -933,14 +950,27 @@
 
           <div class="review-sec-card">
             <div class="review-sec-head">
-              <div class="review-sec-title"><span class="review-sec-num">03</span><span>Contact Details</span></div>
+              <div class="review-sec-title"><span class="review-sec-num">03</span><span>Who’s hosting &amp; what goes on the frame?</span></div>
               ${editBtn(2)}
             </div>
             <div class="review-sec-grid">
               <div class="review-kv"><small>Full Name</small><strong>${escHtml(bName.value.trim())}</strong></div>
-              <div class="review-kv"><small>Contact / WhatsApp</small><strong>${escHtml(bPhone.value.trim())}</strong></div>
+              <div class="review-kv"><small>Contact / WhatsApp Number</small><strong>${escHtml(bPhone.value.trim())}</strong></div>
               <div class="review-kv"><small>Email Address</small><strong>${escHtml(bEmail.value.trim())}</strong></div>
-              <div class="review-kv"><small>Frame Event Name</small><strong>${escHtml(bNotes.value.trim())}</strong></div>
+              <div class="review-kv"><small>Your Event Name for the Frame</small><strong>${escHtml(bNotes.value.trim())}</strong></div>
+            </div>
+          </div>
+
+          <div class="review-sec-card">
+            <div class="review-sec-head">
+              <div class="review-sec-title"><span class="review-sec-num">04</span><span>Review your booking &amp; seal the agreement.</span></div>
+            </div>
+            <div class="review-sec-grid">
+              <div class="review-kv is-full"><small>Agreement Status</small><strong id="${isConfirmed ? 'confirmAgreeStatus' : 'revAgreeStatus'}" style="color:${isConfirmed || agreeCheck.checked ? 'var(--accent)' : 'var(--metal-dark)'};">${escHtml(agreeState)}</strong></div>
+              <div class="review-kv"><small>25% Advance Retainer</small><strong>${money(t.advance)} (to lock date)</strong></div>
+              <div class="review-kv"><small>Remaining 75% Balance</small><strong>${money(t.balance)} (after setup / event end)</strong></div>
+              <div class="review-kv"><small>Backdrop Policy</small><strong>Physical backdrop arranged by host</strong></div>
+              <div class="review-kv"><small>Property Damage</small><strong>Payable by host/client if damaged</strong></div>
             </div>
           </div>`;
       }
@@ -1002,7 +1032,14 @@
         showStep(step + 1);
       });
 
-      agreeCheck.addEventListener('change', () => { btnConfirm.disabled = !agreeCheck.checked; });
+      agreeCheck.addEventListener('change', () => {
+        btnConfirm.disabled = !agreeCheck.checked;
+        const st = document.getElementById('revAgreeStatus');
+        if (st) {
+          st.textContent = agreeCheck.checked ? 'Ready — “I agree” ticked ✓' : 'Pending — tick “I agree” below';
+          st.style.color = agreeCheck.checked ? 'var(--accent)' : 'var(--metal-dark)';
+        }
+      });
 
       btnConfirm.addEventListener('click', () => {
         if (!validateStep(0)) { showStep(0); return; }
@@ -1024,7 +1061,7 @@
         document.getElementById('confirmAdvAmt').textContent = money(t.advance);
         document.getElementById('confirmBalAmt').textContent = money(t.balance);
         document.getElementById('confirmTimestamp').textContent = nowStr;
-        document.getElementById('confirmSummary').innerHTML = renderSectionedSummary(false);
+        document.getElementById('confirmSummary').innerHTML = renderSectionedSummary(false, true);
 
         document.getElementById('wizardForm').style.display = 'none';
         document.getElementById('wizBar').style.display = 'none';
