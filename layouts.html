@@ -218,9 +218,7 @@
           catSubChips.style.display = 'none';
         }
 
-        const list = getFilteredList(cat);
-        grid.className = 'layouts-grid' + (list.length === 2 ? ' count-2' : list.length === 3 ? ' count-3' : list.length === 4 ? ' count-4' : '');
-        grid.innerHTML = list.map((l) => {
+        const buildCardHTML = (l) => {
           const pkgCat = getPackageCategoryForLayout(l);
           const tagText = currentCat === 'all' ? `Cat ${pkgCat.num} · ${l.size}` : l.size;
           return `
@@ -238,7 +236,27 @@
               <button type="button" class="layout-pick-link" data-open-modal="${l.id}">Preview →</button>
             </div>
           </article>`;
-        }).join('');
+        };
+
+        const list = getFilteredList(cat);
+        if (currentCat === 'grid-34' && gridSubFilter === 'all') {
+          const list3 = list.filter((l) => l.category === '3-pose');
+          const list4 = list.filter((l) => l.category === '4-pose');
+          grid.className = 'layouts-grouped';
+          grid.innerHTML = `
+            <div class="grid-sub-group">
+              <div class="grid-sub-label"><span>3-Pose Frames</span><small>4 Options · Event name at your chosen corner</small></div>
+              <div class="layouts-grid count-4-row">${list3.map(buildCardHTML).join('')}</div>
+            </div>
+            <div class="grid-sub-group">
+              <div class="grid-sub-label"><span>4-Pose Frames</span><small>3 Options · Balanced storyboards</small></div>
+              <div class="layouts-grid count-3">${list4.map(buildCardHTML).join('')}</div>
+            </div>
+          `;
+        } else {
+          grid.className = 'layouts-grid' + (list.length === 2 ? ' count-2' : list.length === 3 ? ' count-3' : list.length === 4 ? ' count-4' : '');
+          grid.innerHTML = list.map(buildCardHTML).join('');
+        }
 
         const isTouch = window.matchMedia('(hover: none)').matches;
         grid.querySelectorAll('.layout-card').forEach((card) => {

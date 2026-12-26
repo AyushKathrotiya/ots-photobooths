@@ -457,6 +457,27 @@
         }
       }
 
+      function buildLpCardHTML(l) {
+        const pc = getPackageCategoryForLayout(l);
+        const isChosen = bLayout.value === l.id;
+        const isSamePkg = selectedPkg && pc.pkgName === selectedPkg;
+        const statusLabel = isChosen ? '✓ Selected' : isSamePkg ? 'Included' : `₹${pc.price.toLocaleString('en-IN')}`;
+        const statusCls = isChosen ? 'is-sel' : isSamePkg ? 'is-inc' : '';
+        return `
+          <button type="button" class="ots-lp-card${isChosen ? ' is-chosen' : ''}" data-lp-pick="${l.id}">
+            <div class="ots-lp-card-top">
+              <span class="ots-lp-cat-pill">Cat ${pc.num} · ${l.size}</span>
+              <span class="ots-lp-status ${statusCls}">${statusLabel}</span>
+            </div>
+            <div class="ots-lp-stage">${renderPrintFrameHTML(l, 'blueprint', 1)}</div>
+            <div class="ots-lp-meta">
+              <strong>${l.name}</strong>
+              <small>${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${pc.pkgName}</small>
+            </div>
+          </button>
+        `;
+      }
+
       function renderLayoutPickerModal() {
         const orderedTabs = [
           { id: 'all', label: 'All (15)' },
@@ -466,6 +487,23 @@
           `<button type="button" class="ots-lp-tab${lpActiveCat === t.id ? ' is-active' : ''}" data-lp-cat="${t.id}" role="tab" aria-selected="${lpActiveCat === t.id}">${t.label}</button>`
         ).join('');
 
+        if (lpActiveCat === 'grid-34') {
+          const list3 = OTS_LAYOUTS.filter((l) => l.category === '3-pose');
+          const list4 = OTS_LAYOUTS.filter((l) => l.category === '4-pose');
+          lpGrid.className = 'ots-lp-grouped';
+          lpGrid.innerHTML = `
+            <div class="grid-sub-group">
+              <div class="grid-sub-label"><span>3-Pose Grids</span><small>4 Options</small></div>
+              <div class="ots-lp-subrow cols-4">${list3.map(buildLpCardHTML).join('')}</div>
+            </div>
+            <div class="grid-sub-group">
+              <div class="grid-sub-label"><span>4-Pose Grids</span><small>3 Options</small></div>
+              <div class="ots-lp-subrow cols-3">${list4.map(buildLpCardHTML).join('')}</div>
+            </div>
+          `;
+          return;
+        }
+
         const list = lpActiveCat === 'all'
           ? [...OTS_LAYOUTS].sort((a, b) => getPackageCategoryForLayout(a).num - getPackageCategoryForLayout(b).num)
           : OTS_LAYOUTS.filter((l) => {
@@ -473,26 +511,8 @@
               return found && found.categories.includes(l.category);
             });
 
-        lpGrid.innerHTML = list.map((l) => {
-          const pc = getPackageCategoryForLayout(l);
-          const isChosen = bLayout.value === l.id;
-          const isSamePkg = selectedPkg && pc.pkgName === selectedPkg;
-          const statusLabel = isChosen ? '✓ Selected' : isSamePkg ? 'Included' : `₹${pc.price.toLocaleString('en-IN')}`;
-          const statusCls = isChosen ? 'is-sel' : isSamePkg ? 'is-inc' : '';
-          return `
-            <button type="button" class="ots-lp-card${isChosen ? ' is-chosen' : ''}" data-lp-pick="${l.id}">
-              <div class="ots-lp-card-top">
-                <span class="ots-lp-cat-pill">Cat ${pc.num} · ${l.size}</span>
-                <span class="ots-lp-status ${statusCls}">${statusLabel}</span>
-              </div>
-              <div class="ots-lp-stage">${renderPrintFrameHTML(l, 'blueprint', 1)}</div>
-              <div class="ots-lp-meta">
-                <strong>${l.name}</strong>
-                <small>${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'} · ${pc.pkgName}</small>
-              </div>
-            </button>
-          `;
-        }).join('');
+        lpGrid.className = 'ots-lp-grid' + (list.length === 2 ? ' cols-2' : list.length === 3 ? ' cols-3' : '');
+        lpGrid.innerHTML = list.map(buildLpCardHTML).join('');
       }
 
       function openLayoutPicker() {
@@ -559,25 +579,45 @@
       const galleryEl = document.getElementById('pkgLayoutGallery');
       const galleryTitle = document.getElementById('pkgLayoutGalleryTitle');
 
+      function buildInlineCardHTML(l) {
+        const active = bLayout.value === l.id;
+        return `
+          <button type="button" class="pkg-layout-card${active ? ' is-chosen' : ''}" data-pick-layout="${l.id}" aria-pressed="${active}">
+            <span class="pkg-layout-badge">${active ? '✓ Selected' : 'Tap to Pick'}</span>
+            <div class="pkg-layout-stage">${renderPrintFrameHTML(l, 'blueprint', 1)}</div>
+            <div class="pkg-layout-meta">
+              <strong>${l.name}</strong>
+              <small>${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'}</small>
+            </div>
+          </button>
+        `;
+      }
+
       function renderPackageLayoutGallery(pkgName) {
         if (!galleryWrap || !galleryEl) return;
         if (!pkgName) { galleryWrap.style.display = 'none'; galleryEl.innerHTML = ''; return; }
         const list = OTS_LAYOUTS.filter((l) => CAT_TO_PKG[l.category] === pkgName);
         galleryWrap.style.display = 'block';
         if (galleryTitle) galleryTitle.textContent = `Preview & Pick Your ${pkgName} Layout (${list.length})`;
-        galleryEl.innerHTML = list.map((l) => {
-          const active = bLayout.value === l.id;
-          return `
-            <button type="button" class="pkg-layout-card${active ? ' is-chosen' : ''}" data-pick-layout="${l.id}" aria-pressed="${active}">
-              <span class="pkg-layout-badge">${active ? '✓ Selected' : 'Tap to Pick'}</span>
-              <div class="pkg-layout-stage">${renderPrintFrameHTML(l, 'blueprint', 1)}</div>
-              <div class="pkg-layout-meta">
-                <strong>${l.name}</strong>
-                <small>${l.size} · ${l.poses} ${l.poses === 1 ? 'Pose' : 'Poses'}</small>
-              </div>
-            </button>
+
+        if (list.length === 7) {
+          const list3 = list.filter((l) => l.category === '3-pose');
+          const list4 = list.filter((l) => l.category === '4-pose');
+          galleryEl.className = 'pkg-layout-grouped';
+          galleryEl.innerHTML = `
+            <div class="grid-sub-group">
+              <div class="grid-sub-label"><span>3-Pose Grids</span><small>4 Options · Event name at your chosen corner</small></div>
+              <div class="pkg-layout-subrow cols-4">${list3.map(buildInlineCardHTML).join('')}</div>
+            </div>
+            <div class="grid-sub-group">
+              <div class="grid-sub-label"><span>4-Pose Grids</span><small>3 Options · Balanced storyboards</small></div>
+              <div class="pkg-layout-subrow cols-3">${list4.map(buildInlineCardHTML).join('')}</div>
+            </div>
           `;
-        }).join('');
+        } else {
+          galleryEl.className = 'pkg-layout-gallery' + (list.length === 2 ? ' cols-2' : list.length === 3 ? ' cols-3' : '');
+          galleryEl.innerHTML = list.map(buildInlineCardHTML).join('');
+        }
 
         galleryEl.querySelectorAll('.pkg-layout-card').forEach((btn) => {
           btn.addEventListener('pointerenter', () => btn.classList.add('is-previewing'));
