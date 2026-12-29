@@ -25,7 +25,7 @@ const LAYOUT_CATEGORIES = [
     price: 15000,
     oldPrice: 16000,
     sizeLabel: '2×6″ Strips',
-    subtitle: 'Vintage Korean Strips • Classic pocket-sized keepsakes • 3 iconic strip styles',
+    subtitle: 'Vintage Korean Strips • Limited options (choose from 3 fixed strip layouts — no custom template)',
     count: 3,
   },
   {
@@ -38,7 +38,7 @@ const LAYOUT_CATEGORIES = [
     price: 17000,
     oldPrice: 18000,
     sizeLabel: '4×6″ Frame',
-    subtitle: 'Studio Grid – 3/4 Pose • Balanced 2×2 & editorial storyboards • 7 grid layouts',
+    subtitle: 'Studio Grid – 3/4 Pose • 7 grid layouts • Custom template option available',
     count: 7,
   },
   {
@@ -51,7 +51,7 @@ const LAYOUT_CATEGORIES = [
     price: 18000,
     oldPrice: 19000,
     sizeLabel: '4×6″ Frame',
-    subtitle: 'Twin Frame – 2 Pose • Perfect duos in portrait & landscape balance • 3 layouts',
+    subtitle: 'Twin Frame – 2 Pose • 3 portrait & landscape layouts • Custom template option available',
     count: 3,
   },
   {
@@ -64,7 +64,7 @@ const LAYOUT_CATEGORIES = [
     price: 20000,
     oldPrice: 21000,
     sizeLabel: '4×6″ Frame',
-    subtitle: 'Spotlight Portrait – 1 Pose • Statement hero portraits with custom event footer • 2 layouts',
+    subtitle: 'Spotlight Portrait – 1 Pose • 2 hero portrait layouts • Custom template option available',
     count: 2,
   },
   {
