@@ -4313,3 +4313,153 @@ a { color: inherit; text-decoration: none; }
   .b360-pill { padding: 0.36rem 0.56rem; font-size: 0.63rem; }
   .btn { padding-left: 1rem; padding-right: 1rem; font-size: 0.72rem; }
 }
+
+/* ── Packages Page: At-a-Glance Hairline Comparison Matrix (.qm-*) ── */
+.qm-card {
+  background: var(--cream-card);
+  border: 1.5px solid rgba(184, 141, 56, 0.42);
+  border-radius: 22px;
+  padding: 0.6rem 0.6rem 0.8rem;
+  box-shadow: 0 22px 50px -28px rgba(41, 7, 13, 0.28);
+  overflow: hidden;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.qm-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.qm-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.qm-table th,
+.qm-table td {
+  padding: 0.92rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(184, 141, 56, 0.2);
+  vertical-align: middle;
+}
+.qm-table thead th {
+  padding-top: 1.15rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1.5px solid rgba(184, 141, 56, 0.4);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--ink);
+  background: var(--cream-card);
+}
+.qm-table thead th strong { display: block; line-height: 1.15; }
+.qm-cat {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--metal-dark);
+  margin-bottom: 0.2rem;
+}
+.qm-pop {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #FFF8EC;
+  border-radius: var(--pill);
+  padding: 0.16rem 0.56rem;
+  margin-bottom: 0.25rem;
+}
+.qm-table .qm-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--cream-card);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  padding-left: 1.25rem;
+  border-right: 1px solid rgba(184, 141, 56, 0.18);
+}
+.qm-table thead .qm-sticky {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.qm-table .is-featured {
+  background: linear-gradient(180deg, rgba(250, 240, 215, 0.62) 0%, rgba(252, 245, 228, 0.45) 100%);
+  box-shadow: inset 1px 0 0 rgba(184, 141, 56, 0.28), inset -1px 0 0 rgba(184, 141, 56, 0.28);
+}
+.qm-table tbody tr:last-child th,
+.qm-table tbody tr:last-child td { border-bottom: 0; }
+.qm-table tbody tr:hover td:not(.is-featured) { background: rgba(242, 228, 204, 0.28); }
+.qm-table td small { display: block; font-size: 0.7rem; color: var(--ink-muted); margin-top: 0.15rem; }
+.qm-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--gold-tint);
+  border: 1px solid rgba(184, 141, 56, 0.45);
+  border-radius: var(--pill);
+  padding: 0.16rem 0.56rem;
+}
+.qm-yes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(122, 22, 36, 0.1);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.qm-no { color: var(--ink-muted); opacity: 0.55; font-weight: 700; }
+.qm-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(184, 141, 56, 0.65);
+}
+.qm-link:hover { text-decoration-color: var(--accent); }
+.qm-swipe-hint {
+  display: none;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 0.65rem 0 0.1rem;
+}
+@media (max-width: 760px) {
+  .qm-card { border-radius: 16px; padding: 0.35rem 0.35rem 0.7rem; }
+  .qm-swipe-hint { display: block; }
+  .qm-table { min-width: 560px; }
+  .qm-table th, .qm-table td { padding: 0.74rem 0.62rem; font-size: 0.78rem; }
+  .qm-table .qm-sticky {
+    padding-left: 0.72rem;
+    padding-right: 0.55rem;
+    white-space: normal;
+    width: 112px;
+    min-width: 108px;
+    max-width: 118px;
+    font-size: 0.72rem;
+    line-height: 1.26;
+  }
+}
+
