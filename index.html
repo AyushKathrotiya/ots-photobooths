@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png?v=20261229f" />
-  <link rel="stylesheet" href="styles.css?v=20261229t" />
+  <link rel="stylesheet" href="styles.css?v=20261229u" />
   <script>
     (function () {
       document.documentElement.setAttribute('data-theme', 'velvet');
@@ -411,8 +411,291 @@
           <span class="charm-bob">♡</span>
           <span class="charm-spin">✺</span>
         </div>
+      </div>
+    </section>
 
-        <div style="text-align:center; margin-top:2rem;">
+    <!-- ==================== UNDERSTAND THE PROCESS (Scroll-Driven Live Scene Animation!) ==================== -->
+    <section class="section section-gold-drafting" id="understand-process">
+      <div class="bg-ornament-layer" aria-hidden="true">
+        <div class="bg-corner-bracket tl"></div>
+        <div class="bg-corner-bracket tr"></div>
+        <div class="bg-corner-bracket bl"></div>
+        <div class="bg-corner-bracket br"></div>
+        <span class="bg-sparkle" style="top:9%; right:5%; font-size:1.1rem;">✦</span>
+        <span class="bg-sparkle crimson" style="bottom:10%; left:5%; font-size:1.05rem; animation-delay:0.9s;">✧</span>
+      </div>
+
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow eyebrow-center">Step-By-Step Walkthrough</div>
+          <h2 class="display-heading">Understand the <span class="accent-italic">process</span>.</h2>
+          <p class="lead">Scroll gently (or tap any step) to watch how our <strong>two dedicated attendants</strong> run your entire photo booth flow effortlessly.</p>
+        </div>
+
+        <div class="proc-pills" role="tablist" aria-label="Photo booth process steps">
+          <button type="button" class="proc-pill is-active" data-proc-btn="0"><b>01</b> Guests Pose</button>
+          <button type="button" class="proc-pill" data-proc-btn="1"><b>02</b> Tap &amp; Flash</button>
+          <button type="button" class="proc-pill" data-proc-btn="2"><b>03</b> Prints Fresh</button>
+          <button type="button" class="proc-pill" data-proc-btn="3"><b>04</b> Handed Over</button>
+        </div>
+
+        <div class="proc-grid">
+          <!-- Left: Sticky Animated Diorama Stage -->
+          <div class="proc-sticky">
+            <div class="proc-stage-card" id="procStageCard" data-stage="0">
+              <div class="proc-stage-top">
+                <span class="proc-stage-badge"><i></i> <span id="procStepBadge">Step 01 of 04</span></span>
+                <span class="proc-stage-caption" id="procStepCaption">Guests step in &amp; strike a pose</span>
+              </div>
+
+              <svg class="proc-svg" viewBox="0 0 640 370" role="img" aria-label="Animated photo booth walkthrough showing two attendants, front screen tap, posing guests, printing, and print handover">
+                <defs>
+                  <linearGradient id="pBoothWood" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5E2914"/>
+                    <stop offset="50%" stop-color="#8A4224"/>
+                    <stop offset="100%" stop-color="#4A1F0E"/>
+                  </linearGradient>
+                  <linearGradient id="pBeam" x1="1" y1="0" x2="0" y2="0.45">
+                    <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#FFF5D6" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="pTableCloth" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFDF8"/>
+                    <stop offset="100%" stop-color="#E7D8BF"/>
+                  </linearGradient>
+                  <marker id="pGoldArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#F6DC92"/>
+                  </marker>
+                </defs>
+
+                <!-- Soft warm stage floor & horizon line -->
+                <ellipse cx="320" cy="316" rx="294" ry="26" fill="rgba(232,202,122,0.12)"/>
+                <line x1="28" y1="312" x2="612" y2="312" stroke="rgba(232,202,122,0.28)" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+                <!-- Host-arranged venue backdrop arch (behind guests) -->
+                <g opacity="0.92">
+                  <path d="M36,312 L36,154 Q36,84 106,84 Q176,84 176,154 L176,312 Z" fill="rgba(250,242,226,0.1)" stroke="rgba(232,202,122,0.42)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <text x="106" y="108" text-anchor="middle" fill="#E8CA7A" font-size="8" font-weight="700" letter-spacing="1.4" font-family="Plus Jakarta Sans, sans-serif">VENUE BACKDROP</text>
+                </g>
+
+                <!-- LED Panel Light Flash Beam hitting Guests -->
+                <polygon class="proc-flash-beam" points="256,82 256,108 58,280 42,126" fill="url(#pBeam)"/>
+
+                <!-- JOYFUL GUESTS (Couple posing in front of booth) -->
+                <g class="proc-guests">
+                  <!-- Guest A (Woman in ivory & gold) -->
+                  <g transform="translate(80, 178)">
+                    <circle cx="0" cy="0" r="15.5" fill="#F0C8A4"/>
+                    <path d="M-15.5,2 Q-16.5,-19 0,-19 Q16.5,-19 15.5,2 Q10,-8 0,-8 Q-10,-8 -15.5,2 Z" fill="#2A1216"/>
+                    <path d="M-15,20 Q0,14 15,20 L23,108 L-23,108 Z" fill="#FAF2E4" stroke="#E8CA7A" stroke-width="1.4"/>
+                    <line x1="-9" y1="108" x2="-9" y2="132" stroke="#2A1216" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="9" y1="108" x2="9" y2="132" stroke="#2A1216" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="-5" cy="-1" r="1.6" fill="#2A1216"/>
+                    <circle cx="5" cy="-1" r="1.6" fill="#2A1216"/>
+                    <path d="M-4,6 Q0,10 4,6" fill="none" stroke="#7A1624" stroke-width="1.6" stroke-linecap="round"/>
+                  </g>
+                  <!-- Guest B (Man in deep burgundy kurta) -->
+                  <g transform="translate(132, 172)">
+                    <circle cx="0" cy="0" r="16" fill="#E8BA94"/>
+                    <path d="M-15,-4 Q-12,-21 0,-21 Q13,-21 15,-4 Q6,-12 -6,-12 Z" fill="#1F0D10"/>
+                    <path d="M-17,22 Q0,16 17,22 L19,88 L-19,88 Z" fill="#7A1624" stroke="#E8CA7A" stroke-width="1.2"/>
+                    <line x1="-8.5" y1="88" x2="-8.5" y2="138" stroke="#FAF2E4" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="8.5" y1="88" x2="8.5" y2="138" stroke="#FAF2E4" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="-5" cy="-1" r="1.6" fill="#2A1216"/>
+                    <circle cx="5" cy="-1" r="1.6" fill="#2A1216"/>
+                    <path d="M-4,6 Q0,10 4,6" fill="none" stroke="#2A1216" stroke-width="1.6" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- Pose Sparkles (Step 1 & 2) -->
+                <g class="proc-pose-fx" fill="#E8CA7A">
+                  <text x="54" y="148" font-size="15">✦</text>
+                  <text x="152" y="138" font-size="14">♡</text>
+                  <text x="104" y="132" font-size="13">✧</text>
+                </g>
+
+                <!-- MAHOGANY VICTORIAN PHOTO BOOTH + FLAT WHITE LED PANEL LIGHT -->
+                <g id="procBooth" transform="translate(248, 0)">
+                  <!-- Turned legs -->
+                  <line x1="12" y1="228" x2="2" y2="312" stroke="#6E3319" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="66" y1="228" x2="76" y2="312" stroke="#6E3319" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="7" y1="274" x2="71" y2="274" stroke="#8A4224" stroke-width="5" stroke-linecap="round"/>
+                  <!-- Brass feet caps -->
+                  <rect x="-2" y="306" width="8" height="7" rx="1.5" fill="#E8CA7A"/>
+                  <rect x="72" y="306" width="8" height="7" rx="1.5" fill="#E8CA7A"/>
+
+                  <!-- Flat White Rounded LED Panel Light + Black Ball-Head Mount -->
+                  <rect x="34" y="114" width="10" height="14" rx="2" fill="#18181B"/>
+                  <circle cx="39" cy="112" r="4.5" fill="#2A2B30"/>
+                  <rect x="6" y="76" width="66" height="36" rx="7" fill="#FFFFFF" stroke="#242529" stroke-width="3"/>
+                  <rect x="11" y="81" width="56" height="26" rx="4" fill="#FDFDFD"/>
+
+                  <!-- Arched Mahogany Cabinet -->
+                  <path d="M2,230 L2,146 Q2,138 14,132 Q39,118 64,132 Q76,138 76,146 L76,230 Z" fill="url(#pBoothWood)" stroke="#E8CA7A" stroke-width="1.6"/>
+                  <!-- Brass corner brackets -->
+                  <rect x="0" y="218" width="11" height="12" fill="#E8CA7A"/>
+                  <rect x="67" y="218" width="11" height="12" fill="#E8CA7A"/>
+                  <!-- Camera Lens in Brass Plate -->
+                  <rect x="27" y="143" width="24" height="24" rx="3" fill="#D8AF56"/>
+                  <circle cx="39" cy="155" r="8.5" fill="#1A1214" stroke="#5A3E14" stroke-width="1.4"/>
+                  <circle cx="39" cy="155" r="4.2" fill="#3B5B82"/>
+                  <circle cx="37.5" cy="153.5" r="1.4" fill="#FFFDF8"/>
+                  <!-- Front Touchscreen -->
+                  <rect x="12" y="176" width="54" height="40" rx="5" fill="#1B191D" stroke="#B88D38" stroke-width="1.4"/>
+                  <rect x="16" y="180" width="46" height="32" rx="3" fill="#3B424D"/>
+                  <text x="39" y="193" text-anchor="middle" fill="#FAF6F0" font-size="6.1" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">TAP TO START</text>
+                  <rect x="26" y="198" width="26" height="9" rx="4.5" fill="#E8CA7A"/>
+                  <text x="39" y="204.5" text-anchor="middle" fill="#2B070E" font-size="5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">START</text>
+
+                  <!-- Tap Ripple on Touchscreen (Step 2) -->
+                  <circle class="proc-tap-ring" cx="50" cy="202" r="9" fill="none" stroke="#F6DC92" stroke-width="2.4"/>
+
+                  <!-- Countdown Badge above Booth (Step 2) -->
+                  <g class="proc-countdown">
+                    <rect x="12" y="34" width="54" height="26" rx="13" fill="#E8CA7A" stroke="#2B070E" stroke-width="1.6"/>
+                    <text x="39" y="51" text-anchor="middle" fill="#2B070E" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">3 · 2 · 1</text>
+                  </g>
+                </g>
+
+                <!-- ATTENDANT #1 (Stands at Booth & Taps Front Screen!) -->
+                <g transform="translate(362, 174)">
+                  <circle cx="0" cy="0" r="15.5" fill="#E6B892"/>
+                  <path d="M-15,-4 Q-12,-20 0,-20 Q12,-20 15,-4 Z" fill="#1D0B0E"/>
+                  <rect x="-15" y="19" width="30" height="72" rx="8" fill="#2A1216" stroke="#E8CA7A" stroke-width="1.2"/>
+                  <text x="0" y="52" text-anchor="middle" fill="#E8CA7A" font-size="6.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">OTS</text>
+                  <!-- Animated reaching arm tapping the booth START button -->
+                  <g class="proc-att1-arm">
+                    <line x1="-12" y1="29" x2="-58" y2="28" stroke="#2A1216" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="-62" cy="28" r="5" fill="#E6B892"/>
+                  </g>
+                  <line x1="-8" y1="91" x2="-8" y2="136" stroke="#18090C" stroke-width="7.5" stroke-linecap="round"/>
+                  <line x1="8" y1="91" x2="8" y2="136" stroke="#18090C" stroke-width="7.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- PRINT TABLE & THERMAL PRINTER (Unobstructed center!) -->
+                <g transform="translate(438, 224)">
+                  <!-- Table legs -->
+                  <line x1="12" y1="16" x2="12" y2="88" stroke="#8E681E" stroke-width="5"/>
+                  <line x1="94" y1="16" x2="94" y2="88" stroke="#8E681E" stroke-width="5"/>
+                  <!-- Tablecloth top -->
+                  <rect x="0" y="0" width="106" height="22" rx="4" fill="url(#pTableCloth)" stroke="#B88D38" stroke-width="1.4"/>
+                  <!-- Sleek Thermal Printer -->
+                  <rect x="19" y="-34" width="68" height="36" rx="6" fill="#232226" stroke="#B88D38" stroke-width="1.4"/>
+                  <rect x="31" y="-12" width="44" height="5" rx="2" fill="#0B0B0D"/>
+                  <circle class="proc-printer-led" cx="77" cy="-24" r="3" fill="#5EE08D"/>
+                  <!-- Fresh Glossy 2x6 Strip sliding out on Step 3! -->
+                  <g class="proc-print-strip">
+                    <rect x="39" y="-8" width="28" height="54" rx="2.5" fill="#FFFDF9" stroke="#7A1624" stroke-width="1.4"/>
+                    <rect x="43" y="-4" width="20" height="12" rx="1" fill="#E8CA7A"/>
+                    <rect x="43" y="11" width="20" height="12" rx="1" fill="#D4A383"/>
+                    <rect x="43" y="26" width="20" height="12" rx="1" fill="#7A1624" opacity="0.72"/>
+                    <rect x="43" y="40" width="20" height="3" rx="1" fill="#B88D38"/>
+                  </g>
+                </g>
+
+                <!-- ATTENDANT #2 (Cleanly beside Print Table — collects & hands print over!) -->
+                <g class="proc-att2">
+                  <g transform="translate(588, 174)">
+                    <circle cx="0" cy="0" r="15.5" fill="#EDBE96"/>
+                    <path d="M-15,-2 Q-16,-20 0,-20 Q16,-20 15,-2 Q8,-10 0,-10 Q-8,-10 -15,-2 Z" fill="#1F0D10"/>
+                    <rect x="-15" y="19" width="30" height="72" rx="8" fill="#5E0E1B" stroke="#E8CA7A" stroke-width="1.2"/>
+                    <text x="0" y="52" text-anchor="middle" fill="#E8CA7A" font-size="6.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">OTS</text>
+                    <g class="proc-att2-arm">
+                      <line x1="-12" y1="30" x2="-40" y2="32" stroke="#5E0E1B" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="-44" cy="32" r="5" fill="#EDBE96"/>
+                      <!-- Mini strip held ready by Attendant #2 on Step 4 -->
+                      <g class="proc-att2-card">
+                        <rect x="-57" y="13" width="14" height="25" rx="2" fill="#FFFDF9" stroke="#E8CA7A" stroke-width="1.2"/>
+                        <rect x="-54.5" y="16" width="9" height="5.5" rx="0.6" fill="#7A1624" opacity="0.85"/>
+                        <rect x="-54.5" y="23" width="9" height="5.5" rx="0.6" fill="#D4A383"/>
+                        <rect x="-54.5" y="30" width="9" height="5.5" rx="0.6" fill="#E8CA7A"/>
+                      </g>
+                    </g>
+                    <line x1="-8" y1="91" x2="-8" y2="136" stroke="#18090C" stroke-width="7.5" stroke-linecap="round"/>
+                    <line x1="8" y1="91" x2="8" y2="136" stroke="#18090C" stroke-width="7.5" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <!-- Graceful Handover Arc gliding above booth LED light straight to Guests (Step 4!) -->
+                <path class="proc-handover-arc" d="M524,174 Q366,-68 206,170" fill="none" stroke="#F6DC92" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#pGoldArrow)"/>
+
+                <!-- Glowing Print Handed Straight to Guests (Positioned cleanly between Guests & Booth!) -->
+                <g transform="translate(202, 206)">
+                  <g class="proc-handover-strip">
+                    <rect x="-15" y="-26" width="30" height="52" rx="3" fill="#FFFDF9" stroke="#E8CA7A" stroke-width="2"/>
+                    <rect x="-10.5" y="-20" width="21" height="11.5" rx="1.2" fill="#7A1624" opacity="0.82"/>
+                    <rect x="-10.5" y="-6" width="21" height="11.5" rx="1.2" fill="#D4A383"/>
+                    <rect x="-10.5" y="8" width="21" height="11.5" rx="1.2" fill="#E8CA7A"/>
+                    <rect x="-10.5" y="21.5" width="21" height="2" rx="1" fill="#7A1624"/>
+                  </g>
+                </g>
+
+                <!-- Static Well-Spaced Floor Labels (Never overlap!) -->
+                <g font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" letter-spacing="0.9" text-anchor="middle">
+                  <text x="106" y="334" fill="#DBC7B4">GUESTS</text>
+                  <text x="286" y="334" fill="#DBC7B4">BOOTH</text>
+                  <text x="362" y="334" fill="#E8CA7A">ATTENDANT 1</text>
+                  <text x="491" y="334" fill="#DBC7B4">PRINT TABLE</text>
+                  <text x="588" y="334" fill="#E8CA7A">ATTENDANT 2</text>
+                </g>
+
+                <!-- Celebration Sparkles & Done Pill (Step 4!) -->
+                <g class="proc-celebrate" fill="#F6DC92">
+                  <text x="176" y="152" font-size="16">✦</text>
+                  <text x="220" y="138" font-size="14">♡</text>
+                  <text x="200" y="254" font-size="15">✨</text>
+                </g>
+                <g class="proc-done-pill">
+                  <rect x="206" y="10" width="228" height="28" rx="14" fill="#FAF0D7" stroke="#B88D38" stroke-width="1.6"/>
+                  <text x="320" y="28" text-anchor="middle" fill="#7A1624" font-size="10.2" font-weight="800" letter-spacing="0.4" font-family="Plus Jakarta Sans, sans-serif">✓ MEMORY FRAMED — ON THE SPOT!</text>
+                </g>
+              </svg>
+
+              <div class="proc-progress-rail" aria-hidden="true"><span id="procProgFill"></span></div>
+            </div>
+          </div>
+
+          <!-- Right: 4 Scrollable Story Step Cards -->
+          <div class="proc-steps" id="procSteps">
+            <article class="proc-step-card is-active" data-proc-step="0">
+              <div class="proc-step-head">
+                <span class="proc-step-num">Step 01</span>
+                <span class="proc-step-role">Guests</span>
+              </div>
+              <h3>Guests Step In &amp; Strike a Pose</h3>
+              <p>Your guests simply walk right up in front of your venue backdrop and line up in front of our mahogany booth with its soft white LED panel light — no tech skills needed.</p>
+            </article>
+
+            <article class="proc-step-card" data-proc-step="1">
+              <div class="proc-step-head">
+                <span class="proc-step-num">Step 02</span>
+                <span class="proc-step-role">Attendant 1</span>
+              </div>
+              <h3>Booth Attendant Taps the Screen &amp; Snaps</h3>
+              <p><strong>Attendant #1</strong> stands right beside the booth, taps the front touchscreen to start the session, and runs the <strong>3 · 2 · 1 countdown &amp; studio flash</strong> so every pose is effortless.</p>
+            </article>
+
+            <article class="proc-step-card" data-proc-step="2">
+              <div class="proc-step-head">
+                <span class="proc-step-num">Step 03</span>
+                <span class="proc-step-role">Print Table</span>
+              </div>
+              <h3>Glossy Photo Prints Instantly</h3>
+              <p>Within seconds, the photo prints out fresh at our print table — crisp, waterproof, smudge-proof glossy prints customized with <strong>your event name &amp; template design</strong>.</p>
+            </article>
+
+            <article class="proc-step-card" data-proc-step="3">
+              <div class="proc-step-head">
+                <span class="proc-step-num">Step 04</span>
+                <span class="proc-step-role">Attendant 2</span>
+              </div>
+              <h3>Handed Straight to Your Guests</h3>
+              <p><strong>Attendant #2</strong> picks up the fresh print from the table, checks it’s spotless, and hands it straight to your guests with a smile — <strong>on the spot!</strong></p>
+            </article>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2.8rem;">
           <a href="booking.html" class="btn btn-primary" data-cta-target><span class="cta-text">Reserve Your Booth</span> <span class="btn-arrow">→</span></a>
         </div>
       </div>
@@ -635,6 +918,111 @@
 
       measureSection();
       updateFromScroll();
+    })();
+
+    /* Understand the Process — Scroll-Driven + Click-Interactive Diorama Controller */
+    (function () {
+      const stageCard = document.getElementById('procStageCard');
+      if (!stageCard) return;
+      const badge = document.getElementById('procStepBadge');
+      const caption = document.getElementById('procStepCaption');
+      const progFill = document.getElementById('procProgFill');
+      const pills = Array.from(document.querySelectorAll('[data-proc-btn]'));
+      const cards = Array.from(document.querySelectorAll('[data-proc-step]'));
+
+      const captions = [
+        'Guests step in & strike a pose',
+        'Attendant #1 taps screen — 3 · 2 · 1 flash!',
+        'Fresh glossy photo prints at the table',
+        'Attendant #2 hands the print to guests'
+      ];
+
+      let activeIdx = -1;
+      let lockUntil = 0;
+
+      function setProcStage(idx) {
+        const clamped = Math.max(0, Math.min(3, idx));
+        if (clamped === activeIdx) return;
+        activeIdx = clamped;
+        stageCard.setAttribute('data-stage', String(clamped));
+        if (badge) badge.textContent = `Step 0${clamped + 1} of 04`;
+        if (caption) caption.textContent = captions[clamped];
+        if (progFill) progFill.style.width = `${(clamped + 1) * 25}%`;
+        pills.forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === clamped);
+          btn.setAttribute('aria-selected', i === clamped ? 'true' : 'false');
+        });
+        cards.forEach((card, i) => {
+          card.classList.toggle('is-active', i === clamped);
+        });
+      }
+
+      // Click on top pills jumps stage and gently scrolls matching story card into view
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-proc-btn') || 0);
+          lockUntil = Date.now() + 900;
+          setProcStage(idx);
+          const target = cards[idx];
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      // Click on any story card previews that exact stage immediately
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-proc-step') || 0);
+          lockUntil = Date.now() + 650;
+          setProcStage(idx);
+        });
+      });
+
+      // Scroll spy chooses the card closest to the active reading zone (adapts to mobile sticky stage!)
+      let raf = false;
+      function syncFromScroll() {
+        raf = false;
+        if (Date.now() < lockUntil || !cards.length) return;
+        const vh = window.innerHeight || 800;
+        const isNarrow = window.innerWidth <= 920;
+        let anchorY = vh * 0.44;
+        if (isNarrow) {
+          const sRect = stageCard.getBoundingClientRect();
+          if (sRect.bottom > 80 && sRect.bottom < vh * 0.72) {
+            anchorY = Math.min(vh * 0.74, sRect.bottom + (vh - sRect.bottom) * 0.34);
+          } else {
+            anchorY = vh * 0.6;
+          }
+        }
+        const firstRect = cards[0].getBoundingClientRect();
+        const lastRect = cards[cards.length - 1].getBoundingClientRect();
+        if (firstRect.top > anchorY + 140) { setProcStage(0); return; }
+        if (lastRect.bottom < anchorY - 140) { setProcStage(cards.length - 1); return; }
+
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        cards.forEach((card, i) => {
+          const r = card.getBoundingClientRect();
+          const mid = r.top + r.height * 0.5;
+          const dist = Math.abs(mid - anchorY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        });
+        setProcStage(bestIdx);
+      }
+
+      function reqSync() {
+        if (!raf) { raf = true; requestAnimationFrame(syncFromScroll); }
+      }
+
+      window.addEventListener('scroll', reqSync, { passive: true });
+      window.addEventListener('resize', reqSync, { passive: true });
+      window.addEventListener('load', reqSync, { passive: true });
+      setProcStage(0);
+      reqSync();
     })();
   </script>
 </body>
