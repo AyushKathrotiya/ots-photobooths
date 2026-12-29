@@ -113,10 +113,6 @@
           </nav>
 
           <div class="nav-actions">
-            <button type="button" class="nav-replay-ico" id="replayLensBtn" title="Replay Lens Intro">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            </button>
-
             <a href="booking.html" class="btn btn-primary btn-sm" data-cta-target><span class="cta-text">${CTA_LABEL}</span> <span class="btn-arrow">→</span></a>
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
           </div>
@@ -340,9 +336,6 @@
     introTimers.push(setTimeout(() => introOverlay.classList.add('phase-logo'), 3000));
     introTimers.push(setTimeout(finishIntro, 4550));
   };
-
-  const replayBtn = document.getElementById('replayLensBtn');
-  if (replayBtn) replayBtn.addEventListener('click', window.playOTSIntro);
 
   if (PAGE === 'home' && !sessionStorage.getItem('ots_intro_seen_v4')) {
     sessionStorage.setItem('ots_intro_seen_v4', '1');

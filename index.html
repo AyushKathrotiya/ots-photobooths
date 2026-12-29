@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229n" />
+  <link rel="stylesheet" href="styles.css?v=20261229o" />
   <script>
     (function () {
       document.documentElement.setAttribute('data-theme', 'velvet');
@@ -91,9 +91,9 @@
           <span class="k-spark ks-2" aria-hidden="true">♡</span>
           <span class="k-spark ks-3" aria-hidden="true">✧</span>
 
-          <button type="button" class="k-stamp-seal" id="heroStampBtn" title="Tap for a playful confetti shuffle!">
-            <b>Strike a Pose</b>
-            <span>Tap to Pop ♡</span>
+          <button type="button" class="k-stamp-seal" id="heroStampBtn" title="Tap to snap a fresh sample strip!">
+            <b>Instant Print</b>
+            <span>Tap to Snap ♡</span>
           </button>
 
           <div class="k-pol-card k-pol-left" data-parallax="-0.04">
@@ -102,10 +102,12 @@
           </div>
 
           <div class="k-strip-center" id="heroStripCenter">
+            <div class="k-strip-fx" id="heroStripFx" aria-hidden="true"></div>
+            <div class="k-strip-cd" id="heroStripCd" aria-hidden="true"></div>
             <img src="assets/pose-couple.jpg" alt="Strip pose 1" id="hStrip1" />
             <img src="assets/pose-wink.jpg" alt="Strip pose 2" id="hStrip2" />
             <img src="assets/pose-celebration.jpg" alt="Strip pose 3" id="hStrip3" />
-            <div class="k-strip-foot">Your Event Name</div>
+            <div class="k-strip-foot" id="heroStripFoot">Your Event Name</div>
           </div>
 
           <div class="k-pol-card k-pol-right" data-parallax="0.04">
@@ -113,7 +115,11 @@
             <span>Cheers!</span>
           </div>
 
-          <button type="button" class="k-shuffle-chip" id="heroShuffleBtn">✺ Shuffle the Strip</button>
+          <button type="button" class="k-shuffle-chip k-snap-chip" id="heroSnapBtn">
+            <span class="k-snap-dot" aria-hidden="true"></span>
+            <span id="heroSnapLabel">Snap &amp; Print Strip</span>
+            <span class="k-snap-count" id="heroSnapCount">#01</span>
+          </button>
         </div>
       </div>
     </section>
@@ -415,58 +421,116 @@
 
   <div id="siteFooterSlot"></div>
 
-  <script src="shared.js?v=20261229d"></script>
+  <script src="shared.js?v=20261229e"></script>
   <script src="booth-360.js"></script>
   <script>
     (function () { var bg = document.getElementById('otsPreCloakBg'); if (bg) bg.remove(); })();
 
-    /* Playful Postage Stamp & Confetti Shuffle (NO harsh flash!) */
+    /* Interactive Mini Booth Shutter Demo: 3-2-1 → Flash → Fresh Strip Print! */
     (function () {
-      const photos = [
-        'assets/pose-couple.jpg', 'assets/pose-friends.jpg', 'assets/pose-celebration.jpg',
-        'assets/pose-wink.jpg', 'assets/pose-birthday.jpg', 'assets/pose-solo.jpg',
+      const sets = [
+        { s: ['assets/pose-couple.jpg', 'assets/pose-wink.jpg', 'assets/pose-celebration.jpg'], l: 'assets/pose-solo.jpg', r: 'assets/pose-birthday.jpg', foot: 'Riya & Dev • #DevKiRiya' },
+        { s: ['assets/pose-friends.jpg', 'assets/pose-birthday.jpg', 'assets/pose-couple.jpg'], l: 'assets/pose-wink.jpg', r: 'assets/pose-celebration.jpg', foot: 'Sangeet Night • Mumbai' },
+        { s: ['assets/pose-solo.jpg', 'assets/pose-celebration.jpg', 'assets/pose-friends.jpg'], l: 'assets/pose-birthday.jpg', r: 'assets/pose-couple.jpg', foot: '1+1 Twin Strip Print' },
+        { s: ['assets/pose-wink.jpg', 'assets/pose-couple.jpg', 'assets/pose-birthday.jpg'], l: 'assets/pose-friends.jpg', r: 'assets/pose-solo.jpg', foot: 'Your Event Name' },
       ];
+      let setIdx = 0;
+      let printNo = 1;
+      let isSnapping = false;
+
       const stage = document.getElementById('kineticStage');
+      const strip = document.getElementById('heroStripCenter');
+      const fx = document.getElementById('heroStripFx');
+      const cd = document.getElementById('heroStripCd');
+      const foot = document.getElementById('heroStripFoot');
+      const snapBtn = document.getElementById('heroSnapBtn');
+      const snapLbl = document.getElementById('heroSnapLabel');
+      const snapCnt = document.getElementById('heroSnapCount');
       const confLayer = document.getElementById('confettiLayer');
-      const icons = ['✦', '♡', '✺', '✧', '🎀', '♡'];
-      const cols = ['var(--accent)', 'var(--metal)', '#e66c85', '#f3b7c2', 'var(--accent-deep)'];
+      const icons = ['✦', '♡', '✺', '✧'];
+      const cols = ['var(--accent)', 'var(--metal)', '#e66c85', 'var(--accent-deep)'];
 
-      function popConfettiAndShuffle() {
-        const pick = [...photos].sort(() => Math.random() - 0.5);
-        document.getElementById('hStrip1').src = pick[0];
-        document.getElementById('hStrip2').src = pick[1];
-        document.getElementById('hStrip3').src = pick[2];
-        document.getElementById('heroPolLeft').src = pick[3];
-        document.getElementById('heroPolRight').src = pick[4];
-
+      function popConfetti() {
         if (!confLayer) return;
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 14; i++) {
           const el = document.createElement('span');
           el.className = 'confetti-bit';
           el.textContent = icons[i % icons.length];
           el.style.color = cols[i % cols.length];
-          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
-          const dist = 110 + Math.random() * 145;
+          const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+          const dist = 105 + Math.random() * 135;
           el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
           el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 260}deg`);
           confLayer.appendChild(el);
-          setTimeout(() => el.remove(), 980);
+          setTimeout(() => el.remove(), 950);
         }
       }
 
-      document.getElementById('heroStampBtn').addEventListener('click', popConfettiAndShuffle);
-      document.getElementById('heroShuffleBtn').addEventListener('click', popConfettiAndShuffle);
+      function runBoothSnap() {
+        if (isSnapping) return;
+        isSnapping = true;
+        if (snapBtn) snapBtn.disabled = true;
+        if (snapLbl) snapLbl.textContent = 'Get Ready…';
+
+        const steps = ['3', '2', '1'];
+        steps.forEach((n, i) => {
+          setTimeout(() => {
+            if (cd) { cd.textContent = n; cd.classList.add('is-show'); }
+            if (snapLbl) snapLbl.textContent = `Pose in ${n}…`;
+          }, i * 360);
+        });
+
+        setTimeout(() => {
+          if (cd) cd.classList.remove('is-show');
+          if (fx) fx.classList.add('is-flash');
+          if (snapLbl) snapLbl.textContent = 'Printing…';
+
+          setIdx = (setIdx + 1) % sets.length;
+          printNo += 1;
+          const next = sets[setIdx];
+          document.getElementById('hStrip1').src = next.s[0];
+          document.getElementById('hStrip2').src = next.s[1];
+          document.getElementById('hStrip3').src = next.s[2];
+          document.getElementById('heroPolLeft').src = next.l;
+          document.getElementById('heroPolRight').src = next.r;
+          if (foot) foot.textContent = next.foot;
+          if (snapCnt) snapCnt.textContent = `#${String(printNo).padStart(2, '0')}`;
+
+          if (strip) {
+            strip.classList.remove('is-printing');
+            void strip.offsetWidth;
+            strip.classList.add('is-printing');
+          }
+          popConfetti();
+        }, 1100);
+
+        setTimeout(() => {
+          if (fx) fx.classList.remove('is-flash');
+        }, 1340);
+
+        setTimeout(() => {
+          if (snapLbl) snapLbl.textContent = 'Snap & Print Strip';
+          if (snapBtn) snapBtn.disabled = false;
+          isSnapping = false;
+          if (window.otsToast) window.otsToast(`Fresh strip #${String(printNo).padStart(2, '0')} printed! ✨`);
+        }, 1850);
+      }
+
+      const stampBtn = document.getElementById('heroStampBtn');
+      if (stampBtn) stampBtn.addEventListener('click', runBoothSnap);
+      if (snapBtn) snapBtn.addEventListener('click', runBoothSnap);
 
       if (stage) {
         stage.addEventListener('pointermove', (e) => {
+          if (isSnapping || e.pointerType !== 'mouse') return;
           const r = stage.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - 0.5;
           const y = (e.clientY - r.top) / r.height - 0.5;
-          document.getElementById('heroStripCenter').style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg) rotate(-1deg) scale(1.04)`;
+          strip.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg) rotate(-1deg) scale(1.03)`;
         });
         stage.addEventListener('pointerleave', () => {
-          document.getElementById('heroStripCenter').style.transform = '';
+          strip.style.transform = '';
         });
       }
     })();
