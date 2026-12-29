@@ -553,187 +553,323 @@
       });
     }
 
-    // --- Brushed-Brass Mounted Studio Light Above the Crown ---
+    // --- Mounted Flat LED Panel Light Above the Crown (Matches Real Booth Setup) ---
     function drawTopLight() {
       const ev = lerp(1.0, 0.72, evening);
-      const basePt = [0, 3.12, 0];
-      const stemTop = [0, 3.43, 0];
-      const headBack = [0, 3.58, -0.095];
-      const headMid  = [0, 3.57,  0.00];
-      const headFront = [0, 3.568, 0.016];
+      const cy = 3.53;
+      const hw = 0.34, hh = 0.22, hd = 0.022, cr = 0.042;
+      const cz = 0.0;
 
-      const pb = project(basePt);
-      const pt = project(stemTop);
-      const pHB = project(headBack);
-      const pHM = project(headMid);
-      const pHF = project(headFront);
-      if (!pb || !pt || !pHB || !pHM || !pHF) return;
-
-      // 1. Subtle warm studio lamp halo behind diffuser in Evening Neon / flash
-      const glowAmt = Math.max(evening * 0.42, lensFlash * 0.85);
-      if (glowAmt > 0.02) {
-        const hr = 0.78 * pHF.s;
-        const hg = ctx.createRadialGradient(pHF.x, pHF.y, hr * 0.06, pHF.x, pHF.y, hr);
-        hg.addColorStop(0.0, `rgba(255,244,210,${clamp(glowAmt * 0.75, 0, 0.85)})`);
-        hg.addColorStop(0.42, `rgba(246,192,102,${clamp(glowAmt * 0.28, 0, 0.4)})`);
-        hg.addColorStop(1.0, 'rgba(0,0,0,0)');
-        ctx.save(); ctx.fillStyle = hg;
-        ctx.beginPath(); ctx.arc(pHF.x, pHF.y, hr, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-
-      // 2. Brass mounting flange bolted into crown peak
-      ctx.beginPath();
-      ctx.ellipse(pb.x, pb.y, 0.098 * pb.s, Math.max(3, 0.026 * pb.s), 0, 0, Math.PI * 2);
-      ctx.fillStyle = shadeRGB(216, 178, 86, ev);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(72,46,12,0.55)'; ctx.lineWidth = 0.9; ctx.stroke();
-
-      // 3. Vertical antique brass riser neck pole
-      const wStem = Math.max(3, 0.025 * pt.s);
-      const sg = ctx.createLinearGradient(pt.x - wStem, pt.y, pt.x + wStem, pt.y);
-      sg.addColorStop(0.0, shadeRGB(115, 82, 26, ev));
-      sg.addColorStop(0.35, shadeRGB(238, 206, 122, ev));
-      sg.addColorStop(0.70, shadeRGB(196, 156, 68, ev));
-      sg.addColorStop(1.0, shadeRGB(96, 66, 20, ev));
-      ctx.fillStyle = sg;
-      ctx.fillRect(pt.x - wStem, pt.y, wStem * 2, pb.y - pt.y);
-
-      // Decorative turned brass locking collar mid-stem
-      const pCol = project([0, 3.26, 0]);
-      if (pCol) {
-        ctx.beginPath();
-        ctx.ellipse(pCol.x, pCol.y, 0.044 * pCol.s, Math.max(2, 0.015 * pCol.s), 0, 0, Math.PI * 2);
-        ctx.fillStyle = shadeRGB(230, 194, 102, ev);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(72,46,12,0.45)'; ctx.lineWidth = 0.7; ctx.stroke();
-      }
-
-      // 4. U-shaped brass tilt yoke bracket + side thumb knob
-      const yokeL = project([-0.245, 3.57, 0.0]);
-      const yokeR = project([ 0.245, 3.57, 0.0]);
-      const yokeBL = project([-0.235, 3.43, 0.0]);
-      const yokeBR = project([ 0.235, 3.43, 0.0]);
-      if (yokeL && yokeR && yokeBL && yokeBR) {
-        ctx.save();
-        ctx.strokeStyle = shadeRGB(214, 174, 82, ev);
-        ctx.lineWidth = Math.max(2.2, 0.022 * pt.s);
-        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(yokeL.x, yokeL.y);
-        ctx.lineTo(yokeBL.x, yokeBL.y);
-        ctx.lineTo(yokeBR.x, yokeBR.y);
-        ctx.lineTo(yokeR.x, yokeR.y);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // 5. Lamp head 3D orientation (front vs back shell sorted by camera dot!)
-      const frontN = norm([0, -0.14, 0.99]);
-      const frontVis = dot(frontN, sub(cam.eye, headMid)) > 0;
-      const fh = clamp(Math.abs(dot(frontN, cam.fwd)), 0.14, 1.0);
-      const rOuter = 0.228;
-      const rRear  = 0.105;
-
-      const drawBackShell = () => {
-        // Tapered dark-bronze cylindrical/conical lamp body connecting rear cap to rim
-        const dx = pHM.x - pHB.x, dy = pHM.y - pHB.y;
-        const rxF = Math.max(2, rOuter * pHM.s * fh), ryF = Math.max(2, rOuter * pHM.s);
-        const rxB = Math.max(2, rRear * pHB.s * fh),  ryB = Math.max(2, rRear * pHB.s);
-
-        ctx.save();
-        const bodyG = ctx.createLinearGradient(pHM.x, pHM.y - ryF, pHM.x, pHM.y + ryF);
-        bodyG.addColorStop(0.0, shadeRGB(88, 62, 42, ev));
-        bodyG.addColorStop(0.35, shadeRGB(46, 30, 20, ev));
-        bodyG.addColorStop(0.75, shadeRGB(30, 18, 12, ev));
-        bodyG.addColorStop(1.0, shadeRGB(18, 10, 6, ev));
-
-        // Side silhouette bridging back disc to front housing ring
-        ctx.beginPath();
-        ctx.moveTo(pHB.x, pHB.y - ryB);
-        ctx.lineTo(pHM.x, pHM.y - ryF);
-        ctx.lineTo(pHM.x, pHM.y + ryF);
-        ctx.lineTo(pHB.x, pHB.y + ryB);
-        ctx.closePath();
-        ctx.fillStyle = bodyG; ctx.fill();
-
-        // Main outer dark housing rim ellipse
-        ctx.beginPath(); ctx.ellipse(pHM.x, pHM.y, rxF, ryF, 0, 0, Math.PI * 2);
-        ctx.fillStyle = bodyG; ctx.fill();
-        ctx.strokeStyle = shadeRGB(218, 178, 86, ev);
-        ctx.lineWidth = Math.max(1.2, 0.016 * pHM.s);
-        ctx.stroke();
-
-        // Rear brass heat-sink cap when viewing from back/side
-        if (!frontVis || Math.abs(dx) > 6) {
-          ctx.beginPath(); ctx.ellipse(pHB.x, pHB.y, rxB, ryB, 0, 0, Math.PI * 2);
-          ctx.fillStyle = shadeRGB(212, 172, 82, ev); ctx.fill();
-          ctx.strokeStyle = 'rgba(65,42,10,0.6)'; ctx.lineWidth = 0.8; ctx.stroke();
-          // Tiny rear vent/power indicator dot
-          ctx.beginPath(); ctx.ellipse(pHB.x, pHB.y, Math.max(1.5, rxB * 0.48), Math.max(1.5, ryB * 0.48), 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#1a0f0a'; ctx.fill();
-        }
-        ctx.restore();
-      };
-
-      const drawFrontDiffuser = () => {
-        const rx = Math.max(2, rOuter * pHF.s * fh);
-        const ry = Math.max(2, rOuter * pHF.s);
-        const rxIn = rx * 0.86, ryIn = ry * 0.86;
-        ctx.save();
-        // Outer brushed brass bezel ring
-        const bzG = ctx.createLinearGradient(pHF.x - rx, pHF.y - ry, pHF.x + rx, pHF.y + ry);
-        bzG.addColorStop(0.0, shadeRGB(244, 214, 134, ev));
-        bzG.addColorStop(0.5, shadeRGB(198, 156, 66, ev));
-        bzG.addColorStop(1.0, shadeRGB(142, 102, 34, ev));
-        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rx, ry, 0, 0, Math.PI * 2);
-        ctx.fillStyle = bzG; ctx.fill();
-        ctx.strokeStyle = 'rgba(65,42,10,0.52)'; ctx.lineWidth = 0.9; ctx.stroke();
-
-        // Dark slim recessed bevel rim
-        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rx * 0.91, ry * 0.91, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#241812'; ctx.fill();
-
-        // Glowing warm-ivory studio diffuser face!
-        const dfG = ctx.createRadialGradient(pHF.x, pHF.y, ryIn * 0.08, pHF.x, pHF.y, ryIn);
-        if (lensFlash > 0.05) {
-          dfG.addColorStop(0.0, '#ffffff');
-          dfG.addColorStop(0.7, '#fffdf4');
-          dfG.addColorStop(1.0, '#ffeec2');
-        } else {
-          dfG.addColorStop(0.0, evening > 0.35 ? '#fffaf0' : '#fffdf9');
-          dfG.addColorStop(0.58, evening > 0.35 ? '#ffebc0' : '#faf2e1');
-          dfG.addColorStop(0.88, evening > 0.35 ? '#f5cf84' : '#ebe0ca');
-          dfG.addColorStop(1.0, evening > 0.35 ? '#dba246' : '#d2c2a4');
-        }
-        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rxIn, ryIn, 0, 0, Math.PI * 2);
-        ctx.fillStyle = dfG; ctx.fill();
-
-        // Delicate concentric beauty-dish ring detail
-        ctx.strokeStyle = 'rgba(180,148,92,0.28)';
-        ctx.lineWidth = 1.0;
-        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rxIn * 0.56, ryIn * 0.56, 0, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(pHF.x, pHF.y, rxIn * 0.24, ryIn * 0.24, 0, 0, Math.PI * 2);
-        ctx.fillStyle = evening > 0.35 ? 'rgba(255,244,214,0.9)' : 'rgba(245,238,224,0.9)'; ctx.fill();
-        ctx.restore();
-      };
-
-      if (frontVis) {
-        drawBackShell();
-        drawFrontDiffuser();
-      } else {
-        drawFrontDiffuser();
-        drawBackShell();
-      }
-
-      // 6. Side brass tilt knobs
-      if (yokeL && yokeR) {
-        [yokeL, yokeR].forEach((kp) => {
-          const kr = Math.max(2, 0.026 * kp.s);
-          ctx.beginPath(); ctx.arc(kp.x, kp.y, kr, 0, Math.PI * 2);
-          ctx.fillStyle = shadeRGB(232, 194, 102, ev); ctx.fill();
-          ctx.strokeStyle = 'rgba(72,46,12,0.6)'; ctx.lineWidth = 0.8; ctx.stroke();
+      // Helper: generate 3D points around a rounded rectangle at local z
+      const roundedRectPts = (w, h, r, z, x0 = 0, y0 = cy, segs = 4) => {
+        const pts = [];
+        const corners = [
+          [x0 + w - r, y0 + h - r, 0, Math.PI * 0.5],
+          [x0 - w + r, y0 + h - r, Math.PI * 0.5, Math.PI],
+          [x0 - w + r, y0 - h + r, Math.PI, Math.PI * 1.5],
+          [x0 + w - r, y0 - h + r, Math.PI * 1.5, Math.PI * 2]
+        ];
+        corners.forEach(([cxp, cyp, a0, a1]) => {
+          for (let i = 0; i <= segs; i++) {
+            const a = a0 + (a1 - a0) * (i / segs);
+            pts.push([cxp + Math.cos(a) * r, cyp + Math.sin(a) * r, z]);
+          }
         });
+        return pts;
+      };
+
+      const projectLoop = (pts) => {
+        const out = [];
+        for (let i = 0; i < pts.length; i++) {
+          const p = project(pts[i]);
+          if (!p) return null;
+          out.push(p);
+        }
+        return out;
+      };
+
+      const pathLoop = (lp) => {
+        ctx.beginPath();
+        ctx.moveTo(lp[0].x, lp[0].y);
+        for (let i = 1; i < lp.length; i++) ctx.lineTo(lp[i].x, lp[i].y);
+        ctx.closePath();
+      };
+
+      const frontCenter = [0, cy, cz + hd];
+      const backCenter  = [0, cy, cz - hd];
+      const midCenter   = [0, cy, cz];
+      const pFC = project(frontCenter);
+      const pBC = project(backCenter);
+      const pBase = project([0, 3.13, 0]);
+      if (!pFC || !pBC || !pBase) return;
+
+      const frontVis = dot([0, 0, 1], sub(cam.eye, midCenter)) > 0;
+
+      // 1. Subtle ambient LED glow halo (Evening Neon mood or shutter flash!)
+      const glowAmt = Math.max(evening * 0.44, lensFlash * 0.90);
+      if (glowAmt > 0.02) {
+        const hr = 0.88 * pFC.s;
+        const hg = ctx.createRadialGradient(pFC.x, pFC.y, hr * 0.06, pFC.x, pFC.y, hr);
+        if (lensFlash > 0.08) {
+          hg.addColorStop(0.0, `rgba(255,255,255,${clamp(glowAmt * 0.78, 0, 0.9)})`);
+          hg.addColorStop(0.45, `rgba(255,244,228,${clamp(glowAmt * 0.34, 0, 0.46)})`);
+          hg.addColorStop(1.0, 'rgba(255,255,255,0)');
+        } else {
+          hg.addColorStop(0.0, `rgba(255,244,232,${clamp(glowAmt * 0.62, 0, 0.72)})`);
+          hg.addColorStop(0.45, `rgba(255,204,210,${clamp(glowAmt * 0.24, 0, 0.34)})`);
+          hg.addColorStop(1.0, 'rgba(0,0,0,0)');
+        }
+        ctx.save(); ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(pFC.x, pFC.y, hr, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Contact shadow + Matte-black ball-head mount seated flush on crown
+      const drawBallMount = () => {
+        const pColBot = project([0, 3.13, 0]);
+        const pColTop = project([0, 3.215, 0]);
+        const pBall   = project([0, 3.248, 0]);
+        const pNeck   = project([0, 3.315, 0]);
+        const pKnobA  = project([0.042, 3.175, 0]);
+        const pKnobB  = project([0.095, 3.175, 0]);
+        if (!pColBot || !pColTop || !pBall || !pNeck) return;
+
+        // Soft mount contact shadow on crown
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(pColBot.x, pColBot.y + 1, 0.068 * pColBot.s, Math.max(2, 0.018 * pColBot.s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(18,8,4,0.42)';
+        ctx.fill();
+
+        // Locking thumbscrew / wing knob sticking right (matching product photo)
+        if (pKnobA && pKnobB) {
+          ctx.strokeStyle = '#141416';
+          ctx.lineWidth = Math.max(2.6, 0.022 * pKnobA.s);
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(pKnobA.x, pKnobA.y); ctx.lineTo(pKnobB.x, pKnobB.y); ctx.stroke();
+          // Flat wing paddle tip
+          const kr = Math.max(2.2, 0.024 * pKnobB.s);
+          ctx.fillStyle = '#252629';
+          ctx.beginPath(); ctx.ellipse(pKnobB.x, pKnobB.y, kr * 0.72, kr * 1.35, 0.12, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 0.7; ctx.stroke();
+        }
+
+        // Cylindrical black base body
+        const rCol = Math.max(3.5, 0.044 * pColBot.s);
+        const cg = ctx.createLinearGradient(pColBot.x - rCol, pColBot.y, pColBot.x + rCol, pColBot.y);
+        cg.addColorStop(0.0, '#101012');
+        cg.addColorStop(0.32, '#3a3b40');
+        cg.addColorStop(0.65, '#1d1e21');
+        cg.addColorStop(1.0, '#09090b');
+        ctx.fillStyle = cg;
+        ctx.fillRect(pColBot.x - rCol, pColTop.y, rCol * 2, Math.max(3, pColBot.y - pColTop.y));
+        ctx.beginPath(); ctx.ellipse(pColBot.x, pColBot.y, rCol, Math.max(1.8, 0.013 * pColBot.s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#101012'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(pColTop.x, pColTop.y, rCol, Math.max(1.8, 0.013 * pColTop.s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#2c2d31'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 0.6; ctx.stroke();
+
+        // Metallic glossy black ball-head sphere
+        const rBall = Math.max(3, 0.029 * pBall.s);
+        const bg = ctx.createRadialGradient(pBall.x - rBall * 0.35, pBall.y - rBall * 0.35, rBall * 0.1, pBall.x, pBall.y, rBall);
+        bg.addColorStop(0.0, '#6c6e75');
+        bg.addColorStop(0.32, '#242529');
+        bg.addColorStop(1.0, '#08080a');
+        ctx.beginPath(); ctx.arc(pBall.x, pBall.y, rBall, 0, Math.PI * 2);
+        ctx.fillStyle = bg; ctx.fill();
+
+        // Short neck adapter entering the bottom edge of the panel
+        const wNeck = Math.max(2.6, 0.022 * pNeck.s);
+        ctx.fillStyle = '#151619';
+        ctx.fillRect(pNeck.x - wNeck, pNeck.y - 2, wNeck * 2, Math.max(3, pBall.y - pNeck.y));
+        // Wide adapter disc flush under the panel
+        ctx.beginPath(); ctx.ellipse(pNeck.x, pNeck.y, 0.052 * pNeck.s, Math.max(1.8, 0.012 * pNeck.s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#1a1b1f'; ctx.fill();
+        ctx.restore();
+      };
+
+      // Thin curved black power cord dropping from rear control block to booth crown
+      const drawPowerCord = () => {
+        const c0 = project([0.05, cy - 0.075, cz - hd - 0.012]);
+        const c1 = project([0.068, 3.28, -0.055]);
+        const c2 = project([0.042, 3.13, -0.06]);
+        if (!c0 || !c1 || !c2) return;
+        ctx.save();
+        ctx.strokeStyle = '#121215';
+        ctx.lineWidth = Math.max(1.3, 0.0085 * c0.s);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(c0.x, c0.y);
+        ctx.quadraticCurveTo(c1.x, c1.y, c2.x, c2.y);
+        ctx.stroke();
+        // Plug strain-relief tip
+        ctx.strokeStyle = '#2c2d32';
+        ctx.lineWidth = Math.max(2.4, 0.017 * c0.s);
+        const cp = project([0.054, cy - 0.11, cz - hd - 0.015]);
+        if (cp) { ctx.beginPath(); ctx.moveTo(c0.x, c0.y); ctx.lineTo(cp.x, cp.y); ctx.stroke(); }
+        ctx.restore();
+      };
+
+      const frontLoop = projectLoop(roundedRectPts(hw, hh, cr, cz + hd));
+      const backLoop  = projectLoop(roundedRectPts(hw, hh, cr, cz - hd));
+      if (!frontLoop || !backLoop) return;
+
+      // 3. Draw dark charcoal 3D extruded rim / vented side walls connecting front & back loops
+      const drawSideEdge = () => {
+        ctx.save();
+        for (let i = 0; i < frontLoop.length; i++) {
+          const j = (i + 1) % frontLoop.length;
+          const f0 = frontLoop[i], f1 = frontLoop[j];
+          const b0 = backLoop[i],  b1 = backLoop[j];
+          ctx.beginPath();
+          ctx.moveTo(f0.x, f0.y);
+          ctx.lineTo(f1.x, f1.y);
+          ctx.lineTo(b1.x, b1.y);
+          ctx.lineTo(b0.x, b0.y);
+          ctx.closePath();
+          // Subtle directional shading around the ribbed edge bezel
+          const shade = 28 + Math.round(18 * Math.sin((i / frontLoop.length) * Math.PI * 2 + 0.8));
+          const col = shadeRGB(shade, shade + 1, shade + 4, ev);
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+        // Subtle top/side cooling vent ticks (matching ribbed edge in product photo)
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 0.8;
+        for (let k = -hw + cr + 0.04; k <= hw - cr - 0.04; k += 0.055) {
+          const vt0 = project([k, cy + hh, cz - hd * 0.65]);
+          const vt1 = project([k, cy + hh, cz + hd * 0.45]);
+          if (vt0 && vt1) { ctx.beginPath(); ctx.moveTo(vt0.x, vt0.y); ctx.lineTo(vt1.x, vt1.y); ctx.stroke(); }
+        }
+        ctx.restore();
+      };
+
+      // 4. Front Face — Sleek Edge-Lit Frosted White Diffuser (matches image_2.png)
+      const drawFrontFace = () => {
+        const innerLoop = projectLoop(roundedRectPts(hw - 0.011, hh - 0.011, cr - 0.008, cz + hd + 0.001));
+        if (!innerLoop) return;
+        ctx.save();
+        // Ultra-thin dark charcoal outer frame bezel
+        pathLoop(frontLoop);
+        ctx.fillStyle = '#202126';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // Smooth edge-lit white frosted diffuser
+        pathLoop(innerLoop);
+        const fMinX = Math.min(...innerLoop.map(p => p.x));
+        const fMaxX = Math.max(...innerLoop.map(p => p.x));
+        const fMinY = Math.min(...innerLoop.map(p => p.y));
+        const fMaxY = Math.max(...innerLoop.map(p => p.y));
+        const dfG = ctx.createLinearGradient(fMinX, fMinY, fMaxX, fMaxY);
+        if (lensFlash > 0.06) {
+          dfG.addColorStop(0.0, '#ffffff');
+          dfG.addColorStop(0.5, '#ffffff');
+          dfG.addColorStop(1.0, '#fff7eb');
+        } else if (evening > 0.35) {
+          dfG.addColorStop(0.0, '#ffffff');
+          dfG.addColorStop(0.55, '#fff9f2');
+          dfG.addColorStop(1.0, '#f5ece4');
+        } else {
+          dfG.addColorStop(0.0, '#ffffff');
+          dfG.addColorStop(0.62, '#f9f9fb');
+          dfG.addColorStop(1.0, '#eceef2');
+        }
+        ctx.fillStyle = dfG;
+        ctx.fill();
+
+        // Soft diffused edge specular line
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // 5. Back Face — Matte Black Shell + Pinkish-White Edge Glow + Louver Vents + Center Block (matches image.png!)
+      const drawBackFace = () => {
+        ctx.save();
+        // Signature soft pinkish-white LED light bleed glowing around the rounded outer rim!
+        pathLoop(backLoop);
+        ctx.strokeStyle = lensFlash > 0.06
+          ? 'rgba(255,250,245,0.95)'
+          : `rgba(255,204,216,${evening > 0.3 ? 0.92 : 0.72})`;
+        ctx.lineWidth = Math.max(2.0, 0.017 * pBC.s);
+        ctx.stroke();
+
+        // Matte black polycarbonate housing back shell
+        pathLoop(backLoop);
+        const bMinY = Math.min(...backLoop.map(p => p.y));
+        const bMaxY = Math.max(...backLoop.map(p => p.y));
+        const bg = ctx.createLinearGradient(pBC.x, bMinY, pBC.x, bMaxY);
+        bg.addColorStop(0.0, '#222226');
+        bg.addColorStop(0.48, '#141417');
+        bg.addColorStop(1.0, '#0c0c0e');
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,214,222,0.58)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        // Horizontal vented cooling louver banks (top & bottom rows across the back)
+        ctx.strokeStyle = 'rgba(255,255,255,0.11)';
+        ctx.lineWidth = Math.max(0.7, 0.004 * pBC.s);
+        const topVents = [0.165, 0.145, 0.125, 0.105];
+        const botVents = [-0.105, -0.125, -0.145, -0.165];
+        [...topVents, ...botVents].forEach((vy) => {
+          const vl = project([-hw + 0.055, cy + vy, cz - hd - 0.001]);
+          const vr = project([ hw - 0.055, cy + vy, cz - hd - 0.001]);
+          if (vl && vr) { ctx.beginPath(); ctx.moveTo(vl.x, vl.y); ctx.lineTo(vr.x, vr.y); ctx.stroke(); }
+        });
+
+        // Vertical micro-rib divider ticks in vents for authentic heatsink texture
+        ctx.strokeStyle = 'rgba(0,0,0,0.48)';
+        ctx.lineWidth = Math.max(0.6, 0.003 * pBC.s);
+        for (let vx = -hw + 0.08; vx <= hw - 0.08; vx += 0.042) {
+          const t0 = project([vx, cy + 0.175, cz - hd - 0.0015]);
+          const t1 = project([vx, cy + 0.095, cz - hd - 0.0015]);
+          const m0 = project([vx, cy - 0.095, cz - hd - 0.0015]);
+          const m1 = project([vx, cy - 0.175, cz - hd - 0.0015]);
+          if (t0 && t1) { ctx.beginPath(); ctx.moveTo(t0.x, t0.y); ctx.lineTo(t1.x, t1.y); ctx.stroke(); }
+          if (m0 && m1) { ctx.beginPath(); ctx.moveTo(m0.x, m0.y); ctx.lineTo(m1.x, m1.y); ctx.stroke(); }
+        }
+
+        // Raised rectangular center power/control block (exact silhouette from image.png!)
+        const blkLoop = projectLoop(roundedRectPts(0.14, 0.072, 0.014, cz - hd - 0.006, 0, cy + 0.005, 2));
+        if (blkLoop) {
+          pathLoop(blkLoop);
+          ctx.fillStyle = '#1b1b1f';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+          // Tiny inner recessed label plate
+          const inBlk = projectLoop(roundedRectPts(0.098, 0.036, 0.008, cz - hd - 0.008, 0, cy + 0.012, 2));
+          if (inBlk) {
+            pathLoop(inBlk);
+            ctx.fillStyle = '#111114';
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      };
+
+      // Proper 3D painter's order depending on viewer angle!
+      drawBallMount();
+      if (frontVis) {
+        drawPowerCord();
+        drawBackFace();
+        drawSideEdge();
+        drawFrontFace();
+      } else {
+        drawFrontFace();
+        drawSideEdge();
+        drawBackFace();
+        drawPowerCord();
       }
     }
 
