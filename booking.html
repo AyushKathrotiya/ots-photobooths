@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229i" />
+  <link rel="stylesheet" href="styles.css?v=20261229k" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -358,6 +358,7 @@
             <div class="confirm-seal" aria-hidden="true">✓</div>
             <h2 class="display-heading" style="font-size:2rem;color:var(--accent);">Booking <span class="accent-script">confirmed!</span></h2>
             <p id="confirmLeadText" style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! A confirmation mail is being sent to your email address.</p>
+            <div class="confirm-client" id="confirmClientName">Booked by: —</div>
             <div class="confirm-email-status" id="confirmEmailStatus" aria-live="polite"></div>
 
             <div class="review-summary" id="confirmSummary" style="text-align:left;"></div>
@@ -1398,6 +1399,7 @@
           localStorage.setItem('ots_bookings', JSON.stringify(saved));
         } catch (_) {}
 
+        document.getElementById('confirmClientName').textContent = `Booked by: ${bName.value.trim()}`;
         document.getElementById('confirmAdvAmt').textContent = money(t.advance);
         document.getElementById('confirmBalAmt').textContent = money(t.balance);
         document.getElementById('confirmTimestamp').textContent = nowStr;
@@ -1406,7 +1408,7 @@
         document.getElementById('wizardForm').style.display = 'none';
         document.getElementById('wizBar').style.display = 'none';
         document.getElementById('bookingConfirmedView').style.display = 'block';
-        window.otsToast('Booking confirmed!');
+        window.otsToast(`Booking confirmed for ${bName.value.trim()}!`);
         window.scrollTo({ top: 140, behavior: 'smooth' });
 
         sendBookingConfirmationEmail({
