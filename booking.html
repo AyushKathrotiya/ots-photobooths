@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229f" />
+  <link rel="stylesheet" href="styles.css?v=20261229g" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -366,7 +366,7 @@
   <div id="siteFooterSlot"></div>
 
   <script src="layouts-data.js"></script>
-  <script src="shared.js?v=20261229b"></script>
+  <script src="shared.js?v=20261229c"></script>
   <script>
     (function () {
       const bEvent = document.getElementById('bEvent');
@@ -938,6 +938,9 @@
           if (!bEvent.value) return shakeAlert('Please select your event type.', bEvent);
           if (bEvent.value === 'Other : The Wildcard' && !bEventOther.value.trim()) return shakeAlert('Please describe your wildcard event.', bEventOther);
           if (!bDate.value) return shakeAlert('Please pick your event date.', bDate);
+          const _n = new Date();
+          const _today = `${_n.getFullYear()}-${String(_n.getMonth() + 1).padStart(2, '0')}-${String(_n.getDate()).padStart(2, '0')}`;
+          if (bDate.value < _today) return shakeAlert('Please choose today or a future date for your event.', bDate);
           if (!bStartTime.value) return shakeAlert('Please choose your preferred start time.', bStartTime);
           if (!bGuests.value || Number(bGuests.value) < 1) return shakeAlert('Please enter your expected guest count (numbers only).', bGuests);
           if (!bVenue.value.trim()) return shakeAlert('Please enter your venue name.', bVenue);

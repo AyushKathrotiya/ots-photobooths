@@ -514,8 +514,14 @@
       activeInput = null;
       activeTrigger = null;
     }
+    const calPrevBtn = backdrop.querySelector('#otsCalPrev');
+    function isAtMinMonth() {
+      return viewY < now.getFullYear() || (viewY === now.getFullYear() && viewM <= now.getMonth());
+    }
     function renderCal() {
+      if (isAtMinMonth()) { viewY = now.getFullYear(); viewM = now.getMonth(); }
       calTitle.textContent = `${MONTHS[viewM]} ${viewY}`;
+      if (calPrevBtn) calPrevBtn.disabled = isAtMinMonth();
       const firstDow = new Date(viewY, viewM, 1).getDay();
       const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
       const prevDays = new Date(viewY, viewM, 0).getDate();
@@ -527,11 +533,16 @@
       }
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = toIso(viewY, viewM, d);
+        const isPast = iso < todayIso;
         const cls = ['ots-cal-day'];
         if (iso === todayIso) cls.push('is-today');
-        if (iso === selIso) cls.push('is-selected');
-        if (iso < todayIso) cls.push('is-past');
-        html += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`;
+        if (iso === selIso && !isPast) cls.push('is-selected');
+        if (isPast) {
+          cls.push('is-past');
+          html += `<button type="button" class="${cls.join(' ')}" disabled aria-disabled="true" tabindex="-1">${d}</button>`;
+        } else {
+          html += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`;
+        }
       }
       const totalCells = firstDow + daysInMonth;
       const tail = (7 - (totalCells % 7)) % 7;
@@ -544,14 +555,16 @@
       activeInput = input;
       activeTrigger = trigger;
       const p = parseIso(input.value);
-      viewY = p ? p.y : now.getFullYear();
-      viewM = p ? p.m : now.getMonth();
+      const safeP = p && input.value >= todayIso ? p : null;
+      viewY = safeP ? safeP.y : now.getFullYear();
+      viewM = safeP ? safeP.m : now.getMonth();
       renderCal();
       trigger.classList.add('is-open');
       backdrop.classList.add('is-open');
     }
     function pickDate(iso) {
       if (!activeInput || !activeTrigger) return;
+      if (iso && iso < todayIso) return;
       activeInput.value = iso;
       syncTrigger(activeInput, activeTrigger);
       activeInput.dispatchEvent(new Event('input', { bubbles: true }));
@@ -559,7 +572,8 @@
       closeCal();
     }
 
-    backdrop.querySelector('#otsCalPrev').addEventListener('click', () => {
+    calPrevBtn.addEventListener('click', () => {
+      if (isAtMinMonth()) return;
       viewM -= 1; if (viewM < 0) { viewM = 11; viewY -= 1; } renderCal();
     });
     backdrop.querySelector('#otsCalNext').addEventListener('click', () => {
@@ -569,13 +583,14 @@
     backdrop.querySelector('#otsCalToday').addEventListener('click', () => pickDate(todayIso));
     calDays.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-iso]');
-      if (!btn || btn.disabled || btn.classList.contains('is-out')) return;
+      if (!btn || btn.disabled || btn.classList.contains('is-out') || btn.classList.contains('is-past')) return;
       pickDate(btn.dataset.iso);
     });
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeCal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeCal(); });
 
     dateInputs.forEach((input) => {
+      input.min = todayIso;
       const wrap = document.createElement('div');
       wrap.className = 'ots-date-wrap';
       input.parentNode.insertBefore(wrap, input);

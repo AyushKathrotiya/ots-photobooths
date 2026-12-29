@@ -2004,7 +2004,7 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: lining-nums tabular-nums;
   transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-spring);
 }
-.ots-cal-day:not(.is-out):not(:disabled):hover, .ots-cal-day:not(.is-out):not(:disabled):active { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
+.ots-cal-day:not(.is-out):not(.is-past):not(:disabled):hover, .ots-cal-day:not(.is-out):not(.is-past):not(:disabled):active { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
 .ots-cal-day.is-out { opacity: 0.24; pointer-events: none; cursor: default; transform: none !important; background: transparent !important; }
 .ots-cal-day.is-today { border: 1.5px dashed var(--metal); color: var(--accent); font-weight: 800; }
 .ots-cal-day.is-selected {
@@ -2012,8 +2012,8 @@ a { color: inherit; text-decoration: none; }
   border: 1.5px solid var(--accent-deep);
   box-shadow: 0 6px 14px -4px var(--accent-soft);
 }
-.ots-cal-day.is-past { opacity: 0.34; }
-.ots-cal-day.is-past:hover { opacity: 0.6; }
+.ots-cal-day.is-past { opacity: 0.26; pointer-events: none; cursor: default; transform: none !important; background: transparent !important; }
+.ots-cal-nav:disabled { opacity: 0.3; pointer-events: none; cursor: default; transform: none !important; }
 
 .ots-cal-foot {
   display: flex; align-items: center; justify-content: space-between;
