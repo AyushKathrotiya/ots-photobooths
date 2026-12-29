@@ -2004,8 +2004,8 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: lining-nums tabular-nums;
   transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-spring);
 }
-.ots-cal-day:hover, .ots-cal-day:active { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
-.ots-cal-day.is-out { opacity: 0.32; }
+.ots-cal-day:not(.is-out):not(:disabled):hover, .ots-cal-day:not(.is-out):not(:disabled):active { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
+.ots-cal-day.is-out { opacity: 0.24; pointer-events: none; cursor: default; transform: none !important; background: transparent !important; }
 .ots-cal-day.is-today { border: 1.5px dashed var(--metal); color: var(--accent); font-weight: 800; }
 .ots-cal-day.is-selected {
   background: var(--accent); color: var(--ivory); font-weight: 800;

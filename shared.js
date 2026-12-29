@@ -523,10 +523,7 @@
       let html = '';
       for (let i = firstDow - 1; i >= 0; i--) {
         const d = prevDays - i;
-        const pm = viewM === 0 ? 11 : viewM - 1;
-        const py = viewM === 0 ? viewY - 1 : viewY;
-        const iso = toIso(py, pm, d);
-        html += `<button type="button" class="ots-cal-day is-out${iso === selIso ? ' is-selected' : ''}" data-iso="${iso}">${d}</button>`;
+        html += `<button type="button" class="ots-cal-day is-out" disabled aria-disabled="true" tabindex="-1">${d}</button>`;
       }
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = toIso(viewY, viewM, d);
@@ -539,10 +536,7 @@
       const totalCells = firstDow + daysInMonth;
       const tail = (7 - (totalCells % 7)) % 7;
       for (let d = 1; d <= tail; d++) {
-        const nm = viewM === 11 ? 0 : viewM + 1;
-        const ny = viewM === 11 ? viewY + 1 : viewY;
-        const iso = toIso(ny, nm, d);
-        html += `<button type="button" class="ots-cal-day is-out${iso === selIso ? ' is-selected' : ''}" data-iso="${iso}">${d}</button>`;
+        html += `<button type="button" class="ots-cal-day is-out" disabled aria-disabled="true" tabindex="-1">${d}</button>`;
       }
       calDays.innerHTML = html;
     }
@@ -575,7 +569,8 @@
     backdrop.querySelector('#otsCalToday').addEventListener('click', () => pickDate(todayIso));
     calDays.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-iso]');
-      if (btn) pickDate(btn.dataset.iso);
+      if (!btn || btn.disabled || btn.classList.contains('is-out')) return;
+      pickDate(btn.dataset.iso);
     });
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeCal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeCal(); });
