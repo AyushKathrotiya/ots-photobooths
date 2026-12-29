@@ -939,36 +939,73 @@ a { color: inherit; text-decoration: none; }
    ============================================================ */
 .section { position: relative; padding: clamp(4.2rem, 7.5vw, 6.6rem) 0; z-index: 2; overflow-x: clip; scroll-margin-top: 72px; }
 .section-ivory {
-  background-color: var(--ivory);
+  background-color: #FAF4EA;
   background-image:
-    radial-gradient(ellipse 56% 42% at 14% 12%, rgba(202, 162, 92, 0.13) 0%, transparent 66%),
-    radial-gradient(ellipse 52% 40% at 88% 84%, rgba(122, 22, 36, 0.065) 0%, transparent 64%),
-    radial-gradient(ellipse 46% 36% at 86% 18%, rgba(218, 178, 108, 0.09) 0%, transparent 62%),
-    radial-gradient(rgba(142, 104, 30, 0.095) 1.05px, transparent 1.05px),
-    radial-gradient(rgba(122, 22, 36, 0.045) 0.9px, transparent 0.9px);
-  background-size: auto, auto, auto, 28px 28px, 56px 56px;
-  background-position: 0 0, 0 0, 0 0, 0 0, 14px 14px;
+    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(255, 250, 236, 0.96), transparent 72%),
+    radial-gradient(circle at 12% 85%, rgba(184, 141, 56, 0.16), transparent 46%),
+    radial-gradient(circle at 90% 20%, rgba(122, 22, 36, 0.08), transparent 42%),
+    repeating-linear-gradient(45deg, rgba(184, 141, 56, 0.068) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(-45deg, rgba(122, 22, 36, 0.044) 0 1px, transparent 1px 24px);
   color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(184, 141, 56, 0.28), inset 0 -1px 0 rgba(184, 141, 56, 0.28);
+}
+.section-ivory::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(184, 141, 56, 0.34);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
 }
 .section-parchment {
-  background-color: var(--parchment);
+  background-color: #F5EBDC;
   background-image:
-    radial-gradient(ellipse 58% 46% at 84% 14%, rgba(202, 162, 92, 0.16) 0%, transparent 66%),
-    radial-gradient(ellipse 48% 40% at 12% 86%, rgba(122, 22, 36, 0.06) 0%, transparent 64%),
-    repeating-linear-gradient(135deg, rgba(142, 104, 30, 0.036) 0 1px, transparent 1px 19px),
-    radial-gradient(rgba(142, 104, 30, 0.075) 1px, transparent 1px);
-  background-size: auto, auto, auto, 30px 30px;
+    radial-gradient(ellipse 72% 56% at 50% 4%, rgba(255, 248, 232, 0.85), transparent 68%),
+    radial-gradient(circle at 86% 18%, rgba(184, 141, 56, 0.17), transparent 46%),
+    radial-gradient(circle at 10% 84%, rgba(122, 22, 36, 0.075), transparent 46%),
+    repeating-linear-gradient(45deg, rgba(142, 104, 30, 0.06) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(122, 22, 36, 0.036) 0 1px, transparent 1px 26px);
   color: var(--ink);
-  box-shadow: inset 0 1px 0 rgba(142, 104, 30, 0.14), inset 0 -1px 0 rgba(142, 104, 30, 0.14);
+  box-shadow: inset 0 1px 0 rgba(184, 141, 56, 0.32), inset 0 -1px 0 rgba(184, 141, 56, 0.32);
+}
+.section-parchment::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(184, 141, 56, 0.3);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
 }
 .section-dark {
-  background-color: var(--dark-bg);
+  background-color: #3A0A14;
   background-image:
-    radial-gradient(ellipse 68% 48% at 82% 14%, var(--dark-elevated) 0%, transparent 65%),
-    radial-gradient(ellipse 52% 44% at 14% 86%, rgba(196, 152, 82, 0.10) 0%, transparent 64%),
-    radial-gradient(rgba(222, 190, 126, 0.07) 1px, transparent 1px);
-  background-size: auto, auto, 38px 38px;
+    radial-gradient(ellipse 68% 58% at 50% 8%, rgba(232, 202, 122, 0.24), transparent 64%),
+    radial-gradient(ellipse 52% 48% at 50% 104%, rgba(122, 22, 36, 0.72), transparent 70%),
+    repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(0, 0, 0, 0.24) 26px,
+      rgba(255, 232, 180, 0.045) 52px,
+      rgba(0, 0, 0, 0.2) 78px);
   color: var(--ink-dark);
+  box-shadow: inset 0 1px 0 rgba(232, 202, 122, 0.32), inset 0 -1px 0 rgba(232, 202, 122, 0.32);
+}
+.section-dark::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(232, 202, 122, 0.34);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+.section > .container { position: relative; z-index: 2; }
+@media (max-width: 640px) {
+  .section-ivory::before, .section-parchment::before, .section-dark::before {
+    inset: 8px;
+    border-radius: 10px;
+  }
 }
 .page-hero { padding: clamp(6.6rem, 10.5vw, 8.5rem) 0 clamp(2.8rem, 4.5vw, 3.8rem); text-align: center; position: relative; overflow: hidden; }
 .page-hero-ivory {
