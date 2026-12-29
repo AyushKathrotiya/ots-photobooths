@@ -75,7 +75,7 @@
         </svg>
         <div class="intro-countdown" id="introCountdown"></div>
       </div>
-      <div class="intro-logo-reveal"><div class="intro-medallion"><img src="assets/ots-logo-final.png" alt="OTS PhotoBooths" /></div></div>
+      <div class="intro-logo-reveal"><div class="intro-medallion"><img src="assets/ots-logo-final.png?v=20261229f" alt="OTS PhotoBooths" /></div></div>
       <div class="intro-status" id="introStatus">Focusing Lens…</div>
     </div>
   `);
@@ -99,7 +99,7 @@
       <header class="site-header" id="siteHeader">
         <div class="container nav-inner">
           <a href="index.html" class="nav-brand" aria-label="OTS PhotoBooths Home">
-            <img src="assets/ots-logo-final.png" alt="OTS PhotoBooths" class="nav-brand-logo" />
+            <img src="assets/ots-logo-final.png?v=20261229f" alt="OTS PhotoBooths" class="nav-brand-logo" />
             <div class="nav-brand-text">
               <span class="nav-brand-title">OTS PhotoBooths</span>
               <span class="nav-brand-sub">Mumbai • Est. Memories</span>
@@ -158,7 +158,7 @@
         <div class="container">
           <div class="footer-grid">
             <div class="footer-brand">
-              <div class="footer-logo-badge"><img src="assets/ots-logo-final.png" alt="OTS PhotoBooths" /></div>
+              <div class="footer-logo-badge"><img src="assets/ots-logo-final.png?v=20261229f" alt="OTS PhotoBooths" /></div>
               <div>
                 <strong>OTS PhotoBooths</strong>
                 <div style="font-size:0.65rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--metal-light);margin:0.12rem 0 0.3rem;">On The Spot</div>
