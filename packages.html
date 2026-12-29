@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229o" />
+  <link rel="stylesheet" href="styles.css?v=20261229p" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="packages">
@@ -192,7 +192,7 @@
       </div>
     </section>
 
-    <!-- Comparison Table -->
+    <!-- Comparison Table (Redesigned with Layout Elements) -->
     <section class="section section-parchment">
       <div class="bg-ornament-layer" aria-hidden="true">
         <div class="bg-corner-bracket tl"></div>
@@ -206,28 +206,382 @@
         <div class="section-head reveal">
           <div class="eyebrow eyebrow-center">Side By Side</div>
           <h2 class="display-heading">Compare every <span class="accent-italic">package</span>.</h2>
+          <p class="lead" style="margin:0.7rem auto 0;">Spot the real differences in print size, pose layout, and custom design at a glance.</p>
         </div>
 
-        <div class="table-scroll reveal">
-          <table class="compare-table">
+        <div class="cmp-scroll-hint" aria-hidden="true">
+          <span>← Swipe to compare all 4 packages →</span>
+        </div>
+
+        <div class="table-scroll cmp-shell reveal">
+          <table class="compare-table cmp-redesign">
             <thead>
-              <tr><th>What’s Different</th><th>Vintage Korean Strips<br /><small style="font-weight:500;opacity:0.78;">Category 1</small></th><th>Studio Grid – 3/4 Pose<br /><small style="font-weight:500;opacity:0.78;">Category 2 · Most Loved</small></th><th>Twin Frame – 2 Pose<br /><small style="font-weight:500;opacity:0.78;">Category 3</small></th><th>Spotlight Portrait – 1 Pose<br /><small style="font-weight:500;opacity:0.78;">Category 4</small></th></tr>
+              <tr>
+                <th class="cmp-col-label" scope="col">
+                  <span class="cmp-label-eyebrow">At A Glance</span>
+                  <strong>What’s Different</strong>
+                  <small>Visual guide to every format</small>
+                </th>
+
+                <!-- Category 1: Strips -->
+                <th class="cmp-col-pkg" scope="col">
+                  <div class="cmp-head-stack">
+                    <div class="cmp-head-art cmp-art-twin-strips" aria-hidden="true">
+                      <span class="cmp-mini-strip cmp-s-back">
+                        <img src="assets/pose-friends.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-wink.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-birthday.jpg" alt="" loading="lazy" />
+                        <b></b>
+                      </span>
+                      <span class="cmp-mini-strip cmp-s-front">
+                        <img src="assets/pose-couple.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-friends.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-wink.jpg" alt="" loading="lazy" />
+                        <b></b>
+                      </span>
+                      <span class="cmp-art-badge">1+1</span>
+                    </div>
+                    <span class="cmp-cat-pill">Category 1</span>
+                    <span class="cmp-pkg-name">Vintage Korean Strips</span>
+                  </div>
+                </th>
+
+                <!-- Category 2: Studio Grid (Featured) -->
+                <th class="cmp-col-pkg is-featured" scope="col">
+                  <span class="cmp-loved-ribbon">★ Most Loved</span>
+                  <div class="cmp-head-stack">
+                    <div class="cmp-head-art" aria-hidden="true">
+                      <span class="cmp-mini-grid4">
+                        <img src="assets/pose-couple.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-friends.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-celebration.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-birthday.jpg" alt="" loading="lazy" />
+                        <b></b>
+                      </span>
+                    </div>
+                    <span class="cmp-cat-pill is-gold">Category 2</span>
+                    <span class="cmp-pkg-name">Studio Grid – 3/4 Pose</span>
+                  </div>
+                </th>
+
+                <!-- Category 3: Twin Frame -->
+                <th class="cmp-col-pkg" scope="col">
+                  <div class="cmp-head-stack">
+                    <div class="cmp-head-art" aria-hidden="true">
+                      <span class="cmp-mini-twin2">
+                        <img src="assets/pose-couple.jpg" alt="" loading="lazy" />
+                        <img src="assets/pose-celebration.jpg" alt="" loading="lazy" />
+                        <b></b>
+                      </span>
+                    </div>
+                    <span class="cmp-cat-pill">Category 3</span>
+                    <span class="cmp-pkg-name">Twin Frame – 2 Pose</span>
+                  </div>
+                </th>
+
+                <!-- Category 4: Spotlight Portrait -->
+                <th class="cmp-col-pkg" scope="col">
+                  <div class="cmp-head-stack">
+                    <div class="cmp-head-art" aria-hidden="true">
+                      <span class="cmp-mini-hero1">
+                        <img src="assets/pose-solo.jpg" alt="" loading="lazy" />
+                        <b></b>
+                      </span>
+                    </div>
+                    <span class="cmp-cat-pill">Category 4</span>
+                    <span class="cmp-pkg-name">Spotlight Portrait – 1 Pose</span>
+                  </div>
+                </th>
+              </tr>
             </thead>
+
             <tbody>
-              <tr><td>Special Price</td><td><strong>₹15,000</strong> <span style="text-decoration:line-through;opacity:0.65;">₹16,000</span></td><td><strong>₹17,000</strong> <span style="text-decoration:line-through;opacity:0.65;">₹18,000</span></td><td><strong>₹18,000</strong> <span style="text-decoration:line-through;opacity:0.65;">₹19,000</span></td><td><strong>₹20,000</strong> <span style="text-decoration:line-through;opacity:0.65;">₹21,000</span></td></tr>
-              <tr><td>Print Size &amp; Format</td><td><strong>2×6″ Photo Strip</strong></td><td><strong>4×6″ Full Frame</strong></td><td><strong>4×6″ Full Frame</strong></td><td><strong>4×6″ Full Frame</strong></td></tr>
-              <tr><td>Poses Per Print</td><td>2, 3, or 4 poses</td><td>3 or 4 poses (Grid)</td><td>2 poses (Twin)</td><td>1 hero pose</td></tr>
-              <tr><td>Prints Per Session</td><td><strong>1+1 Concept</strong><br /><small>2 strips printed every time</small></td><td>1 full 4×6″ print</td><td>1 full 4×6″ print</td><td>1 full 4×6″ print</td></tr>
-              <tr><td>Included Layouts</td><td>3 fixed strip options</td><td><strong>7 grid layouts</strong></td><td>3 portrait &amp; wide layouts</td><td>2 statement hero layouts</td></tr>
-              <tr><td>Custom Design on Template</td><td><span style="opacity:0.65;">Fixed options only</span></td><td><strong style="color:var(--accent);">✓ Included</strong></td><td><strong style="color:var(--accent);">✓ Included</strong></td><td><strong style="color:var(--accent);">✓ Included</strong></td></tr>
-              <tr><td>Digital Soft Copies Gallery</td><td><span style="opacity:0.65;">—</span></td><td><strong style="color:var(--accent);">✓ Included</strong></td><td><strong style="color:var(--accent);">✓ Included</strong></td><td><strong style="color:var(--accent);">✓ Included</strong></td></tr>
-              <tr><td>Best For</td><td>Retro takeaway pairs &amp; fun groups</td><td>Weddings, families &amp; big squads</td><td>Couples, sangeets &amp; duos</td><td>Editorial solo &amp; hero portraits</td></tr>
+              <!-- Special Price -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">₹</span>
+                    <span class="cmp-rh-text">Special Price<small>4-hour session</small></span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cmp-price-block">
+                    <span class="cmp-price">₹15,000</span>
+                    <span class="cmp-price-meta"><del>₹16,000</del> <em>Save ₹1,000</em></span>
+                  </div>
+                </td>
+                <td class="is-featured">
+                  <div class="cmp-price-block">
+                    <span class="cmp-price">₹17,000</span>
+                    <span class="cmp-price-meta"><del>₹18,000</del> <em>Save ₹1,000</em></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-price-block">
+                    <span class="cmp-price">₹18,000</span>
+                    <span class="cmp-price-meta"><del>₹19,000</del> <em>Save ₹1,000</em></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-price-block">
+                    <span class="cmp-price">₹20,000</span>
+                    <span class="cmp-price-meta"><del>₹21,000</del> <em>Save ₹1,000</em></span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Print Size & Format -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">▢</span>
+                    <span class="cmp-rh-text">Print Size &amp; Format<small>Actual shape ratio</small></span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cmp-ratio-cell">
+                    <span class="cmp-ratio-card is-strip" aria-hidden="true"><span>2×6</span></span>
+                    <div><strong>2×6″ Photo Strip</strong><small>Tall vintage bookmark</small></div>
+                  </div>
+                </td>
+                <td class="is-featured">
+                  <div class="cmp-ratio-cell">
+                    <span class="cmp-ratio-card is-full" aria-hidden="true"><span>4×6</span></span>
+                    <div><strong>4×6″ Full Frame</strong><small>Postcard keepsake</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-ratio-cell">
+                    <span class="cmp-ratio-card is-full" aria-hidden="true"><span>4×6</span></span>
+                    <div><strong>4×6″ Full Frame</strong><small>Postcard keepsake</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-ratio-cell">
+                    <span class="cmp-ratio-card is-full" aria-hidden="true"><span>4×6</span></span>
+                    <div><strong>4×6″ Full Frame</strong><small>Postcard keepsake</small></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Poses Per Print -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">⊞</span>
+                    <span class="cmp-rh-text">Poses Per Print<small>Frames on each card</small></span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cmp-pose-cell">
+                    <span class="cmp-pose-dots" aria-hidden="true"><i></i><i></i><i></i><i class="is-opt"></i></span>
+                    <strong>2, 3, or 4 poses</strong>
+                  </div>
+                </td>
+                <td class="is-featured">
+                  <div class="cmp-pose-cell">
+                    <span class="cmp-pose-dots" aria-hidden="true"><i></i><i></i><i></i><i class="is-opt"></i></span>
+                    <strong>3 or 4 poses (Grid)</strong>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-pose-cell">
+                    <span class="cmp-pose-dots" aria-hidden="true"><i></i><i></i></span>
+                    <strong>2 poses (Twin)</strong>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-pose-cell">
+                    <span class="cmp-pose-dots" aria-hidden="true"><i class="is-hero"></i></span>
+                    <strong>1 hero pose</strong>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Prints Per Session -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">⧉</span>
+                    <span class="cmp-rh-text">Prints Per Session<small>Every snap yields</small></span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cmp-session-twin">
+                    <span class="cmp-twin-glyph" aria-hidden="true"><i></i><i></i></span>
+                    <div>
+                      <span class="cmp-concept-pill">1+1 Concept</span>
+                      <small>2 strips printed every time</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="is-featured">
+                  <div class="cmp-session-single">
+                    <span class="cmp-single-glyph" aria-hidden="true"><i></i></span>
+                    <div><strong>1 full 4×6″ print</strong><small>Archival glossy finish</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-session-single">
+                    <span class="cmp-single-glyph" aria-hidden="true"><i></i></span>
+                    <div><strong>1 full 4×6″ print</strong><small>Archival glossy finish</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-session-single">
+                    <span class="cmp-single-glyph" aria-hidden="true"><i></i></span>
+                    <div><strong>1 full 4×6″ print</strong><small>Archival glossy finish</small></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Included Layouts (Interactive Mini Frame Elements!) -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">◫</span>
+                    <span class="cmp-rh-text">Included Layouts<small>Tap any frame to pick</small></span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cmp-layouts-cell">
+                    <div class="cmp-mf-row">
+                      <a class="cmp-mf-link" href="booking.html?layout=strip-3-vertical" title="3-Pose Vertical Strip"><span class="mf mf-strip-v3" aria-hidden="true"><i></i><i></i><i></i><b></b></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=strip-4-vertical" title="4-Pose Vertical Strip"><span class="mf mf-strip-v4" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=strip-2-horizontal" title="2-Pose Wide Strip"><span class="mf mf-strip-h2" aria-hidden="true"><b></b><i></i><i></i></span></a>
+                    </div>
+                    <a class="cmp-lo-caption" href="layouts.html?cat=strips">3 fixed strip options →</a>
+                  </div>
+                </td>
+                <td class="is-featured">
+                  <div class="cmp-layouts-cell">
+                    <div class="cmp-mf-row">
+                      <a class="cmp-mf-link" href="booking.html?layout=3p-pos-1" title="3-Pose 2×2 Grid"><span class="mf mf-3p-grid" aria-hidden="true"><b></b><i></i><i></i><i></i></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=4p-2x2-frame" title="4-Pose 2×2 Frame"><span class="mf mf-4p-port" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=4p-feature-bottom" title="4-Pose Feature + 3"><span class="mf mf-4p-feat" aria-hidden="true"><i class="mf-wide"></i><i></i><i></i><i></i></span></a>
+                      <a class="cmp-mf-more" href="layouts.html?cat=grid-34" title="See all 7 grid layouts">+4</a>
+                    </div>
+                    <a class="cmp-lo-caption is-strong" href="layouts.html?cat=grid-34">7 grid layouts →</a>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-layouts-cell">
+                    <div class="cmp-mf-row">
+                      <a class="cmp-mf-link" href="booking.html?layout=2p-left-column" title="2-Pose Left Column"><span class="mf mf-2p-lcol" aria-hidden="true"><i></i><b></b><i></i></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=2p-stacked-portrait" title="2-Pose Stacked 4×6"><span class="mf mf-2p-stack" aria-hidden="true"><i></i><i></i><b></b></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=2p-side-by-side" title="2-Pose Side by Side"><span class="mf mf-2p-side" aria-hidden="true"><i></i><i></i><b></b></span></a>
+                    </div>
+                    <a class="cmp-lo-caption" href="layouts.html?cat=2-pose">3 portrait &amp; wide →</a>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-layouts-cell">
+                    <div class="cmp-mf-row">
+                      <a class="cmp-mf-link" href="booking.html?layout=1p-portrait" title="1-Pose Portrait 4×6"><span class="mf mf-1p-port" aria-hidden="true"><i></i><b></b></span></a>
+                      <a class="cmp-mf-link" href="booking.html?layout=1p-landscape" title="1-Pose Landscape 6×4"><span class="mf mf-1p-land" aria-hidden="true"><i></i><b></b></span></a>
+                    </div>
+                    <a class="cmp-lo-caption" href="layouts.html?cat=1-pose">2 hero layouts →</a>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Custom Design on Template -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">✦</span>
+                    <span class="cmp-rh-text">Custom Design on Template<small>Bespoke branding</small></span>
+                  </div>
+                </th>
+                <td><span class="cmp-status is-muted">Fixed options only</span></td>
+                <td class="is-featured"><span class="cmp-status is-yes">✓ Included</span></td>
+                <td><span class="cmp-status is-yes">✓ Included</span></td>
+                <td><span class="cmp-status is-yes">✓ Included</span></td>
+              </tr>
+
+              <!-- Digital Soft Copies Gallery -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">☁</span>
+                    <span class="cmp-rh-text">Digital Soft Copies<small>Online shareable gallery</small></span>
+                  </div>
+                </th>
+                <td><span class="cmp-status is-none">— Not included</span></td>
+                <td class="is-featured"><span class="cmp-status is-yes">✓ Included</span></td>
+                <td><span class="cmp-status is-yes">✓ Included</span></td>
+                <td><span class="cmp-status is-yes">✓ Included</span></td>
+              </tr>
+
+              <!-- Best For -->
+              <tr>
+                <th scope="row" class="cmp-row-head">
+                  <div class="cmp-rh-wrap">
+                    <span class="cmp-rh-icon" aria-hidden="true">♡</span>
+                    <span class="cmp-rh-text">Best For<small>Recommended events</small></span>
+                  </div>
+                </th>
+                <td>
+                  <div class="cmp-tags">
+                    <span>Retro pairs</span>
+                    <span>Fun groups</span>
+                  </div>
+                </td>
+                <td class="is-featured">
+                  <div class="cmp-tags">
+                    <span>Weddings</span>
+                    <span>Families</span>
+                    <span>Big squads</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-tags">
+                    <span>Couples</span>
+                    <span>Sangeets</span>
+                    <span>Duos</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="cmp-tags">
+                    <span>Editorial solo</span>
+                    <span>Hero portraits</span>
+                  </div>
+                </td>
+              </tr>
             </tbody>
+
+            <tfoot>
+              <tr>
+                <th scope="row" class="cmp-foot-label">Ready to book?</th>
+                <td>
+                  <a href="booking.html?package=Vintage%20Korean%20Strips" class="btn btn-outline btn-sm cmp-foot-btn"><span>Reserve Strips</span> <span class="btn-arrow">→</span></a>
+                </td>
+                <td class="is-featured">
+                  <a href="booking.html?package=Studio%20Grid%20%E2%80%93%203%2F4%20Pose" class="btn btn-gold btn-sm cmp-foot-btn"><span>Reserve Grid</span> <span class="btn-arrow">→</span></a>
+                </td>
+                <td>
+                  <a href="booking.html?package=Twin%20Frame%20%E2%80%93%202%20Pose" class="btn btn-outline btn-sm cmp-foot-btn"><span>Reserve Twin</span> <span class="btn-arrow">→</span></a>
+                </td>
+                <td>
+                  <a href="booking.html?package=Spotlight%20Portrait%20%E2%80%93%201%20Pose" class="btn btn-outline btn-sm cmp-foot-btn"><span>Reserve Portrait</span> <span class="btn-arrow">→</span></a>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         </div>
-        <p class="reveal" style="text-align:center;font-size:0.84rem;color:var(--ink-muted);max-width:780px;margin:1.25rem auto 0;line-height:1.6;">
-          <strong>Included in all 4 packages:</strong> 4 continuous hours · Unlimited prints (booked hours only) · 2 dedicated attendants · Studio &amp; panel lighting · Your event name on prints · Physical backdrop arranged by host · <em>Table &amp; power connection required.</em>
-        </p>
+
+        <div class="cmp-shared-card reveal">
+          <div class="cmp-shared-head">✦ Included in all 4 packages</div>
+          <div class="cmp-shared-chips">
+            <span>4 continuous hours</span>
+            <span>Unlimited prints <em>(booked hours only)</em></span>
+            <span>2 dedicated attendants</span>
+            <span>Studio &amp; panel lighting</span>
+            <span>Event name on prints</span>
+            <span>Host-arranged backdrop</span>
+            <span>What We Require? <em>Table &amp; power connection</em></span>
+          </div>
+        </div>
       </div>
     </section>
 
