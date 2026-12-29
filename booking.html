@@ -306,6 +306,7 @@
                   <label for="bEmail">Email Address *</label>
                   <input type="email" id="bEmail" autocomplete="off" placeholder="Enter your email address" required />
                   <small class="field-feedback" id="bEmailFeedback" aria-live="polite"></small>
+                  <small style="font-size:0.78rem;color:var(--ink-muted);line-height:1.45;">✦ A booking confirmation mail will be sent automatically to this email address.</small>
                 </div>
                 <div class="form-group full">
                   <label for="bNotes">Your Event Name for the Frame *</label>
@@ -354,7 +355,7 @@
           <div class="booking-confirmed" id="bookingConfirmedView" style="display:none;">
             <div class="confirm-seal" aria-hidden="true">✓</div>
             <h2 class="display-heading" style="font-size:2rem;color:var(--accent);">Booking <span class="accent-script">confirmed!</span></h2>
-            <p style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! Your agreement has been recorded on the website.</p>
+            <p id="confirmLeadText" style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! A confirmation mail is being sent to your email address.</p>
             <div class="confirm-ref" id="confirmRefId">BOOKING REF: OTS-2026-0000</div>
             <div class="confirm-email-status" id="confirmEmailStatus" aria-live="polite"></div>
 
@@ -1332,10 +1333,14 @@
 
       const BOOKING_EMAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPAjFl4S2HIFSo3h-fZ-pVS2S6zvXxZ_GB_ynT1JoHH4P-23ruisqykcKcDBff55Dc/exec';
       const emailStatusEl = document.getElementById('confirmEmailStatus');
+      const confirmLeadEl = document.getElementById('confirmLeadText');
       let isSubmittingBooking = false;
 
       async function sendBookingConfirmationEmail(payload) {
         if (!emailStatusEl) return;
+        if (confirmLeadEl) {
+          confirmLeadEl.innerHTML = `Thank you! Your agreement is recorded — sending a confirmation mail to <strong>${escHtml(payload.email)}</strong>…`;
+        }
         emailStatusEl.className = 'confirm-email-status';
         emailStatusEl.textContent = `Sending confirmation email to ${payload.email}…`;
         try {
@@ -1347,13 +1352,19 @@
           });
           const data = await res.json().catch(() => null);
           if (res.ok && (!data || data.ok !== false)) {
+            if (confirmLeadEl) {
+              confirmLeadEl.innerHTML = `Thank you! A confirmation mail has been sent to <strong>${escHtml(payload.email)}</strong>.`;
+            }
             emailStatusEl.className = 'confirm-email-status is-sent';
-            emailStatusEl.textContent = `✓ Confirmation email sent to ${payload.email} from ots.photobooths@gmail.com`;
+            emailStatusEl.textContent = `✓ Confirmation email sent from ots.photobooths@gmail.com`;
             window.otsToast('Confirmation email sent!');
           } else {
             throw new Error((data && data.error) || `HTTP ${res.status}`);
           }
         } catch (_) {
+          if (confirmLeadEl) {
+            confirmLeadEl.textContent = 'Thank you! Your agreement has been recorded on the website.';
+          }
           emailStatusEl.className = 'confirm-email-status is-error';
           emailStatusEl.textContent = 'Couldn’t send confirmation email right now — please save your Booking Ref or message us on WhatsApp.';
         }
@@ -1439,6 +1450,7 @@
         setFeedback(bEmail, bEmailFeedback, '', '');
         setFeedback(bVenueLink, bVenueLinkFeedback, '', '');
         if (emailStatusEl) { emailStatusEl.className = 'confirm-email-status'; emailStatusEl.textContent = ''; }
+        if (confirmLeadEl) confirmLeadEl.textContent = 'Thank you! A confirmation mail is being sent to your email address.';
         document.getElementById('bookingConfirmedView').style.display = 'none';
         document.getElementById('wizardForm').style.display = 'block';
         document.getElementById('wizBar').style.display = 'grid';
