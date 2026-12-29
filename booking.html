@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229b" />
+  <link rel="stylesheet" href="styles.css?v=20261229c" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -335,6 +335,7 @@
             <h2 class="display-heading" style="font-size:2rem;color:var(--accent);">Booking <span class="accent-script">confirmed!</span></h2>
             <p style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! Your agreement has been recorded on the website.</p>
             <div class="confirm-ref" id="confirmRefId">BOOKING REF: OTS-2026-0000</div>
+            <div class="confirm-email-status" id="confirmEmailStatus" aria-live="polite"></div>
 
             <div class="review-summary" id="confirmSummary" style="text-align:left;"></div>
 
@@ -1162,16 +1163,57 @@
         }
       });
 
+      const BOOKING_EMAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPAjFl4S2HIFSo3h-fZ-pVS2S6zvXxZ_GB_ynT1JoHH4P-23ruisqykcKcDBff55Dc/exec';
+      const emailStatusEl = document.getElementById('confirmEmailStatus');
+      let isSubmittingBooking = false;
+
+      async function sendBookingConfirmationEmail(payload) {
+        if (!emailStatusEl) return;
+        emailStatusEl.className = 'confirm-email-status';
+        emailStatusEl.textContent = `Sending confirmation email to ${payload.email}…`;
+        try {
+          const res = await fetch(BOOKING_EMAIL_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow',
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && (!data || data.ok !== false)) {
+            emailStatusEl.className = 'confirm-email-status is-sent';
+            emailStatusEl.textContent = `✓ Confirmation email sent to ${payload.email} from ots.photobooths@gmail.com`;
+            window.otsToast('Confirmation email sent!');
+          } else {
+            throw new Error((data && data.error) || `HTTP ${res.status}`);
+          }
+        } catch (_) {
+          emailStatusEl.className = 'confirm-email-status is-error';
+          emailStatusEl.textContent = 'Couldn’t send confirmation email right now — please save your Booking Ref or message us on WhatsApp.';
+        }
+      }
+
       btnConfirm.addEventListener('click', () => {
+        if (isSubmittingBooking) return;
         if (!validateStep(0)) { showStep(0); return; }
         if (!validateStep(1)) { showStep(1); return; }
         if (!validateStep(2)) { showStep(2); return; }
         if (!agreeCheck.checked) { shakeAlert('Please tick "I agree" to accept the booking agreement.'); return; }
 
+        isSubmittingBooking = true;
+        btnConfirm.disabled = true;
+
         const t = computeTotals();
         const ref = `OTS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
         const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
         const summary = summaryObj();
+        const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
+        const catInfo = (typeof getPackageCategoryForLayout === 'function' && l)
+          ? getPackageCategoryForLayout(l)
+          : null;
+        const w = computeTimeWindow();
+        const eventType = bEvent.value === 'Other : The Wildcard' ? `Other : ${bEventOther.value.trim()}` : bEvent.value;
+        const eventDate = window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value;
+
         try {
           const saved = JSON.parse(localStorage.getItem('ots_bookings') || '[]');
           saved.unshift({ ref, timestamp: nowStr, agreed: true, ...summary });
@@ -1189,11 +1231,33 @@
         document.getElementById('bookingConfirmedView').style.display = 'block';
         window.otsToast(`Booking confirmed! Reference: ${ref}`);
         window.scrollTo({ top: 140, behavior: 'smooth' });
+
+        sendBookingConfirmationEmail({
+          ref,
+          timestamp: nowStr,
+          eventType,
+          eventDate,
+          timeSlot: w ? w.display : '—',
+          extraHours: t.extra,
+          guests: bGuests.value.trim(),
+          venue: bVenue.value.trim(),
+          city: bCity.value.trim(),
+          packageName: selectedPkg,
+          categoryLabel: catInfo ? catInfo.label : (l ? l.category : '—'),
+          layoutLabel: l ? `${l.name} (${l.size})` : '—',
+          total: t.total,
+          advance: t.advance,
+          balance: t.balance,
+          name: bName.value.trim(),
+          phone: bPhone.value.trim(),
+          email: bEmail.value.trim(),
+          frameEventName: bNotes.value.trim(),
+        }).finally(() => { isSubmittingBooking = false; });
       });
 
       document.getElementById('btnNewBooking').addEventListener('click', () => {
         document.getElementById('wizardForm').reset();
-        selectedPkg = ''; basePrice = 0; maxUnlocked = 0; extraHours = 0;
+        selectedPkg = ''; basePrice = 0; maxUnlocked = 0; extraHours = 0; isSubmittingBooking = false;
         pkgCards.forEach((c) => c.classList.remove('is-selected'));
         otherWrap.classList.remove('is-show');
         populateLayoutOptions('');
@@ -1202,6 +1266,7 @@
         syncStepperUI();
         agreeCheck.checked = false;
         btnConfirm.disabled = true;
+        if (emailStatusEl) { emailStatusEl.className = 'confirm-email-status'; emailStatusEl.textContent = ''; }
         document.getElementById('bookingConfirmedView').style.display = 'none';
         document.getElementById('wizardForm').style.display = 'block';
         document.getElementById('wizBar').style.display = 'grid';
