@@ -25,7 +25,7 @@ const LAYOUT_CATEGORIES = [
     price: 15000,
     oldPrice: 16000,
     sizeLabel: '2×6″ Strips',
-    subtitle: 'Vintage Korean Strips • 1+1 concept (2 strips printed each time) • Choose from 3 fixed strip layouts',
+    subtitle: 'Vintage Korean Strips • 1+1 concept (2 strips printed each time) • 3 strip layouts • Custom design on the template available',
     count: 3,
   },
   {
