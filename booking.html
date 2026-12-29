@@ -194,6 +194,12 @@
                   <label for="bCity">City *</label>
                   <input type="text" id="bCity" autocomplete="off" placeholder="e.g. Mumbai" required />
                 </div>
+
+                <div class="form-group full">
+                  <label for="bVenueLink">Venue Location Link <small style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-muted);">(Optional · Google Maps URL)</small></label>
+                  <input type="url" id="bVenueLink" autocomplete="off" placeholder="e.g. https://maps.app.goo.gl/..." />
+                  <small class="field-feedback" id="bVenueLinkFeedback" aria-live="polite"></small>
+                </div>
               </div>
 
               <div class="backdrop-notice" style="margin-top:1.3rem;">
@@ -377,6 +383,8 @@
       const bGuests = document.getElementById('bGuests');
       const bVenue = document.getElementById('bVenue');
       const bCity = document.getElementById('bCity');
+      const bVenueLink = document.getElementById('bVenueLink');
+      const bVenueLinkFeedback = document.getElementById('bVenueLinkFeedback');
       const extraHrsBox = document.getElementById('extraHrsBox');
       const bExtraToggle = document.getElementById('bExtraToggle');
       const hrsMinus = document.getElementById('hrsMinus');
@@ -491,6 +499,30 @@
         checkEmailUI(isValidEmail(clean) || bEmail.classList.contains('is-invalid'));
       });
       bEmail.addEventListener('blur', () => checkEmailUI(true));
+
+      function isValidLocationUrl(val) {
+        const raw = String(val || '').trim();
+        if (!raw) return true;
+        try {
+          const u = new URL(raw);
+          return (u.protocol === 'https:' || u.protocol === 'http:') && /\./.test(u.hostname);
+        } catch (_) {
+          return false;
+        }
+      }
+      function checkVenueLinkUI(showError) {
+        const v = bVenueLink.value.trim();
+        if (!v) { setFeedback(bVenueLink, bVenueLinkFeedback, '', ''); return; }
+        if (isValidLocationUrl(v)) {
+          setFeedback(bVenueLink, bVenueLinkFeedback, 'ok', '✓ Valid location link');
+        } else if (showError) {
+          setFeedback(bVenueLink, bVenueLinkFeedback, 'error', 'Enter a valid link starting with https:// (e.g. Google Maps share link).');
+        } else {
+          setFeedback(bVenueLink, bVenueLinkFeedback, '', '');
+        }
+      }
+      bVenueLink.addEventListener('input', () => checkVenueLinkUI(bVenueLink.classList.contains('is-invalid') || isValidLocationUrl(bVenueLink.value)));
+      bVenueLink.addEventListener('blur', () => checkVenueLinkUI(true));
 
       /* Format HH:MM + addHours into readable 12-hr time window (handles midnight wrap!) */
       function format12h(totalMins) {
@@ -945,6 +977,10 @@
           if (!bGuests.value || Number(bGuests.value) < 1) return shakeAlert('Please enter your expected guest count (numbers only).', bGuests);
           if (!bVenue.value.trim()) return shakeAlert('Please enter your venue name.', bVenue);
           if (!bCity.value.trim()) return shakeAlert('Please enter your city name.', bCity);
+          if (!isValidLocationUrl(bVenueLink.value)) {
+            checkVenueLinkUI(true);
+            return shakeAlert('Please enter a valid location URL starting with https:// (or leave it blank).', bVenueLink);
+          }
           return true;
         }
         if (idx === 1) {
@@ -992,6 +1028,7 @@
           'Guest Count': `${bGuests.value} guests`,
           Venue: bVenue.value.trim(),
           City: bCity.value.trim(),
+          'Venue Location Link': bVenueLink.value.trim() || 'Not provided',
           Package: t.extra > 0
             ? `${selectedPkg} + ${t.extra} extra ${t.extra === 1 ? 'hr' : 'hrs'} (${money(t.total)})`
             : `${selectedPkg} (${money(t.total)})`,
@@ -1052,6 +1089,7 @@
               <div class="review-kv"><small>Total Session Window</small><strong>${escHtml(w ? w.display : '—')}</strong></div>
               <div class="review-kv"><small>Venue Name</small><strong>${escHtml(bVenue.value.trim())}</strong></div>
               <div class="review-kv"><small>City</small><strong>${escHtml(bCity.value.trim())}</strong></div>
+              <div class="review-kv is-full"><small>Venue Location Link</small><strong>${bVenueLink.value.trim() && isValidLocationUrl(bVenueLink.value) ? `<a href="${escHtml(bVenueLink.value.trim())}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;word-break:break-all;">${escHtml(bVenueLink.value.trim())} ↗</a>` : 'Not provided'}</strong></div>
             </div>
           </div>
 
@@ -1245,6 +1283,7 @@
           guests: bGuests.value.trim(),
           venue: bVenue.value.trim(),
           city: bCity.value.trim(),
+          venueLink: bVenueLink.value.trim(),
           packageName: selectedPkg,
           categoryLabel: catInfo ? catInfo.label : (l ? l.category : '—'),
           layoutLabel: l ? `${l.name} (${l.size})` : '—',
@@ -1269,6 +1308,9 @@
         syncStepperUI();
         agreeCheck.checked = false;
         btnConfirm.disabled = true;
+        setFeedback(bPhone, bPhoneFeedback, '', '');
+        setFeedback(bEmail, bEmailFeedback, '', '');
+        setFeedback(bVenueLink, bVenueLinkFeedback, '', '');
         if (emailStatusEl) { emailStatusEl.className = 'confirm-email-status'; emailStatusEl.textContent = ''; }
         document.getElementById('bookingConfirmedView').style.display = 'none';
         document.getElementById('wizardForm').style.display = 'block';
