@@ -1003,9 +1003,85 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   z-index: 0;
 }
+
+/* Distinct surface 1: Warm Toasted Champagne with vintage pinhole dot-grid */
+.section-champagne-dots {
+  background-color: #F2E4CC;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 6%, rgba(255, 250, 236, 0.72), transparent 66%),
+    radial-gradient(circle at 88% 82%, rgba(122, 22, 36, 0.09), transparent 44%),
+    radial-gradient(circle at 12% 20%, rgba(184, 141, 56, 0.16), transparent 42%),
+    radial-gradient(rgba(122, 22, 36, 0.11) 1.3px, transparent 1.3px),
+    radial-gradient(rgba(184, 141, 56, 0.18) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px, 28px 28px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 14px 14px;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(184, 141, 56, 0.38), inset 0 -1px 0 rgba(184, 141, 56, 0.38);
+}
+.section-champagne-dots::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(142, 104, 30, 0.36);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Distinct surface 2: Deep Plum-Wine with subtle art-deco sunburst & hairline pinstripe */
+.section-dark-wine {
+  background-color: #2C0710;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(232, 202, 122, 0.2), transparent 54%),
+    radial-gradient(circle at 14% 86%, rgba(122, 22, 36, 0.56), transparent 48%),
+    radial-gradient(circle at 86% 80%, rgba(122, 22, 36, 0.44), transparent 48%),
+    repeating-linear-gradient(90deg, rgba(232, 202, 122, 0.045) 0 1px, transparent 1px 36px);
+  color: var(--ink-dark);
+  box-shadow: inset 0 1px 0 rgba(232, 202, 122, 0.34), inset 0 -1px 0 rgba(232, 202, 122, 0.34);
+}
+.section-dark-wine::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(232, 202, 122, 0.28);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+.section-dark-wine .accent-italic,
+.section-dark-wine .accent-script { color: var(--metal-light); }
+.section-dark-wine .lead { color: var(--ink-dark-muted); }
+.section-dark-wine .lead em { color: var(--metal-light); }
+.section-dark-wine .section-charm { color: var(--metal-light); opacity: 0.32; }
+.section-dark-wine .bg-corner-bracket { border-color: rgba(232, 202, 122, 0.38); }
+.section-dark-wine .bg-iris-ghost.crimson { color: rgba(232, 202, 122, 0.16); }
+
+/* Distinct surface 3: Vintage Blush-Paper with fine horizontal bookbinder linen weave */
+.section-rose-linen {
+  background-color: #F7ECE8;
+  background-image:
+    radial-gradient(ellipse 70% 56% at 50% 0%, rgba(255, 250, 246, 0.88), transparent 68%),
+    radial-gradient(circle at 10% 82%, rgba(162, 68, 84, 0.09), transparent 44%),
+    radial-gradient(circle at 90% 18%, rgba(184, 141, 56, 0.14), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(122, 22, 36, 0.04) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(90deg, rgba(184, 141, 56, 0.035) 0 1px, transparent 1px 42px);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(162, 68, 84, 0.24), inset 0 -1px 0 rgba(184, 141, 56, 0.32);
+}
+.section-rose-linen::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(162, 68, 84, 0.22);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .section > .container { position: relative; z-index: 2; }
 @media (max-width: 640px) {
-  .section-ivory::before, .section-parchment::before, .section-dark::before {
+  .section-ivory::before, .section-parchment::before, .section-dark::before,
+  .section-champagne-dots::before, .section-dark-wine::before, .section-rose-linen::before {
     inset: 8px;
     border-radius: 10px;
   }
