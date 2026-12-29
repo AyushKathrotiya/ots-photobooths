@@ -479,13 +479,35 @@
 
     const calTitle = backdrop.querySelector('#otsCalTitle');
     const calDays = backdrop.querySelector('#otsCalDays');
+    const calLegend = document.createElement('div');
+    calLegend.className = 'ots-cal-legend';
+    calLegend.id = 'otsCalLegend';
+    calLegend.style.display = 'none';
+    calLegend.innerHTML = '<span class="ots-cal-legend-dot"></span> Already booked (unavailable)';
+    backdrop.querySelector('.ots-cal-body').appendChild(calLegend);
     const now = new Date();
     const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const lockedDates = new Set();
 
     let activeInput = null;
     let activeTrigger = null;
     let viewY = now.getFullYear();
     let viewM = now.getMonth();
+
+    window.otsSetLockedDates = function (dates) {
+      lockedDates.clear();
+      if (Array.isArray(dates)) {
+        dates.forEach((d) => {
+          const s = String(d || '').trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) lockedDates.add(s);
+        });
+      }
+      calLegend.style.display = lockedDates.size > 0 ? 'flex' : 'none';
+      if (backdrop.classList.contains('is-open')) renderCal();
+    };
+    window.otsIsDateLocked = function (iso) {
+      return lockedDates.has(String(iso || '').trim());
+    };
 
     function parseIso(val) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val || '');
@@ -534,12 +556,16 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = toIso(viewY, viewM, d);
         const isPast = iso < todayIso;
+        const isLocked = !isPast && lockedDates.has(iso);
         const cls = ['ots-cal-day'];
         if (iso === todayIso) cls.push('is-today');
-        if (iso === selIso && !isPast) cls.push('is-selected');
+        if (iso === selIso && !isPast && !isLocked) cls.push('is-selected');
         if (isPast) {
           cls.push('is-past');
           html += `<button type="button" class="${cls.join(' ')}" disabled aria-disabled="true" tabindex="-1">${d}</button>`;
+        } else if (isLocked) {
+          cls.push('is-locked');
+          html += `<button type="button" class="${cls.join(' ')}" disabled aria-disabled="true" tabindex="-1" title="Already booked — date unavailable">${d}</button>`;
         } else {
           html += `<button type="button" class="${cls.join(' ')}" data-iso="${iso}">${d}</button>`;
         }
@@ -550,6 +576,8 @@
         html += `<button type="button" class="ots-cal-day is-out" disabled aria-disabled="true" tabindex="-1">${d}</button>`;
       }
       calDays.innerHTML = html;
+      const todayBtn = backdrop.querySelector('#otsCalToday');
+      if (todayBtn) todayBtn.disabled = lockedDates.has(todayIso);
     }
     function openCal(input, trigger) {
       activeInput = input;
@@ -565,6 +593,10 @@
     function pickDate(iso) {
       if (!activeInput || !activeTrigger) return;
       if (iso && iso < todayIso) return;
+      if (iso && lockedDates.has(iso)) {
+        if (window.otsToast) window.otsToast('This date is already locked for another event.');
+        return;
+      }
       activeInput.value = iso;
       syncTrigger(activeInput, activeTrigger);
       activeInput.dispatchEvent(new Event('input', { bubbles: true }));
@@ -583,7 +615,7 @@
     backdrop.querySelector('#otsCalToday').addEventListener('click', () => pickDate(todayIso));
     calDays.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-iso]');
-      if (!btn || btn.disabled || btn.classList.contains('is-out') || btn.classList.contains('is-past')) return;
+      if (!btn || btn.disabled || btn.classList.contains('is-out') || btn.classList.contains('is-past') || btn.classList.contains('is-locked')) return;
       pickDate(btn.dataset.iso);
     });
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeCal(); });

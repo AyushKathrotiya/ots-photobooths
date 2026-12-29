@@ -2004,7 +2004,7 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: lining-nums tabular-nums;
   transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--ease-spring);
 }
-.ots-cal-day:not(.is-out):not(.is-past):not(:disabled):hover, .ots-cal-day:not(.is-out):not(.is-past):not(:disabled):active { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
+.ots-cal-day:not(.is-out):not(.is-past):not(.is-locked):not(:disabled):hover, .ots-cal-day:not(.is-out):not(.is-past):not(.is-locked):not(:disabled):active { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
 .ots-cal-day.is-out { opacity: 0.24; pointer-events: none; cursor: default; transform: none !important; background: transparent !important; }
 .ots-cal-day.is-today { border: 1.5px dashed var(--metal); color: var(--accent); font-weight: 800; }
 .ots-cal-day.is-selected {
@@ -2013,6 +2013,29 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 6px 14px -4px var(--accent-soft);
 }
 .ots-cal-day.is-past { opacity: 0.26; pointer-events: none; cursor: default; transform: none !important; background: transparent !important; }
+.ots-cal-day.is-locked {
+  background: rgba(122, 22, 36, 0.09);
+  color: rgba(122, 22, 36, 0.55);
+  border: 1px dashed rgba(122, 22, 36, 0.34);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+}
+.ots-cal-legend {
+  display: flex; align-items: center; justify-content: center; gap: 0.42rem;
+  margin-top: 0.65rem; padding-top: 0.5rem;
+  border-top: 1px dashed rgba(142, 104, 30, 0.22);
+  font-size: 0.7rem; font-weight: 700; color: var(--accent);
+}
+.ots-cal-legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(122, 22, 36, 0.14);
+  border: 1px dashed rgba(122, 22, 36, 0.55);
+  display: inline-block;
+}
+.ots-cal-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
 .ots-cal-nav:disabled { opacity: 0.3; pointer-events: none; cursor: default; transform: none !important; }
 
 .ots-cal-foot {
@@ -2652,6 +2675,50 @@ a { color: inherit; text-decoration: none; }
 .contact-actions { display: flex; gap: 0.35rem; flex-shrink: 0; }
 .mini-action-btn { padding: 0.4rem 0.72rem; border-radius: var(--pill); font-size: 0.68rem; font-weight: 700; background: rgba(255,255,255,0.1); color: var(--metal-light); border: 1px solid rgba(232,202,122,0.4); transition: transform 0.24s var(--ease-spring), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease; }
 .mini-action-btn:hover, .mini-action-btn:active { background: var(--metal-light); color: var(--dark-bg); transform: translateY(-2px) scale(1.06); box-shadow: 0 8px 16px -6px rgba(232,202,122,0.45); }
+.mini-action-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; }
+.mini-action-icon svg { width: 14px; height: 14px; display: block; }
+
+/* Starred Service Description */
+.starred-service-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.72rem;
+  margin: 0.9rem 0 1.45rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, rgba(250,240,215,0.78), rgba(255,253,249,0.92));
+  border: 1.5px solid rgba(184,141,56,0.48);
+  box-shadow: 0 10px 26px -18px rgba(41,7,13,0.28);
+  position: relative;
+}
+.starred-service-note .star-mark {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--metal-light);
+  border: 1.5px solid var(--metal-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+.starred-service-note p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+.starred-service-note em { font-family: var(--font-italic); font-style: italic; font-size: 1.08em; font-weight: 700; color: var(--accent); }
+.starred-service-note strong { color: var(--accent-deep); font-weight: 700; }
+.starred-service-note.is-centered { align-items: center; text-align: left; }
+@media (max-width: 560px) {
+  .starred-service-note { padding: 0.82rem 0.92rem; gap: 0.58rem; }
+  .starred-service-note p { font-size: 0.88rem; line-height: 1.55; }
+}
 
 .wa-composer-card { background: var(--cream-card); border-radius: var(--r-lg); padding: clamp(1.8rem, 3.2vw, 2.5rem); border: 2px solid var(--metal); box-shadow: var(--shadow-lift); }
 .wa-composer-card h2 { font-family: var(--font-serif); font-size: 1.65rem; color: var(--accent); margin-bottom: 0.35rem; }

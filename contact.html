@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229g" />
+  <link rel="stylesheet" href="styles.css?v=20261229l" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="contact">
@@ -117,7 +117,12 @@
               <span class="contact-icon-circle" id="icoMail"></span>
               <div><span class="contact-role">Email ID</span><a href="mailto:ots.photobooths@gmail.com?subject=Inquiry%20%E2%80%94%20OTS%20PhotoBooths" class="contact-value">ots.photobooths@gmail.com</a></div>
             </div>
-            <div class="contact-actions"><button type="button" class="mini-action-btn" data-copy="ots.photobooths@gmail.com">Copy</button></div>
+            <div class="contact-actions">
+              <a href="mailto:ots.photobooths@gmail.com?subject=Inquiry%20%E2%80%94%20OTS%20PhotoBooths" class="mini-action-btn mini-action-icon" title="Send email to ots.photobooths@gmail.com" aria-label="Send email to ots.photobooths@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </a>
+              <button type="button" class="mini-action-btn" data-copy="ots.photobooths@gmail.com">Copy</button>
+            </div>
           </div>
 
           <div class="contact-card-dark">
@@ -147,6 +152,7 @@
               <label for="waTopic">What would you like to inquire about?</label>
               <select id="waTopic">
                 <option value="booking">Booking a 4-Hour Photo Booth</option>
+                <option value="booking_query">Enquire about your booking query</option>
                 <option value="availability">Checking Date Availability</option>
                 <option value="packages">Packages &amp; Pricing Details</option>
                 <option value="layouts">15 Layout Options &amp; Custom Event Name</option>
@@ -183,7 +189,7 @@
 
   <div id="siteFooterSlot"></div>
 
-  <script src="shared.js?v=20261229c"></script>
+  <script src="shared.js?v=20261229d"></script>
   <script>
     (function () {
       if (window.OTS_ICONS) {
@@ -200,6 +206,7 @@
 
       const TEMPLATES = {
         booking: 'Looking to book a photo booth for my event in Mumbai. Could you drop your availability and package details?',
+        booking_query: 'I already have a booking / enquiry and wanted to ask about my booking query.',
         availability: 'Could you let me know if OTS PhotoBooths is available for my upcoming event date in Mumbai?',
         packages: 'Could you share your 4-hour package details and advance payment info?',
         layouts: 'Could you share more about your 15 layout options and how to add our event name?',

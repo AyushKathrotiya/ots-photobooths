@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229k" />
+  <link rel="stylesheet" href="styles.css?v=20261229l" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -160,6 +160,7 @@
                 <div class="form-group">
                   <label for="bDate">Event Date *</label>
                   <input type="date" id="bDate" autocomplete="off" required />
+                  <small class="field-hint" id="dateLockHint" style="display:none;color:var(--accent);font-weight:600;margin-top:0.35rem;"></small>
                 </div>
 
                 <div class="form-group full other-event-wrap" id="otherEventWrap">
@@ -234,15 +235,15 @@
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹16,000</span><span class="pkg-radio-price">₹15,000</span></div>
                 </button>
                 <button type="button" class="pkg-radio-card" data-pkg="Studio Grid – 3/4 Pose" data-price="17000" data-cats="3-pose,4-pose">
-                  <div><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · Custom Template Option · 4 Hours · 2 Attendants</span></div>
+                  <div><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹18,000</span><span class="pkg-radio-price">₹17,000</span></div>
                 </button>
                 <button type="button" class="pkg-radio-card" data-pkg="Twin Frame – 2 Pose" data-price="18000" data-cats="2-pose">
-                  <div><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · Custom Template Option · 4 Hours · 2 Attendants</span></div>
+                  <div><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹19,000</span><span class="pkg-radio-price">₹18,000</span></div>
                 </button>
                 <button type="button" class="pkg-radio-card" data-pkg="Spotlight Portrait – 1 Pose" data-price="20000" data-cats="1-pose">
-                  <div><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · Custom Template Option · 4 Hours · 2 Attendants</span></div>
+                  <div><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
                   <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹21,000</span><span class="pkg-radio-price">₹20,000</span></div>
                 </button>
               </div>
@@ -328,7 +329,7 @@
                 <ul>
                   <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹0</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹0</span>) is payable <strong>after event setup or after the event finishes</strong>.</li>
                   <li><strong>Booking Duration, Prints &amp; Excess Time:</strong> Standard coverage is <strong>4 continuous hours</strong> with <strong>unlimited prints during booked hours only</strong>. Any <strong>excess time above the booked time slot</strong> will attract an extra charge (<strong>₹2,500/hr</strong>).</li>
-                  <li><strong>Template Options:</strong> <strong>Categories 2, 3 &amp; 4</strong> include a <strong>custom template option</strong>. <strong>Category 1 (2×6″ Strips)</strong> has limited fixed options — clients choose from the 3 available strip layouts.</li>
+                  <li><strong>Template Options:</strong> <strong>Categories 2, 3 &amp; 4</strong> include a <strong>custom design on that template</strong>. <strong>Category 1 (2×6″ Strips)</strong> has limited fixed options — clients choose from the 3 available strip layouts.</li>
                   <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops — host agrees to arrange a backdrop/clean wall.</li>
                   <li><strong>What We Require:</strong> A <strong>table</strong> and a <strong>power connection</strong> nearby in a covered, dry spot.</li>
                   <li><strong>Cancellation &amp; Rescheduling:</strong> Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</li>
@@ -389,8 +390,8 @@
 
   <div id="siteFooterSlot"></div>
 
-  <script src="layouts-data.js?v=20261229a"></script>
-  <script src="shared.js?v=20261229c"></script>
+  <script src="layouts-data.js?v=20261229b"></script>
+  <script src="shared.js?v=20261229d"></script>
   <script>
     (function () {
       const bEvent = document.getElementById('bEvent');
@@ -1102,6 +1103,9 @@
           const _n = new Date();
           const _today = `${_n.getFullYear()}-${String(_n.getMonth() + 1).padStart(2, '0')}-${String(_n.getDate()).padStart(2, '0')}`;
           if (bDate.value < _today) return shakeAlert('Please choose today or a future date for your event.', bDate);
+          if (window.otsIsDateLocked && window.otsIsDateLocked(bDate.value)) {
+            return shakeAlert('That date is already locked for another event. Please pick another date or enquire on WhatsApp.', bDate);
+          }
           if (!bStartTime.value) return shakeAlert('Please choose your preferred start time.', bStartTime);
           if (!bGuests.value || Number(bGuests.value) < 1) return shakeAlert('Please enter your expected guest count (numbers only).', bGuests);
           if (!bVenue.value.trim()) return shakeAlert('Please enter your venue name.', bVenue);
@@ -1336,12 +1340,44 @@
       const BOOKING_EMAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPAjFl4S2HIFSo3h-fZ-pVS2S6zvXxZ_GB_ynT1JoHH4P-23ruisqykcKcDBff55Dc/exec';
       const emailStatusEl = document.getElementById('confirmEmailStatus');
       const confirmLeadEl = document.getElementById('confirmLeadText');
+      const dateLockHintEl = document.getElementById('dateLockHint');
       let isSubmittingBooking = false;
+
+      async function loadLockedDates() {
+        try {
+          const res = await fetch(`${BOOKING_EMAIL_ENDPOINT}?action=lockedDates`, {
+            method: 'GET',
+            redirect: 'follow',
+            cache: 'no-store',
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && Array.isArray(data.lockedDates)) {
+            if (window.otsSetLockedDates) window.otsSetLockedDates(data.lockedDates);
+            const count = data.lockedDates.length;
+            if (dateLockHintEl) {
+              if (count > 0) {
+                dateLockHintEl.textContent = `${count} upcoming date${count === 1 ? ' is' : 's are'} already booked and blocked on the calendar.`;
+                dateLockHintEl.style.display = 'block';
+              } else {
+                dateLockHintEl.style.display = 'none';
+              }
+            }
+            if (bDate.value && window.otsIsDateLocked && window.otsIsDateLocked(bDate.value)) {
+              bDate.value = '';
+              bDate.dispatchEvent(new Event('change', { bubbles: true }));
+              shakeAlert('The date you selected was just locked for another event — please choose another date.', bDate);
+            }
+          }
+        } catch (_) {
+          // Graceful fallback if offline or before Apps Script redeploy
+        }
+      }
+      loadLockedDates();
 
       async function sendBookingConfirmationEmail(payload) {
         if (!emailStatusEl) return;
         if (confirmLeadEl) {
-          confirmLeadEl.innerHTML = `Thank you! Your agreement is recorded — sending a confirmation mail to <strong>${escHtml(payload.email)}</strong>…`;
+          confirmLeadEl.innerHTML = `Thank you! Saving your booking &amp; sending a confirmation mail to <strong>${escHtml(payload.email)}</strong>…`;
         }
         emailStatusEl.className = 'confirm-email-status';
         emailStatusEl.textContent = `Sending confirmation email to ${payload.email}…`;
@@ -1353,6 +1389,16 @@
             redirect: 'follow',
           });
           const data = await res.json().catch(() => null);
+          if (data && data.code === 'DATE_LOCKED') {
+            document.getElementById('bookingConfirmedView').style.display = 'none';
+            document.getElementById('wizardForm').style.display = 'block';
+            document.getElementById('wizBar').style.display = 'flex';
+            btnConfirm.disabled = false;
+            showStep(0);
+            loadLockedDates();
+            shakeAlert(data.error || 'That date is already locked for another event. Please pick another date.', bDate);
+            return;
+          }
           if (res.ok && (!data || data.ok !== false)) {
             if (confirmLeadEl) {
               confirmLeadEl.innerHTML = `Thank you! A confirmation mail has been sent to <strong>${escHtml(payload.email)}</strong>.`;
@@ -1391,6 +1437,7 @@
           : null;
         const w = computeTimeWindow();
         const eventType = bEvent.value === 'Other : The Wildcard' ? `Other : ${bEventOther.value.trim()}` : bEvent.value;
+        const eventDateIso = bDate.value;
         const eventDate = window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value;
 
         try {
@@ -1415,6 +1462,7 @@
           timestamp: nowStr,
           eventType,
           eventDate,
+          eventDateIso,
           timeSlot: w ? w.display : '—',
           extraHours: t.extra,
           guests: bGuests.value.trim(),
