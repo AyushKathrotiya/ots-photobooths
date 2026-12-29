@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png?v=20261229f" />
-  <link rel="stylesheet" href="styles.css?v=20261229p" />
+  <link rel="stylesheet" href="styles.css?v=20261229q" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -325,17 +325,94 @@
               <div class="review-summary" id="reviewSummary"></div>
 
               <div class="agreement-box" aria-label="Booking Agreement">
-                <h3>OTS PhotoBooths — Booking Agreement</h3>
-                <ul>
-                  <li><strong>Advance Payment (25% Retainer):</strong> A <strong>25% advance payment</strong> (<span id="agrAdvance">₹0</span>) is required to lock your date officially. The remaining <strong>75% balance</strong> (<span id="agrBalance">₹0</span>) is payable <strong>after event setup or after the event finishes</strong>.</li>
-                  <li><strong>Booking Duration, Prints &amp; Excess Time:</strong> Standard coverage is <strong>4 continuous hours</strong> with <strong>unlimited prints during booked hours only</strong>. Any <strong>excess time above the booked time slot</strong> will attract an extra charge (<strong>₹2,500/hr</strong>).</li>
-                  <li><strong>Template Options:</strong> <strong>Categories 2, 3 &amp; 4</strong> include a <strong>custom design on that template</strong>. <strong>Category 1 (2×6″ Strips)</strong> has limited fixed options — clients choose from the 3 available strip layouts.</li>
-                  <li><strong>Physical Backdrop:</strong> OTS PhotoBooths does <strong>not</strong> provide physical backdrops — host agrees to arrange a backdrop/clean wall.</li>
-                  <li><strong>What We Require?</strong> A <strong>table</strong> and a <strong>power connection</strong> nearby in a covered, dry spot.</li>
-                  <li><strong>Cancellation &amp; Rescheduling:</strong> Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</li>
-                  <li><strong>Property &amp; Equipment Damage:</strong> If any damage is caused to any OTS PhotoBooths property or equipment (booth, camera, screen, lighting, printer, table setup, cables, or accessories) by <strong>you, your guests, or anyone from your side</strong>, the full repair or replacement cost will be <strong>payable by the host/client</strong>.</li>
-                  <li><strong>Equipment Care &amp; Privacy:</strong> Host agrees to provide a safe, dry setup area. Guest photos are never posted publicly without host consent.</li>
-                </ul>
+                <div class="agr-header">
+                  <div>
+                    <span class="agr-eyebrow">Please Review Before Sealing</span>
+                    <h3>OTS PhotoBooths — Booking Agreement</h3>
+                  </div>
+                  <span class="agr-badge">8 Key Terms</span>
+                </div>
+
+                <!-- Highlighted 2-Step Payment Split -->
+                <div class="agr-payment-strip">
+                  <div class="agr-pay-step is-now">
+                    <span class="agr-pay-tag">Step 1 · Advance Payment</span>
+                    <div class="agr-pay-row">
+                      <strong>25% Retainer</strong>
+                      <span class="agr-pay-amt" id="agrAdvance">₹0</span>
+                    </div>
+                    <small>Required to officially lock your event date on our calendar.</small>
+                  </div>
+                  <div class="agr-pay-arrow" aria-hidden="true">→</div>
+                  <div class="agr-pay-step">
+                    <span class="agr-pay-tag">Step 2 · Remaining Balance</span>
+                    <div class="agr-pay-row">
+                      <strong>75% Balance</strong>
+                      <span class="agr-pay-amt" id="agrBalance">₹0</span>
+                    </div>
+                    <small>Payable <strong>after event setup</strong> or <strong>after the event finishes</strong>.</small>
+                  </div>
+                </div>
+
+                <!-- Clean 2-Column Clause Grid -->
+                <div class="agr-grid">
+                  <div class="agr-card">
+                    <div class="agr-card-head">
+                      <span class="agr-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                      <strong>Duration, Prints &amp; Excess Time</strong>
+                    </div>
+                    <p>Standard coverage is <strong>4 continuous hours</strong> with <strong>unlimited prints during booked hours only</strong>. Any <strong>excess time above the booked time slot</strong> attracts an extra charge of <strong>₹2,500/hr</strong>.</p>
+                  </div>
+
+                  <div class="agr-card">
+                    <div class="agr-card-head">
+                      <span class="agr-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span>
+                      <strong>Template Options</strong>
+                    </div>
+                    <p><strong>Categories 2, 3 &amp; 4</strong> include a <strong>custom design on that template</strong>. <strong>Category 1 (2×6″ Strips)</strong> has limited fixed options — choose from 3 available strip layouts.</p>
+                  </div>
+
+                  <div class="agr-card">
+                    <div class="agr-card-head">
+                      <span class="agr-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4-4 3 3 5-5 4 4"/></svg></span>
+                      <strong>Physical Backdrop</strong>
+                    </div>
+                    <p>OTS PhotoBooths does <strong>not</strong> provide physical backdrops — the host agrees to arrange a backdrop or clean wall at the venue.</p>
+                  </div>
+
+                  <div class="agr-card">
+                    <div class="agr-card-head">
+                      <span class="agr-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+                      <strong>What We Require?</strong>
+                    </div>
+                    <p>A <strong>table</strong> and a <strong>power connection</strong> nearby in a covered, dry spot.</p>
+                  </div>
+
+                  <div class="agr-card">
+                    <div class="agr-card-head">
+                      <span class="agr-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+                      <strong>Cancellation &amp; Rescheduling</strong>
+                    </div>
+                    <p>Advance retainers are non-refundable once the date is blocked. One complimentary reschedule is allowed with at least <strong>14 days’ notice</strong>, subject to availability.</p>
+                  </div>
+
+                  <div class="agr-card">
+                    <div class="agr-card-head">
+                      <span class="agr-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+                      <strong>Equipment Care &amp; Privacy</strong>
+                    </div>
+                    <p>Host agrees to provide a safe, dry setup area. Guest photos are never posted publicly without host consent.</p>
+                  </div>
+
+                  <!-- Full-Width Highlighted Liability Notice -->
+                  <div class="agr-card is-liability">
+                    <div class="agr-card-head">
+                      <span class="agr-icon is-alert" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg></span>
+                      <strong>Property &amp; Equipment Damage</strong>
+                    </div>
+                    <p>If any damage is caused to any OTS PhotoBooths property or equipment (booth, camera, screen, lighting, printer, table setup, cables, or accessories) by <strong>you, your guests, or anyone from your side</strong>, the full repair or replacement cost will be <strong>payable by the host/client</strong>.</p>
+                  </div>
+                </div>
               </div>
 
               <label class="agree-check-row" for="bAgreeCheck">

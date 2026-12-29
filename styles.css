@@ -3400,12 +3400,210 @@ a { color: inherit; text-decoration: none; }
 }
 .wiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.6rem; padding-top: 1.15rem; border-top: 1.5px dashed rgba(142,104,30,0.35); }
 
-.agreement-box { background: var(--ivory); border: 1.5px solid var(--metal); border-radius: var(--r-md); padding: 1.3rem 1.45rem; margin-bottom: 1.1rem; }
-.agreement-box h3 { font-family: var(--font-serif); font-size: 1.08rem; color: var(--accent); margin-bottom: 0.6rem; }
-.agreement-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.86rem; color: var(--ink-muted); line-height: 1.55; }
-.agreement-box li { position: relative; padding-left: 1.15rem; }
-.agreement-box li::before { content: '✦'; position: absolute; left: 0; top: 0.08em; color: var(--metal); font-size: 0.76em; }
-.agreement-box strong { color: var(--ink); }
+/* ── Redesigned Booking Agreement (Clean & Structured) ── */
+.agreement-box {
+  background: var(--cream-card);
+  border: 1.5px solid rgba(184, 141, 56, 0.55);
+  border-radius: 18px;
+  padding: 0;
+  margin-bottom: 1.15rem;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(41, 7, 13, 0.22);
+}
+
+.agr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.05rem 1.35rem;
+  background: linear-gradient(135deg, #3A0B14 0%, #26060C 100%);
+  border-bottom: 2px solid var(--metal-light);
+}
+.agr-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--metal-light);
+  margin-bottom: 0.2rem;
+}
+.agreement-box .agr-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #FFF8EC;
+  margin: 0;
+  line-height: 1.22;
+}
+.agr-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.7rem;
+  border-radius: var(--pill);
+  background: rgba(232, 202, 122, 0.16);
+  border: 1px solid rgba(232, 202, 122, 0.52);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--metal-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 2-Step Payment Split Strip */
+.agr-payment-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 0.7rem;
+  padding: 1.1rem 1.2rem 0.95rem;
+  background: linear-gradient(180deg, #FCF5E6 0%, #FAF2E0 100%);
+  border-bottom: 1px dashed rgba(184, 141, 56, 0.48);
+}
+.agr-pay-step {
+  background: var(--cream-card);
+  border: 1.2px solid rgba(184, 141, 56, 0.42);
+  border-radius: 12px;
+  padding: 0.78rem 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.agr-pay-step.is-now {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.agr-pay-tag {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--metal-dark);
+}
+.agr-pay-step.is-now .agr-pay-tag { color: var(--accent); }
+.agr-pay-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.agr-pay-row strong {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.agr-pay-amt {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.agr-pay-step small {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.agr-pay-step small strong { color: var(--ink); }
+.agr-pay-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--metal-dark);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* Balanced 2-Column Clause Cards */
+.agr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.05rem 1.2rem 1.2rem;
+  background: var(--ivory);
+}
+.agr-card {
+  background: var(--cream-card);
+  border: 1px solid rgba(184, 141, 56, 0.3);
+  border-radius: 12px;
+  padding: 0.85rem 0.98rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.agr-card:hover {
+  border-color: rgba(184, 141, 56, 0.65);
+}
+.agr-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  margin-bottom: 0.36rem;
+}
+.agr-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold-tint);
+  border: 1px solid rgba(184, 141, 56, 0.45);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.agr-icon.is-alert {
+  background: rgba(122, 22, 36, 0.1);
+  border-color: rgba(122, 22, 36, 0.36);
+  color: var(--accent);
+  font-family: var(--font-sans);
+}
+.agr-card-head strong {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.agr-card p {
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  line-height: 1.54;
+  color: #4D3035;
+  margin: 0;
+}
+.agr-card p strong { color: var(--ink); font-weight: 700; }
+
+/* Full-Width Highlighted Liability Clause */
+.agr-card.is-liability {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #FFF7F5 0%, #FDF0EC 100%);
+  border: 1px solid rgba(122, 22, 36, 0.28);
+  border-left: 3.5px solid var(--accent);
+}
+
+@media (max-width: 680px) {
+  .agr-header { padding: 0.95rem 1.05rem; flex-wrap: wrap; }
+  .agreement-box .agr-header h3 { font-size: 1.02rem; }
+  .agr-payment-strip {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.95rem 0.95rem 0.85rem;
+  }
+  .agr-pay-arrow { transform: rotate(90deg); font-size: 0.9rem; line-height: 1; padding: 0.1rem 0; }
+  .agr-grid {
+    grid-template-columns: 1fr;
+    gap: 0.62rem;
+    padding: 0.9rem 0.95rem 1rem;
+  }
+  .agr-card { padding: 0.8rem 0.9rem; }
+}
 
 .agree-check-row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.95rem 1.1rem; border-radius: 12px; background: var(--gold-tint); border: 1.5px dashed var(--metal); margin-bottom: 1.35rem; cursor: pointer; }
 .agree-check-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
