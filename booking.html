@@ -358,7 +358,6 @@
             <div class="confirm-seal" aria-hidden="true">✓</div>
             <h2 class="display-heading" style="font-size:2rem;color:var(--accent);">Booking <span class="accent-script">confirmed!</span></h2>
             <p id="confirmLeadText" style="font-size:0.95rem;color:var(--ink-muted);margin-top:0.35rem;">Thank you! A confirmation mail is being sent to your email address.</p>
-            <div class="confirm-ref" id="confirmRefId">BOOKING REF: OTS-2026-0000</div>
             <div class="confirm-email-status" id="confirmEmailStatus" aria-live="polite"></div>
 
             <div class="review-summary" id="confirmSummary" style="text-align:left;"></div>
@@ -1368,7 +1367,7 @@
             confirmLeadEl.textContent = 'Thank you! Your agreement has been recorded on the website.';
           }
           emailStatusEl.className = 'confirm-email-status is-error';
-          emailStatusEl.textContent = 'Couldn’t send confirmation email right now — please save your Booking Ref or message us on WhatsApp.';
+          emailStatusEl.textContent = 'Couldn’t send confirmation email right now — please message us on WhatsApp.';
         }
       }
 
@@ -1383,7 +1382,6 @@
         btnConfirm.disabled = true;
 
         const t = computeTotals();
-        const ref = `OTS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
         const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
         const summary = summaryObj();
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
@@ -1396,11 +1394,10 @@
 
         try {
           const saved = JSON.parse(localStorage.getItem('ots_bookings') || '[]');
-          saved.unshift({ ref, timestamp: nowStr, agreed: true, ...summary });
+          saved.unshift({ timestamp: nowStr, agreed: true, ...summary });
           localStorage.setItem('ots_bookings', JSON.stringify(saved));
         } catch (_) {}
 
-        document.getElementById('confirmRefId').textContent = `BOOKING REF: ${ref}`;
         document.getElementById('confirmAdvAmt').textContent = money(t.advance);
         document.getElementById('confirmBalAmt').textContent = money(t.balance);
         document.getElementById('confirmTimestamp').textContent = nowStr;
@@ -1409,11 +1406,10 @@
         document.getElementById('wizardForm').style.display = 'none';
         document.getElementById('wizBar').style.display = 'none';
         document.getElementById('bookingConfirmedView').style.display = 'block';
-        window.otsToast(`Booking confirmed! Reference: ${ref}`);
+        window.otsToast('Booking confirmed!');
         window.scrollTo({ top: 140, behavior: 'smooth' });
 
         sendBookingConfirmationEmail({
-          ref,
           timestamp: nowStr,
           eventType,
           eventDate,
