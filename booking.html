@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261229g" />
+  <link rel="stylesheet" href="styles.css?v=20261229i" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -126,21 +126,35 @@
 
               <div class="form-grid">
                 <div class="form-group">
-                  <label for="bEvent">Event Type *</label>
-                  <select id="bEvent" autocomplete="off" required>
-                    <option value="">— Select your event —</option>
-                    <option value="Wedding : The Big Day">Wedding : The Big Day</option>
-                    <option value="Reception : The Grand Evening">Reception : The Grand Evening</option>
-                    <option value="Haldi : Haldi Madness">Haldi : Haldi Madness</option>
-                    <option value="Sangeet Night : Let’s Nacho">Sangeet Night : Let’s Nacho</option>
-                    <option value="Cocktail & Cheers">Cocktail &amp; Cheers</option>
-                    <option value="Birthday Bash">Birthday Bash</option>
-                    <option value="Anniversary : Love Rewind">Anniversary : Love Rewind</option>
-                    <option value="Corporate Gala">Corporate Gala</option>
-                    <option value="House Party : Unfiltered Nights">House Party : Unfiltered Nights</option>
-                    <option value="College Fests">College Fests</option>
-                    <option value="Other : The Wildcard">Other : The Wildcard</option>
-                  </select>
+                  <label for="bEventTrigger">Event Type *</label>
+                  <div class="ots-date-wrap">
+                    <select id="bEvent" autocomplete="off" class="ots-native-date-hidden" tabindex="-1" aria-hidden="true" required>
+                      <option value="">— Select your event —</option>
+                      <optgroup label="Weddings &amp; Pre-Weddings">
+                        <option value="Wedding : The Big Day">Wedding : The Big Day</option>
+                        <option value="Reception : The Grand Evening">Reception : The Grand Evening</option>
+                        <option value="Haldi : Haldi Madness">Haldi : Haldi Madness</option>
+                        <option value="Sangeet Night : Let’s Nacho">Sangeet Night : Let’s Nacho</option>
+                      </optgroup>
+                      <optgroup label="Private Parties &amp; Milestones">
+                        <option value="Cocktail & Cheers">Cocktail &amp; Cheers</option>
+                        <option value="Birthday Bash">Birthday Bash</option>
+                        <option value="Anniversary : Love Rewind">Anniversary : Love Rewind</option>
+                        <option value="House Party : Unfiltered Nights">House Party : Unfiltered Nights</option>
+                      </optgroup>
+                      <optgroup label="Campus &amp; Corporate">
+                        <option value="Corporate Gala">Corporate Gala</option>
+                        <option value="College Fests">College Fests</option>
+                      </optgroup>
+                      <optgroup label="Something Unique">
+                        <option value="Other : The Wildcard">Other : The Wildcard</option>
+                      </optgroup>
+                    </select>
+                    <button type="button" id="bEventTrigger" class="ots-date-trigger is-placeholder" aria-haspopup="dialog" aria-expanded="false">
+                      <span class="ots-date-label" id="bEventTriggerLabel">Select your event</span>
+                      <span class="ots-lt-chev" aria-hidden="true">▾</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div class="form-group">
@@ -405,11 +419,119 @@
 
       let extraHours = 0;
 
+      const bEventTrigger = document.getElementById('bEventTrigger');
+      const bEventTriggerLabel = document.getElementById('bEventTriggerLabel');
+
+      const EVENT_GROUPS = [
+        {
+          title: 'Weddings & Pre-Weddings',
+          items: [
+            { value: 'Wedding : The Big Day', icon: '💍', name: 'Wedding', sub: 'The Big Day' },
+            { value: 'Reception : The Grand Evening', icon: '✨', name: 'Reception', sub: 'The Grand Evening' },
+            { value: 'Haldi : Haldi Madness', icon: '🌼', name: 'Haldi', sub: 'Haldi Madness' },
+            { value: 'Sangeet Night : Let’s Nacho', icon: '🪩', name: 'Sangeet Night', sub: 'Let’s Nacho' },
+          ],
+        },
+        {
+          title: 'Private Parties & Milestones',
+          items: [
+            { value: 'Cocktail & Cheers', icon: '🍸', name: 'Cocktail & Cheers', sub: 'Toasts & late-night vibes' },
+            { value: 'Birthday Bash', icon: '🎂', name: 'Birthday Bash', sub: 'Milestones & cake-cutting' },
+            { value: 'Anniversary : Love Rewind', icon: '💌', name: 'Anniversary', sub: 'Love Rewind' },
+            { value: 'House Party : Unfiltered Nights', icon: '🌙', name: 'House Party', sub: 'Unfiltered Nights' },
+          ],
+        },
+        {
+          title: 'Campus & Corporate',
+          items: [
+            { value: 'Corporate Gala', icon: '🥂', name: 'Corporate Gala', sub: 'Brand nights & team events' },
+            { value: 'College Fests', icon: '🎓', name: 'College Fests', sub: 'Cultural fests & farewells' },
+          ],
+        },
+        {
+          title: 'Something Unique',
+          items: [
+            { value: 'Other : The Wildcard', icon: '🎀', name: 'Other', sub: 'The Wildcard — tell us your vibe!', wildcard: true },
+          ],
+        },
+      ];
+      const ALL_EVENTS = EVENT_GROUPS.flatMap((g) => g.items);
+
+      function syncEventTrigger() {
+        const match = ALL_EVENTS.find((it) => it.value === bEvent.value);
+        if (match) {
+          bEventTriggerLabel.textContent = `${match.icon}  ${match.value}`;
+          bEventTrigger.classList.remove('is-placeholder');
+        } else {
+          bEventTriggerLabel.textContent = 'Select your event';
+          bEventTrigger.classList.add('is-placeholder');
+        }
+      }
+
+      const evBackdrop = document.createElement('div');
+      evBackdrop.className = 'ots-lp-backdrop';
+      evBackdrop.id = 'otsEvBackdrop';
+      evBackdrop.setAttribute('role', 'dialog');
+      evBackdrop.setAttribute('aria-modal', 'true');
+      evBackdrop.setAttribute('aria-label', 'Choose your event type');
+      evBackdrop.innerHTML = `
+        <div class="ots-lp-sheet ots-ev-sheet">
+          <div class="ots-lp-head">
+            <div>
+              <span class="ots-lp-eyebrow">Select Your Occasion</span>
+              <h3>What Are We Celebrating?</h3>
+            </div>
+            <button type="button" class="ots-lp-close" id="otsEvClose" aria-label="Close event picker"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:block;" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+          </div>
+          <div class="ots-ev-body" id="otsEvBody"></div>
+        </div>`;
+      document.body.appendChild(evBackdrop);
+      const evBody = evBackdrop.querySelector('#otsEvBody');
+
+      function renderEventPicker() {
+        evBody.innerHTML = EVENT_GROUPS.map((g, gi) => {
+          const cards = g.items.map((it) => {
+            const isSel = bEvent.value === it.value;
+            return `<button type="button" class="ots-ev-card${it.wildcard ? ' is-wildcard' : ''}${isSel ? ' is-selected' : ''}" data-ev-val="${it.value.replace(/"/g, '&quot;')}">
+              <span class="ots-ev-ico" aria-hidden="true">${it.icon}</span>
+              <span class="ots-ev-text"><strong>${it.name}</strong><small>${it.sub}</small></span>
+              <span class="ots-ev-check" aria-hidden="true">✓</span>
+            </button>`;
+          }).join('');
+          return `${gi > 0 ? '<hr class="cat-all-divider" aria-hidden="true" />' : ''}<div class="ots-ev-group"><div class="ots-ev-group-head"><span>${g.title}</span><small>${g.items.length} ${g.items.length === 1 ? 'Option' : 'Options'}</small></div><div class="ots-ev-grid">${cards}</div></div>`;
+        }).join('');
+      }
+      function openEventPicker() {
+        renderEventPicker();
+        evBackdrop.classList.add('is-open');
+        bEventTrigger.setAttribute('aria-expanded', 'true');
+        bEventTrigger.classList.add('is-open');
+      }
+      function closeEventPicker() {
+        evBackdrop.classList.remove('is-open');
+        bEventTrigger.setAttribute('aria-expanded', 'false');
+        bEventTrigger.classList.remove('is-open');
+      }
+
+      if (bEventTrigger) bEventTrigger.addEventListener('click', openEventPicker);
+      evBackdrop.querySelector('#otsEvClose').addEventListener('click', closeEventPicker);
+      evBackdrop.addEventListener('click', (e) => { if (e.target === evBackdrop) closeEventPicker(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && evBackdrop.classList.contains('is-open')) closeEventPicker(); });
+      evBody.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-ev-val]');
+        if (!card) return;
+        bEvent.value = card.dataset.evVal;
+        bEvent.dispatchEvent(new Event('change', { bubbles: true }));
+        closeEventPicker();
+      });
+
       bEvent.addEventListener('change', () => {
+        syncEventTrigger();
         const isOther = bEvent.value === 'Other : The Wildcard';
         otherWrap.classList.toggle('is-show', isOther);
-        if (isOther) bEventOther.focus();
+        if (isOther) setTimeout(() => bEventOther.focus(), 60);
       });
+      syncEventTrigger();
 
       function numsOnly(el) { el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, ''); }); }
       numsOnly(bGuests);
@@ -956,7 +1078,10 @@
         wizCard.classList.remove('shake');
         void wizCard.offsetWidth;
         wizCard.classList.add('shake');
-        if (focusEl === bDate && window.otsFocusDateTrigger) {
+        if (focusEl === bEvent && bEventTrigger) {
+          bEventTrigger.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          bEventTrigger.focus({ preventScroll: true });
+        } else if (focusEl === bDate && window.otsFocusDateTrigger) {
           window.otsFocusDateTrigger(bDate);
         } else if (focusEl === bStartTime && window.otsFocusTimeTrigger) {
           window.otsFocusTimeTrigger(bStartTime);
@@ -1307,6 +1432,7 @@
         updateMatchBanner('');
         renderMiniPreview();
         syncStepperUI();
+        syncEventTrigger();
         agreeCheck.checked = false;
         btnConfirm.disabled = true;
         setFeedback(bPhone, bPhoneFeedback, '', '');

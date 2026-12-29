@@ -2230,6 +2230,77 @@ a { color: inherit; text-decoration: none; }
   overscroll-behavior: contain;
 }
 .ots-lp-backdrop.is-open { display: flex; animation: fadeInQuick 0.18s ease; }
+
+/* Segregated Event Type Picker Modal */
+.ots-ev-sheet { width: min(100%, 660px); max-height: min(90vh, 740px); }
+.ots-ev-body {
+  display: flex; flex-direction: column; gap: 0.68rem;
+  padding: 0.85rem 1.05rem 1rem;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--cream-card);
+  flex: 1 1 auto; min-height: 0;
+}
+.ots-ev-group { display: flex; flex-direction: column; gap: 0.44rem; }
+.ots-ev-group-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+}
+.ots-ev-group-head span {
+  font-family: var(--font-serif); font-size: 0.92rem; font-weight: 700; color: var(--accent);
+}
+.ots-ev-group-head small {
+  font-size: 0.63rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--metal-dark);
+}
+.ots-ev-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem;
+}
+.ots-ev-card {
+  position: relative; display: flex; align-items: center; gap: 0.66rem;
+  width: 100%; padding: 0.54rem 0.78rem; border-radius: 12px; text-align: left;
+  background: var(--ivory); border: 1.5px solid rgba(142,104,30,0.3);
+  color: var(--ink); cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.ots-ev-card:hover {
+  border-color: var(--accent); background: #fffdf8;
+  transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(41,7,13,0.35);
+}
+.ots-ev-card.is-selected {
+  border-color: var(--accent); background: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(122,22,36,0.12);
+}
+.ots-ev-card.is-wildcard {
+  grid-column: 1 / -1; border-style: dashed; border-color: rgba(142,104,30,0.58);
+  background: var(--gold-tint);
+}
+.ots-ev-card.is-wildcard.is-selected {
+  border-style: solid; border-color: var(--accent); background: var(--accent-soft);
+}
+.ots-ev-ico {
+  width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cream-card); border: 1px solid rgba(142,104,30,0.34);
+  font-size: 1rem; line-height: 1;
+}
+.ots-ev-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ots-ev-text strong {
+  font-family: var(--font-serif); font-size: 0.96rem; font-weight: 700; color: var(--ink); line-height: 1.2;
+}
+.ots-ev-card.is-selected .ots-ev-text strong { color: var(--accent); }
+.ots-ev-text small {
+  font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); margin-top: 0.12rem; line-height: 1.25;
+}
+.ots-ev-check {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 800; color: var(--ivory);
+  background: var(--accent); opacity: 0; transform: scale(0.7);
+  transition: opacity 0.18s ease, transform 0.2s var(--ease-spring);
+}
+.ots-ev-card.is-selected .ots-ev-check { opacity: 1; transform: scale(1); }
+@media (max-width: 520px) {
+  .ots-ev-body { padding: 0.9rem 0.9rem 1.1rem; gap: 0.85rem; }
+  .ots-ev-grid { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}
 .ots-lp-sheet {
   width: min(100%, 840px); max-height: min(86vh, 720px);
   display: flex; flex-direction: column;
