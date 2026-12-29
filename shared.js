@@ -165,6 +165,7 @@
               <div class="footer-logo-badge"><img src="assets/ots-logo-final.png" alt="OTS PhotoBooths" /></div>
               <div>
                 <strong>OTS PhotoBooths</strong>
+                <div style="font-size:0.65rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--metal-light);margin:0.12rem 0 0.3rem;">On The Spot</div>
                 <div class="footer-slogan"><span class="sw-paper">Paper</span> <span class="sw-holds">holds</span> what phones <span class="sw-forget">forget.</span></div>
                 <p style="font-size:0.78rem;color:var(--metal-light);margin-top:0.55rem;">📍 Mumbai, Maharashtra</p>
               </div>
