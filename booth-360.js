@@ -1030,34 +1030,57 @@
       fTimers.push(setTimeout(() => setScr('idle'), 4200));
     });
 
-    // Visibility-aware loop so offscreen widgets stay ultra-lightweight!
+    // True pause/resume loop — stops rAF wakeups completely when offscreen or tab is hidden!
     let isVisible = true;
+    let rafId = 0;
+    let lastTs = performance.now();
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function startLoop() {
+      if (rafId || !isVisible || document.hidden) return;
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function loop(ts) {
+      rafId = 0;
+      if (!isVisible || document.hidden) return;
+      const dt = Math.max(0, Math.min(0.05, (ts - lastTs) / 1000));
+      lastTs = ts;
+      if (autoSpin && !dragging) tTheta += dt * AUTO_SPIN_SPEED;
+      const damp = 1 - Math.exp(-8.5 * dt);
+      theta += (tTheta - theta) * damp;
+      phi += (tPhi - phi) * damp;
+      radius += (tRadius - radius) * damp;
+      doorAngle += (doorTarget - doorAngle) * (1 - Math.exp(-6.5 * dt));
+      evening += (eveningTarget - evening) * (1 - Math.exp(-5.0 * dt));
+      lensFlash = Math.max(0, lensFlash - dt * 3.8);
+      render();
+      rafId = requestAnimationFrame(loop);
+    }
+
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         isVisible = entries[0].isIntersecting;
-        if (isVisible) lastTs = performance.now();
-      }, { threshold: 0.05 });
+        if (isVisible) startLoop();
+        else stopLoop();
+      }, { threshold: 0.04 });
       io.observe(host);
     }
 
-    let lastTs = performance.now();
-    function loop(ts) {
-      if (isVisible) {
-        const dt = Math.max(0, Math.min(0.05, (ts - lastTs) / 1000));
-        lastTs = ts;
-        if (autoSpin && !dragging) tTheta += dt * AUTO_SPIN_SPEED;
-        const damp = 1 - Math.exp(-8.5 * dt);
-        theta += (tTheta - theta) * damp;
-        phi += (tPhi - phi) * damp;
-        radius += (tRadius - radius) * damp;
-        doorAngle += (doorTarget - doorAngle) * (1 - Math.exp(-6.5 * dt));
-        evening += (eveningTarget - evening) * (1 - Math.exp(-5.0 * dt));
-        lensFlash = Math.max(0, lensFlash - dt * 3.8);
-        render();
-      }
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
+
+    render();
+    startLoop();
   }
 
   document.querySelectorAll('[data-booth-360]').forEach(mountBooth360);
