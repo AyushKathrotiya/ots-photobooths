@@ -2410,6 +2410,11 @@ a { color: inherit; text-decoration: none; }
 }
 .layouts-grouped { display: flex; flex-direction: column; gap: 2.2rem; }
 .layouts-grid.count-4-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.layouts-grid.count-4-row .layout-preview-stage { padding: 1.15rem 0.65rem; min-height: 248px; }
+.layouts-grid.count-4-row .layout-preview-stage .print-frame { transform: scale(0.78); }
+@media (hover: hover) {
+  .layouts-grid.count-4-row .layout-card:hover .print-frame { transform: scale(0.83); }
+}
 
 .cat-all-divider {
   border: 0;
@@ -2452,8 +2457,21 @@ a { color: inherit; text-decoration: none; }
 .pkg-layout-gallery.cols-2 { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
 .pkg-layout-gallery.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-@media (max-width: 980px) {
+@media (max-width: 1200px) {
   .layouts-grid.count-4-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layouts-grid.count-4-row .layout-preview-stage .print-frame { transform: scale(1); }
+}
+@media (max-width: 1200px) and (hover: hover) {
+  .layouts-grid.count-4-row .layout-card:hover .print-frame { transform: scale(1.055); }
+}
+@media (max-width: 1120px) {
+  .layouts-grid.count-3 .layout-preview-stage .print-frame { transform: scale(0.84); }
+}
+@media (max-width: 1120px) and (hover: hover) {
+  .layouts-grid.count-3 .layout-card:hover .print-frame { transform: scale(0.89); }
+}
+@media (max-width: 980px) {
+  .layouts-grid.count-3 .layout-preview-stage .print-frame { transform: scale(0.92); }
 }
 @media (max-width: 720px) {
   .pkg-layout-subrow.cols-4,
