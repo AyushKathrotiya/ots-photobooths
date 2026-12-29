@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261226f" />
+  <link rel="stylesheet" href="styles.css?v=20261229b" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -672,12 +672,29 @@
           return;
         }
 
-        const list = lpActiveCat === 'all'
-          ? [...OTS_LAYOUTS].sort((a, b) => getPackageCategoryForLayout(a).num - getPackageCategoryForLayout(b).num)
-          : OTS_LAYOUTS.filter((l) => {
-              const found = cats.find((c) => c.id === lpActiveCat);
-              return found && found.categories.includes(l.category);
-            });
+        if (lpActiveCat === 'all') {
+          lpGrid.className = 'ots-lp-grouped';
+          lpGrid.innerHTML = cats.map((c, idx) => {
+            const items = OTS_LAYOUTS.filter((l) => c.categories.includes(l.category));
+            const head = `<div class="cat-all-head"><span>${c.label}</span><small>₹${c.price.toLocaleString('en-IN')} · ${items.length} ${items.length === 1 ? 'Option' : 'Options'}</small></div>`;
+            let body = '';
+            if (c.id === 'grid-34') {
+              const l3 = items.filter((l) => l.category === '3-pose');
+              const l4 = items.filter((l) => l.category === '4-pose');
+              body = `<div class="ots-lp-subrow cols-4">${l3.map(buildLpCardHTML).join('')}</div><div class="ots-lp-subrow cols-3">${l4.map(buildLpCardHTML).join('')}</div>`;
+            } else {
+              const colCls = items.length === 2 ? 'cols-2' : 'cols-3';
+              body = `<div class="ots-lp-subrow ${colCls}">${items.map(buildLpCardHTML).join('')}</div>`;
+            }
+            return `${idx > 0 ? '<hr class="cat-all-divider" aria-hidden="true" />' : ''}<div class="grid-sub-group">${head}${body}</div>`;
+          }).join('');
+          return;
+        }
+
+        const list = OTS_LAYOUTS.filter((l) => {
+          const found = cats.find((c) => c.id === lpActiveCat);
+          return found && found.categories.includes(l.category);
+        });
 
         lpGrid.className = 'ots-lp-grid' + (list.length === 2 ? ' cols-2' : list.length === 3 ? ' cols-3' : '');
         lpGrid.innerHTML = list.map(buildLpCardHTML).join('');

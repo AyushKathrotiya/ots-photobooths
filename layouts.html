@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/ots-logo-final.png" />
-  <link rel="stylesheet" href="styles.css?v=20261226c" />
+  <link rel="stylesheet" href="styles.css?v=20261229b" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="layouts">
@@ -263,12 +263,11 @@
         }
 
         const buildCardHTML = (l) => {
-          const pkgCat = getPackageCategoryForLayout(l);
-          const tagText = currentCat === 'all' ? `Category ${pkgCat.num} · ${l.size}` : l.size;
+          const tagText = l.size;
           return `
           <article class="layout-card fancy-box" data-id="${l.id}" tabindex="0">
             <div class="layout-card-head">
-              <div><span class="layout-code">${currentCat === 'all' ? pkgCat.pkgName + ' · ' : ''}Layout ${l.code}</span><h3 class="layout-card-title">${l.name}</h3></div>
+              <div><span class="layout-code">Layout ${l.code}</span><h3 class="layout-card-title">${l.name}</h3></div>
               <span class="layout-size-tag">${tagText}</span>
             </div>
             <div class="layout-preview-stage">
@@ -283,7 +282,24 @@
         };
 
         const list = getFilteredList(cat);
-        if (currentCat === 'grid-34' && gridSubFilter === 'all') {
+        if (currentCat === 'all') {
+          const orderedCats = LAYOUT_CATEGORIES.filter((c) => c.id !== 'all');
+          grid.className = 'layouts-grouped';
+          grid.innerHTML = orderedCats.map((c, idx) => {
+            const items = list.filter((l) => c.categories.includes(l.category));
+            const head = `<div class="cat-all-head"><span>${c.label}</span><small>₹${c.price.toLocaleString('en-IN')} · ${items.length} ${items.length === 1 ? 'Option' : 'Options'}</small></div>`;
+            let body = '';
+            if (c.id === 'grid-34') {
+              const l3 = items.filter((l) => l.category === '3-pose');
+              const l4 = items.filter((l) => l.category === '4-pose');
+              body = `<div class="layouts-grid count-4-row">${l3.map(buildCardHTML).join('')}</div><div class="layouts-grid count-3">${l4.map(buildCardHTML).join('')}</div>`;
+            } else {
+              const cntCls = items.length === 2 ? ' count-2' : items.length === 3 ? ' count-3' : '';
+              body = `<div class="layouts-grid${cntCls}">${items.map(buildCardHTML).join('')}</div>`;
+            }
+            return `${idx > 0 ? '<hr class="cat-all-divider is-page" aria-hidden="true" />' : ''}<div class="grid-sub-group">${head}${body}</div>`;
+          }).join('');
+        } else if (currentCat === 'grid-34' && gridSubFilter === 'all') {
           const list3 = list.filter((l) => l.category === '3-pose');
           const list4 = list.filter((l) => l.category === '4-pose');
           grid.className = 'layouts-grouped';
