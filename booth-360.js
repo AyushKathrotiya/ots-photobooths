@@ -17,27 +17,29 @@
           <div class="b360-flash-veil" aria-hidden="true"></div>
           <div class="b360-top-bar">
             <span class="b360-live-badge"><i class="b360-dot"></i> Live 360°</span>
+            ${isCompact ? '' : `
             <div class="b360-zoom-group">
               <button type="button" class="b360-ico-btn" data-act="zout" title="Zoom out" aria-label="Zoom out">−</button>
               <button type="button" class="b360-ico-btn" data-act="zin" title="Zoom in" aria-label="Zoom in">+</button>
               <button type="button" class="b360-ico-btn" data-act="reset" title="Reset view" aria-label="Reset view">↺</button>
-            </div>
+            </div>`}
           </div>
-          <div class="b360-angle-pill" data-role="angle">31° · 3/4 View</div>
-          <div class="b360-hint" data-role="hint">↔ Drag to rotate 360° · Pinch/scroll to zoom</div>
+          ${isCompact ? '' : '<div class="b360-angle-pill" data-role="angle">31° · 3/4 View</div>'}
+          <div class="b360-hint" data-role="hint">${isCompact ? '↔ Drag to rotate 360°' : '↔ Drag to rotate 360° · Pinch/scroll to zoom'}</div>
         </div>
+        ${isCompact ? '' : `
         <div class="b360-dock" role="toolbar" aria-label="Booth 360 controls">
           <button type="button" class="b360-pill is-active" data-view="hero">3/4 View</button>
           <button type="button" class="b360-pill" data-view="front">Front</button>
           <button type="button" class="b360-pill" data-view="back">Back · Neon</button>
           <button type="button" class="b360-pill" data-view="side">Side</button>
-          ${isCompact ? '' : '<button type="button" class="b360-pill" data-view="top">Top</button>'}
+          <button type="button" class="b360-pill" data-view="top">Top</button>
           <span class="b360-sep" aria-hidden="true"></span>
           <button type="button" class="b360-pill is-active" data-act="spin">⟳ Auto-Spin</button>
           <button type="button" class="b360-pill" data-act="door">Open Door</button>
           <button type="button" class="b360-pill" data-act="mood">Evening Neon</button>
           <button type="button" class="b360-pill" data-act="flash">Test Shutter</button>
-        </div>
+        </div>`}
       </div>
     `;
 
@@ -919,20 +921,24 @@
 
       drawBase(); drawCab();
 
-      const deg = Math.round(((theta * 180 / Math.PI) % 360 + 360) % 360);
-      let lbl = '3/4 View';
-      if (deg < 22 || deg > 338) lbl = 'Front';
-      else if (deg > 158 && deg < 202) lbl = 'Back · Neon';
-      else if (deg > 68 && deg < 112) lbl = 'Right Side';
-      else if (deg > 248 && deg < 292) lbl = 'Left Side';
-      angleEl.textContent = `${deg}° · ${lbl}`;
+      if (angleEl) {
+        const deg = Math.round(((theta * 180 / Math.PI) % 360 + 360) % 360);
+        let lbl = '3/4 View';
+        if (deg < 22 || deg > 338) lbl = 'Front';
+        else if (deg > 158 && deg < 202) lbl = 'Back · Neon';
+        else if (deg > 68 && deg < 112) lbl = 'Right Side';
+        else if (deg > 248 && deg < 292) lbl = 'Left Side';
+        angleEl.textContent = `${deg}° · ${lbl}`;
+      }
     }
 
     // --- Interaction ---
-    function hideHint() { if (!userInteracted) { userInteracted = true; hintEl.classList.add('is-hide'); } }
-    let dragging = false, lx = 0, ly = 0, pinchDist = null;
+    function hideHint() { if (hintEl && !userInteracted) { userInteracted = true; hintEl.classList.add('is-hide'); } }
+    let dragging = false, lx = 0, ly = 0, pinchDist = null, resumeSpinTimer = null;
     canvas.addEventListener('pointerdown', (e) => {
-      dragging = true; autoSpin = false; spinBtn.classList.remove('is-active');
+      dragging = true;
+      clearTimeout(resumeSpinTimer);
+      if (!isCompact) { autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active'); }
       lx = e.clientX; ly = e.clientY;
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       hideHint();
@@ -943,7 +949,14 @@
       tPhi = clamp(tPhi - (e.clientY - ly) * 0.0068, 0.30, Math.PI * 0.495);
       lx = e.clientX; ly = e.clientY;
     });
-    const endDrag = () => { dragging = false; };
+    const endDrag = () => {
+      dragging = false;
+      if (isCompact) {
+        clearTimeout(resumeSpinTimer);
+        autoSpin = false;
+        resumeSpinTimer = setTimeout(() => { autoSpin = true; }, 1800);
+      }
+    };
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
 
@@ -973,27 +986,31 @@
       const p = PRESETS[name]; if (!p) return;
       tTheta += ((p.theta - tTheta + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       tPhi = p.phi; tRadius = p.radius;
-      autoSpin = false; spinBtn.classList.remove('is-active');
+      autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active');
       host.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('is-active', b.dataset.view === name));
       hideHint();
     }
     host.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setPreset(b.dataset.view)));
-    host.querySelector('[data-act="zin"]').addEventListener('click', () => { tRadius = Math.max(3.3, tRadius - 0.6); });
-    host.querySelector('[data-act="zout"]').addEventListener('click', () => { tRadius = Math.min(10.8, tRadius + 0.6); });
-    host.querySelector('[data-act="reset"]').addEventListener('click', () => {
-      setPreset('hero'); autoSpin = true; spinBtn.classList.add('is-active');
+    const zInBtn = host.querySelector('[data-act="zin"]');
+    const zOutBtn = host.querySelector('[data-act="zout"]');
+    const resetBtn = host.querySelector('[data-act="reset"]');
+    const flashBtn = host.querySelector('[data-act="flash"]');
+    if (zInBtn) zInBtn.addEventListener('click', () => { tRadius = Math.max(3.3, tRadius - 0.6); });
+    if (zOutBtn) zOutBtn.addEventListener('click', () => { tRadius = Math.min(10.8, tRadius + 0.6); });
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      setPreset('hero'); autoSpin = true; if (spinBtn) spinBtn.classList.add('is-active');
     });
-    spinBtn.addEventListener('click', () => { autoSpin = !autoSpin; spinBtn.classList.toggle('is-active', autoSpin); });
-    doorBtn.addEventListener('click', () => {
+    if (spinBtn) spinBtn.addEventListener('click', () => { autoSpin = !autoSpin; spinBtn.classList.toggle('is-active', autoSpin); });
+    if (doorBtn) doorBtn.addEventListener('click', () => {
       doorTarget = doorTarget === 0 ? 1 : 0;
       doorBtn.classList.toggle('is-active', doorTarget === 1);
       doorBtn.textContent = doorTarget === 1 ? 'Close Door' : 'Open Door';
       if (doorTarget === 1) {
         tTheta += ((3.68 - tTheta + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-        tPhi = 1.46; tRadius = BASE_RADIUS; autoSpin = false; spinBtn.classList.remove('is-active');
+        tPhi = 1.46; tRadius = BASE_RADIUS; autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active');
       }
     });
-    moodBtn.addEventListener('click', () => {
+    if (moodBtn) moodBtn.addEventListener('click', () => {
       eveningTarget = eveningTarget === 0 ? 1 : 0;
       shell.dataset.mood = eveningTarget === 1 ? 'evening' : 'day';
       moodBtn.classList.toggle('is-active', eveningTarget === 1);
@@ -1001,7 +1018,7 @@
     });
 
     let fTimers = [];
-    host.querySelector('[data-act="flash"]').addEventListener('click', () => {
+    if (flashBtn) flashBtn.addEventListener('click', () => {
       fTimers.forEach(clearTimeout); fTimers = [];
       if (Math.abs(((tTheta + Math.PI) % (Math.PI * 2)) - Math.PI) > 1.3) setPreset('front');
       const setScr = (m, n = '') => { screenMode = m; screenNum = n; updateScreen(); };
