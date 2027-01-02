@@ -36,6 +36,71 @@
     toastT = setTimeout(() => toastEl.classList.remove('is-show'), 2700);
   };
 
+  /* Dynamic IST (Asia/Kolkata) Today Helper (never stale across midnight!) */
+  window.otsGetTodayIso = function () {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date());
+      const y = parts.find((x) => x.type === 'year')?.value;
+      const m = parts.find((x) => x.type === 'month')?.value;
+      const d = parts.find((x) => x.type === 'day')?.value;
+      if (y && m && d) return `${y}-${m}-${d}`;
+    } catch (_) {}
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  };
+
+  /* Lightweight Accessible Dialog Focus-Trap & Restore Helper */
+  const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const dialogStack = [];
+  window.otsOpenDialog = function (el, returnFocusEl) {
+    if (!el) return;
+    const prev = returnFocusEl || (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
+    el._otsReturnFocus = prev;
+    el.inert = false;
+    el.setAttribute('aria-hidden', 'false');
+    el.classList.add('is-open');
+    if (!dialogStack.includes(el)) dialogStack.push(el);
+    requestAnimationFrame(() => {
+      const first = el.querySelector('[data-autofocus], button:not([disabled]), a[href], input:not([disabled])');
+      if (first && first.focus) first.focus({ preventScroll: true });
+    });
+  };
+  window.otsCloseDialog = function (el) {
+    if (!el) return;
+    const wasActive = el.contains(document.activeElement);
+    el.classList.remove('is-open');
+    el.setAttribute('aria-hidden', 'true');
+    el.inert = true;
+    const idx = dialogStack.indexOf(el);
+    if (idx !== -1) dialogStack.splice(idx, 1);
+    const rf = el._otsReturnFocus;
+    el._otsReturnFocus = null;
+    if (wasActive && rf && document.body.contains(rf) && rf.focus) {
+      try { rf.focus({ preventScroll: true }); } catch (_) {}
+    }
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !dialogStack.length) return;
+    const dlg = dialogStack[dialogStack.length - 1];
+    if (!dlg || !dlg.classList.contains('is-open')) return;
+    const items = Array.from(dlg.querySelectorAll(FOCUSABLE_SEL)).filter((n) => n.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
   /* Ambient Paper Grain, Scroll Filmstrip Bar & Floating Mini Charms (PC + Mobile!) */
   document.body.insertAdjacentHTML('afterbegin', `
     <div class="paper-grain" aria-hidden="true"></div>
@@ -109,7 +174,7 @@
 
           <nav aria-label="Main navigation">
             <ul class="nav-links">
-              ${navItems.map((n) => `<li><a href="${n.href}" class="nav-link ${PAGE === n.id ? 'is-active' : ''}">${n.label}</a></li>`).join('')}
+              ${navItems.map((n) => `<li><a href="${n.href}" class="nav-link ${PAGE === n.id ? 'is-active' : ''}"${PAGE === n.id ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('')}
             </ul>
           </nav>
 
@@ -120,9 +185,9 @@
         </div>
       </header>
 
-      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-        ${navItems.map((n) => `<a href="${n.href}" class="${PAGE === n.id ? 'is-active' : ''}">${n.label}</a>`).join('')}
-        <a href="terms.html" class="${PAGE === 'terms' ? 'is-active' : ''}" style="font-size:1.12rem;opacity:0.86;">Terms &amp; Policy</a>
+      <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+        ${navItems.map((n) => `<a href="${n.href}" class="${PAGE === n.id ? 'is-active' : ''}"${PAGE === n.id ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
+        <a href="terms.html" class="${PAGE === 'terms' ? 'is-active' : ''}"${PAGE === 'terms' ? ' aria-current="page"' : ''} style="font-size:1.12rem;opacity:0.86;">Terms &amp; Policy</a>
         <a href="booking.html" class="btn btn-gold mobile-cta-btn" data-cta-target><span class="cta-text">${CTA_LABEL}</span> <span class="btn-arrow">→</span></a>
       </div>
     `;
@@ -164,7 +229,7 @@
                 <strong>OTS PhotoBooths</strong>
                 <div style="font-size:0.65rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--metal-light);margin:0.12rem 0 0.3rem;">On The Spot</div>
                 <div class="footer-slogan"><span class="sw-paper">Paper</span> <span class="sw-holds">holds</span> what phones <span class="sw-forget">forget.</span></div>
-                <p style="font-size:0.78rem;color:var(--metal-light);margin-top:0.55rem;">📍 Mumbai, Maharashtra</p>
+                <p style="font-size:0.78rem;color:var(--metal-light);margin-top:0.55rem;display:inline-flex;align-items:center;gap:0.32rem;"><span style="display:inline-flex;width:13px;height:13px;flex-shrink:0;" aria-hidden="true">${ICONS.pin}</span><span>Mumbai, Maharashtra</span></p>
               </div>
             </div>
 
@@ -179,10 +244,10 @@
             <div class="footer-col">
               <h4>Get in Touch</h4>
               <ul class="footer-contact-list">
-                <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.phone}</span><div><small>Ayush Patel</small><a href="tel:+918779615864">87796 15864</a></div></li>
-                <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.phone}</span><div><small>Prince Davra</small><a href="tel:+918879242292">88792 42292</a></div></li>
-                <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.mail}</span><div><small>Email ID</small><a href="mailto:ots.photobooths@gmail.com">ots.photobooths@gmail.com</a></div></li>
-                <li class="footer-contact-item"><span class="footer-contact-icon">${ICONS.insta}</span><div><small>Instagram</small><a href="https://instagram.com/ots.photobooths" target="_blank" rel="noopener">@ots.photobooths</a></div></li>
+                <li class="footer-contact-item"><span class="footer-contact-icon" aria-hidden="true">${ICONS.phone}</span><div><small>Ayush Patel</small><a href="tel:+918779615864">87796 15864</a></div></li>
+                <li class="footer-contact-item"><span class="footer-contact-icon" aria-hidden="true">${ICONS.phone}</span><div><small>Prince Davra</small><a href="tel:+918879242292">88792 42292</a></div></li>
+                <li class="footer-contact-item"><span class="footer-contact-icon" aria-hidden="true">${ICONS.mail}</span><div><small>Email ID</small><a href="mailto:ots.photobooths@gmail.com">ots.photobooths@gmail.com</a></div></li>
+                <li class="footer-contact-item"><span class="footer-contact-icon" aria-hidden="true">${ICONS.insta}</span><div><small>Instagram</small><a href="https://instagram.com/ots.photobooths" target="_blank" rel="noopener noreferrer">@ots.photobooths</a></div></li>
               </ul>
             </div>
           </div>
@@ -226,25 +291,44 @@
       document.activeElement.blur();
     }
   }
-  function closeMobileMenu() {
+  function closeMobileMenu(restoreFocus = false) {
     if (!navToggle || !mobileMenu) return;
+    const wasOpen = mobileMenu.classList.contains('is-open');
     navToggle.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
-    mobileMenu.classList.remove('is-open');
-    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
     if (siteHeader) siteHeader.classList.remove('menu-open');
-    clearMobileMenuFocus();
+    window.otsCloseDialog(mobileMenu);
+    if (!restoreFocus) clearMobileMenuFocus();
+    else if (wasOpen) { try { navToggle.focus({ preventScroll: true }); } catch (_) {} }
   }
-  window.addEventListener('pageshow', closeMobileMenu);
+  window.addEventListener('pageshow', () => closeMobileMenu(false));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1121 && mobileMenu && mobileMenu.classList.contains('is-open')) {
+      closeMobileMenu(false);
+    }
+  }, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('is-open')) {
+      closeMobileMenu(true);
+    }
+  });
   if (navToggle && mobileMenu) {
+    navToggle.setAttribute('aria-controls', 'mobileMenu');
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) closeMobileMenu(true);
+    });
     navToggle.addEventListener('click', () => {
       const open = !mobileMenu.classList.contains('is-open');
-      if (open) clearMobileMenuFocus();
-      navToggle.classList.toggle('is-open', open);
-      navToggle.setAttribute('aria-expanded', String(open));
-      mobileMenu.classList.toggle('is-open', open);
-      mobileMenu.setAttribute('aria-hidden', String(!open));
-      if (siteHeader) siteHeader.classList.toggle('menu-open', open);
+      if (open) {
+        navToggle.classList.add('is-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        if (siteHeader) siteHeader.classList.add('menu-open');
+        document.body.style.overflow = 'hidden';
+        window.otsOpenDialog(mobileMenu, navToggle);
+      } else {
+        closeMobileMenu(true);
+      }
     });
   }
 
@@ -338,8 +422,12 @@
     introTimers.push(setTimeout(finishIntro, 4550));
   };
 
-  if (PAGE === 'home' && !sessionStorage.getItem('ots_intro_seen_v4')) {
-    sessionStorage.setItem('ots_intro_seen_v4', '1');
+  let introSeen = false;
+  try {
+    introSeen = !!sessionStorage.getItem('ots_intro_seen_v4');
+    if (PAGE === 'home' && !introSeen) sessionStorage.setItem('ots_intro_seen_v4', '1');
+  } catch (_) { introSeen = true; }
+  if (PAGE === 'home' && !introSeen) {
     window.playOTSIntro();
   } else if (cloak) {
     cloak.remove();
@@ -409,7 +497,12 @@
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }
 
-  window.addEventListener('scroll', scheduleScroll, { passive: true });
+  let scrollEndFallbackT = null;
+  window.addEventListener('scroll', () => {
+    scheduleScroll();
+    clearTimeout(scrollEndFallbackT);
+    scrollEndFallbackT = setTimeout(sweepVisibleReveals, 140);
+  }, { passive: true });
   window.addEventListener('scrollend', sweepVisibleReveals, { passive: true });
   window.addEventListener('resize', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); }, { passive: true });
   window.addEventListener('pageshow', () => { measureScrollMetrics(); scheduleScroll(); sweepVisibleReveals(); });
@@ -420,24 +513,50 @@
   measureScrollMetrics();
   onScroll();
 
-  const revObs = new IntersectionObserver((entries, obs) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        e.target.querySelectorAll('.mask-inner').forEach((m) => m.classList.add('is-visible'));
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.01, rootMargin: '0px 0px 90px 0px' });
-  revealTargets.forEach((el) => revObs.observe(el));
+  if ('IntersectionObserver' in window) {
+    const revObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          e.target.querySelectorAll('.mask-inner').forEach((m) => m.classList.add('is-visible'));
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px 90px 0px' });
+    revealTargets.forEach((el) => revObs.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
   setTimeout(sweepVisibleReveals, 140);
 
-  /* Global Copy Helper */
+  /* Global Copy Helper (Clipboard API + execCommand fallback) */
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;
-    try { await navigator.clipboard.writeText(btn.dataset.copy); window.otsToast(`Copied: ${btn.dataset.copy}`); }
-    catch (_) { window.otsToast(`Copy: ${btn.dataset.copy}`); }
+    const text = btn.dataset.copy || '';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        window.otsToast(`Copied: ${text}`);
+        return;
+      }
+      throw new Error('no clipboard');
+    } catch (_) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        window.otsToast(ok ? `Copied: ${text}` : `Copy: ${text}`);
+      } catch (__) {
+        window.otsToast(`Copy: ${text}`);
+      }
+    }
   });
 
   /* Theme-Matched Custom Calendar Date Picker (Enhances all input[type="date"] on PC & Mobile!) */
@@ -453,6 +572,8 @@
     backdrop.setAttribute('role', 'dialog');
     backdrop.setAttribute('aria-modal', 'true');
     backdrop.setAttribute('aria-label', 'Choose event date');
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.inert = true;
     backdrop.innerHTML = `
       <div class="ots-cal-popover" id="otsCalPopover">
         <div class="ots-cal-head">
@@ -479,35 +600,48 @@
     calLegend.style.display = 'none';
     calLegend.innerHTML = '<span class="ots-cal-legend-dot"></span> Already booked (unavailable)';
     backdrop.querySelector('.ots-cal-body').appendChild(calLegend);
-    const now = new Date();
-    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const lockedDates = new Set();
+
+    function getTodayParts() {
+      const iso = window.otsGetTodayIso();
+      const [y, m, d] = iso.split('-').map(Number);
+      return { iso, y, m: m - 1, d };
+    }
 
     let activeInput = null;
     let activeTrigger = null;
-    let viewY = now.getFullYear();
-    let viewM = now.getMonth();
+    let _initToday = getTodayParts();
+    let viewY = _initToday.y;
+    let viewM = _initToday.m;
 
+    function parseIso(val) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val || '');
+      if (!m) return null;
+      const y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+      const dt = new Date(y, mo, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== mo || dt.getDate() !== d) return null;
+      return { y, m: mo, d };
+    }
     window.otsSetLockedDates = function (dates) {
       lockedDates.clear();
       if (Array.isArray(dates)) {
         dates.forEach((d) => {
           const s = String(d || '').trim();
-          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) lockedDates.add(s);
+          if (parseIso(s)) lockedDates.add(s);
         });
       }
-      calLegend.style.display = lockedDates.size > 0 ? 'flex' : 'none';
+      calLegend.style.display = window.otsGetUpcomingLockedCount() > 0 ? 'flex' : 'none';
       if (backdrop.classList.contains('is-open')) renderCal();
+    };
+    window.otsGetUpcomingLockedCount = function () {
+      const todayIso = window.otsGetTodayIso();
+      let c = 0;
+      lockedDates.forEach((d) => { if (d >= todayIso) c++; });
+      return c;
     };
     window.otsIsDateLocked = function (iso) {
       return lockedDates.has(String(iso || '').trim());
     };
-
-    function parseIso(val) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(val || '');
-      if (!m) return null;
-      return { y: Number(m[1]), m: Number(m[2]) - 1, d: Number(m[3]) };
-    }
     function toIso(y, m, d) {
       return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
@@ -525,17 +659,23 @@
       trigger.classList.toggle('is-placeholder', !hasVal);
     }
     function closeCal() {
-      backdrop.classList.remove('is-open');
-      if (activeTrigger) activeTrigger.classList.remove('is-open');
+      if (activeTrigger) {
+        activeTrigger.classList.remove('is-open');
+        activeTrigger.setAttribute('aria-expanded', 'false');
+      }
+      window.otsCloseDialog(backdrop);
       activeInput = null;
       activeTrigger = null;
     }
     const calPrevBtn = backdrop.querySelector('#otsCalPrev');
     function isAtMinMonth() {
-      return viewY < now.getFullYear() || (viewY === now.getFullYear() && viewM <= now.getMonth());
+      const tp = getTodayParts();
+      return viewY < tp.y || (viewY === tp.y && viewM <= tp.m);
     }
     function renderCal() {
-      if (isAtMinMonth()) { viewY = now.getFullYear(); viewM = now.getMonth(); }
+      const tp = getTodayParts();
+      const todayIso = tp.iso;
+      if (isAtMinMonth()) { viewY = tp.y; viewM = tp.m; }
       calTitle.textContent = `${MONTHS[viewM]} ${viewY}`;
       if (calPrevBtn) calPrevBtn.disabled = isAtMinMonth();
       const firstDow = new Date(viewY, viewM, 1).getDay();
@@ -574,19 +714,23 @@
       if (todayBtn) todayBtn.disabled = lockedDates.has(todayIso);
     }
     function openCal(input, trigger) {
+      const tp = getTodayParts();
+      input.min = tp.iso;
       activeInput = input;
       activeTrigger = trigger;
       const p = parseIso(input.value);
-      const safeP = p && input.value >= todayIso ? p : null;
-      viewY = safeP ? safeP.y : now.getFullYear();
-      viewM = safeP ? safeP.m : now.getMonth();
+      const safeP = p && input.value >= tp.iso ? p : null;
+      viewY = safeP ? safeP.y : tp.y;
+      viewM = safeP ? safeP.m : tp.m;
       renderCal();
       trigger.classList.add('is-open');
-      backdrop.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      window.otsOpenDialog(backdrop, trigger);
     }
     function pickDate(iso) {
       if (!activeInput || !activeTrigger) return;
-      if (iso && iso < todayIso) return;
+      const todayIso = window.otsGetTodayIso();
+      if (iso && (!parseIso(iso) || iso < todayIso)) return;
       if (iso && lockedDates.has(iso)) {
         if (window.otsToast) window.otsToast('This date is already locked for another event.');
         return;
@@ -606,7 +750,7 @@
       viewM += 1; if (viewM > 11) { viewM = 0; viewY += 1; } renderCal();
     });
     backdrop.querySelector('#otsCalClear').addEventListener('click', () => pickDate(''));
-    backdrop.querySelector('#otsCalToday').addEventListener('click', () => pickDate(todayIso));
+    backdrop.querySelector('#otsCalToday').addEventListener('click', () => pickDate(window.otsGetTodayIso()));
     calDays.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-iso]');
       if (!btn || btn.disabled || btn.classList.contains('is-out') || btn.classList.contains('is-past') || btn.classList.contains('is-locked')) return;
@@ -616,20 +760,29 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeCal(); });
 
     dateInputs.forEach((input) => {
-      input.min = todayIso;
+      input.min = window.otsGetTodayIso();
       const wrap = document.createElement('div');
       wrap.className = 'ots-date-wrap';
       input.parentNode.insertBefore(wrap, input);
       wrap.appendChild(input);
       input.classList.add('ots-native-date-hidden');
       input.setAttribute('tabindex', '-1');
+      input.setAttribute('aria-hidden', 'true');
 
       const trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className = 'ots-date-trigger is-placeholder';
       trigger.innerHTML = `<span class="ots-date-label">Select event date</span>${calIco}`;
       trigger.setAttribute('aria-label', 'Open calendar to pick date');
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-expanded', 'false');
       wrap.appendChild(trigger);
+
+      if (input.id) {
+        document.querySelectorAll(`label[for="${input.id}"]`).forEach((lbl) => {
+          lbl.addEventListener('click', (ev) => { ev.preventDefault(); trigger.click(); });
+        });
+      }
 
       syncTrigger(input, trigger);
       input._otsTrigger = trigger;
@@ -658,6 +811,8 @@
     cBackdrop.setAttribute('role', 'dialog');
     cBackdrop.setAttribute('aria-modal', 'true');
     cBackdrop.setAttribute('aria-label', 'Choose preferred start time');
+    cBackdrop.setAttribute('aria-hidden', 'true');
+    cBackdrop.inert = true;
     cBackdrop.innerHTML = `
       <div class="ots-cal-popover" id="otsClkPopover">
         <div class="ots-clk-head">
@@ -764,24 +919,34 @@
       numsWrap.innerHTML = html;
     }
     function closeClock() {
-      cBackdrop.classList.remove('is-open');
-      if (activeTimeTrigger) activeTimeTrigger.classList.remove('is-open');
+      if (activeTimeTrigger) {
+        activeTimeTrigger.classList.remove('is-open');
+        activeTimeTrigger.setAttribute('aria-expanded', 'false');
+      }
+      window.otsCloseDialog(cBackdrop);
+      activeTimeInput = null;
+      activeTimeTrigger = null;
     }
     function openClock(input, trigger) {
       activeTimeInput = input;
       activeTimeTrigger = trigger;
       if (input.value && input.value.includes(':')) {
         const [hh, mm] = input.value.split(':').map(Number);
-        selPM = hh >= 12;
-        selH12 = hh % 12 || 12;
-        selMin = isNaN(mm) ? 0 : mm;
+        if (!isNaN(hh) && hh >= 0 && hh <= 23) {
+          selPM = hh >= 12;
+          selH12 = hh % 12 || 12;
+          selMin = (!isNaN(mm) && mm >= 0 && mm <= 59) ? mm : 0;
+        } else {
+          selH12 = 7; selMin = 0; selPM = true;
+        }
       } else {
         selH12 = 7; selMin = 0; selPM = true;
       }
       clkMode = 'hour';
       renderClock();
       trigger.classList.add('is-open');
-      cBackdrop.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      window.otsOpenDialog(cBackdrop, trigger);
     }
     function commitTime(val) {
       if (!activeTimeInput || !activeTimeTrigger) return;
@@ -830,13 +995,22 @@
       wrap.appendChild(input);
       input.classList.add('ots-native-date-hidden');
       input.setAttribute('tabindex', '-1');
+      input.setAttribute('aria-hidden', 'true');
 
       const trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className = 'ots-date-trigger is-placeholder';
       trigger.innerHTML = `<span class="ots-date-label">Select start time</span>${clkIco}`;
       trigger.setAttribute('aria-label', 'Open clock to pick preferred start time');
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-expanded', 'false');
       wrap.appendChild(trigger);
+
+      if (input.id) {
+        document.querySelectorAll(`label[for="${input.id}"]`).forEach((lbl) => {
+          lbl.addEventListener('click', (ev) => { ev.preventDefault(); trigger.click(); });
+        });
+      }
 
       syncTimeTrigger(input, trigger);
       input._otsTimeTrigger = trigger;

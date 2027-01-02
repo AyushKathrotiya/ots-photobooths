@@ -4,17 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>15 Print Layouts &amp; Templates — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Browse all 15 OTS PhotoBooths instant print layouts across 2×6 Vintage Korean Strips, Studio Grid, Twin Frame, and Spotlight Portrait. Custom template design available on every package." />
+  <meta name="description" content="Preview 15 print layouts across Categories 1–4: 2×6 strips and 4×6 frames with custom template designs for Mumbai weddings &amp; parties." />
   <!-- OTS-SEO-START -->
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#29070D" />
   <link rel="canonical" href="https://ayushkathrotiya.github.io/ots-photobooths/layouts.html" />
-  <link rel="apple-touch-icon" href="assets/ots-logo-final.png?v=20261229h" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a" />
+  <link rel="manifest" href="site.webmanifest?v=20270102a" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OTS PhotoBooths" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="15 Print Layouts &amp; Templates — OTS PhotoBooths Mumbai" />
-  <meta property="og:description" content="Browse all 15 OTS PhotoBooths instant print layouts across 2×6 Vintage Korean Strips, Studio Grid, Twin Frame, and Spotlight Portrait. Custom template design available on every package." />
+  <meta property="og:description" content="Preview 15 print layouts across Categories 1–4: 2×6 strips and 4×6 frames with custom template designs for Mumbai weddings &amp; parties." />
   <meta property="og:url" content="https://ayushkathrotiya.github.io/ots-photobooths/layouts.html" />
   <meta property="og:image" content="https://ayushkathrotiya.github.io/ots-photobooths/assets/ots-og-card.jpg?v=20261229a" />
   <meta property="og:image:width" content="1200" />
@@ -22,14 +23,14 @@
   <meta property="og:image:alt" content="OTS PhotoBooths Mumbai — Paper holds what phones forget" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="15 Print Layouts &amp; Templates — OTS PhotoBooths Mumbai" />
-  <meta name="twitter:description" content="Browse all 15 OTS PhotoBooths instant print layouts across 2×6 Vintage Korean Strips, Studio Grid, Twin Frame, and Spotlight Portrait. Custom template design available on every package." />
+  <meta name="twitter:description" content="Preview 15 print layouts across Categories 1–4: 2×6 strips and 4×6 frames with custom template designs for Mumbai weddings &amp; parties." />
   <meta name="twitter:image" content="https://ayushkathrotiya.github.io/ots-photobooths/assets/ots-og-card.jpg?v=20261229a" />
   <!-- OTS-SEO-END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/ots-logo-final.png?v=20261229h" />
-  <link rel="stylesheet" href="styles.css?v=20261229w" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20270102a" />
+  <link rel="stylesheet" href="styles.css?v=20270102c" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="layouts">
@@ -95,7 +96,7 @@
           </div>
         </div>
 
-        <div class="cat-sub-chips" id="catSubChips" style="display:none;" role="tablist" aria-label="Filter Category 2 grids">
+        <div class="cat-sub-chips" id="catSubChips" style="display:none;" role="group" aria-label="Filter Category 2 grids">
           <button type="button" class="cat-sub-chip is-active" data-sub="all">All 7 Grids</button>
           <button type="button" class="cat-sub-chip" data-sub="3-pose">3-Pose (4)</button>
           <button type="button" class="cat-sub-chip" data-sub="4-pose">4-Pose (3)</button>
@@ -113,7 +114,7 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="modal-backdrop" id="layoutModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop" id="layoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" inert>
     <div class="modal-card fancy-box">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:block;" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
       <div class="modal-preview-box" id="modalPreviewBox"></div>
@@ -137,8 +138,8 @@
 
   <div id="siteFooterSlot"></div>
 
-  <script src="layouts-data.js?v=20261229d"></script>
-  <script src="shared.js?v=20261229g"></script>
+  <script src="layouts-data.js?v=20270102a"></script>
+  <script src="shared.js?v=20270102a"></script>
   <script>
     (function () {
       const dd = document.getElementById('categoryDropdown');
@@ -277,6 +278,7 @@
           catSubChips.style.display = 'flex';
           catSubChips.querySelectorAll('.cat-sub-chip').forEach((btn) => {
             btn.classList.toggle('is-active', btn.dataset.sub === gridSubFilter);
+            btn.setAttribute('aria-pressed', btn.dataset.sub === gridSubFilter ? 'true' : 'false');
           });
         } else {
           catSubChips.style.display = 'none';
@@ -365,7 +367,7 @@
         const l = OTS_LAYOUTS.find((x) => x.id === id);
         if (!l) return;
         const pkgCat = getPackageCategoryForLayout(l);
-        document.getElementById('modalPreviewBox').innerHTML = renderPrintFrameHTML(l, 'photo', 1.08);
+        document.getElementById('modalPreviewBox').innerHTML = renderPrintFrameHTML(l, 'photo', 1);
         document.getElementById('modalCode').textContent = `${pkgCat.label} · ${pkgCat.pkgName} • Layout ${l.code}`;
         document.getElementById('modalTitle').textContent = l.name;
         document.getElementById('modalDesc').textContent = l.description;
@@ -375,16 +377,29 @@
         document.getElementById('modalBrand').textContent = l.brandSpot;
         document.getElementById('modalIdeal').textContent = l.idealFor;
         document.getElementById('modalBookLink').href = `booking.html?layout=${encodeURIComponent(l.id)}`;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
+        if (window.otsOpenDialog) window.otsOpenDialog(modal);
+        else { modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); }
       }
 
-      function closeModal() { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); }
+      function closeModal() {
+        if (window.otsCloseDialog) window.otsCloseDialog(modal);
+        else { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); }
+      }
       document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
 
-      dd.addEventListener('change', () => { currentCat = dd.value; gridSubFilter = 'all'; render(); });
+      dd.addEventListener('change', () => {
+        currentCat = dd.value;
+        gridSubFilter = 'all';
+        try {
+          const url = new URL(window.location.href);
+          if (currentCat === 'strips') url.searchParams.delete('cat');
+          else url.searchParams.set('cat', currentCat);
+          history.replaceState(null, '', url.toString());
+        } catch (_) {}
+        render();
+      });
       catSubChips.querySelectorAll('.cat-sub-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
           gridSubFilter = btn.dataset.sub;

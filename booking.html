@@ -4,17 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Book Your Booth — OTS PhotoBooths Mumbai</title>
-  <meta name="description" content="Reserve OTS PhotoBooths for your Mumbai wedding, sangeet, birthday, corporate gala, or college fest. Check date availability, choose your print format, customize your event frame, and confirm online." />
+  <meta name="description" content="Book your Mumbai vintage photo booth in 4 steps. Live date-lock calendar, custom template selection, transparent 25% advance &amp; confirmation." />
   <!-- OTS-SEO-START -->
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#29070D" />
   <link rel="canonical" href="https://ayushkathrotiya.github.io/ots-photobooths/booking.html" />
-  <link rel="apple-touch-icon" href="assets/ots-logo-final.png?v=20261229h" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a" />
+  <link rel="manifest" href="site.webmanifest?v=20270102a" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OTS PhotoBooths" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Book Your Booth — OTS PhotoBooths Mumbai" />
-  <meta property="og:description" content="Reserve OTS PhotoBooths for your Mumbai wedding, sangeet, birthday, corporate gala, or college fest. Check date availability, choose your print format, customize your event frame, and confirm online." />
+  <meta property="og:description" content="Book your Mumbai vintage photo booth in 4 steps. Live date-lock calendar, custom template selection, transparent 25% advance &amp; confirmation." />
   <meta property="og:url" content="https://ayushkathrotiya.github.io/ots-photobooths/booking.html" />
   <meta property="og:image" content="https://ayushkathrotiya.github.io/ots-photobooths/assets/ots-og-card.jpg?v=20261229a" />
   <meta property="og:image:width" content="1200" />
@@ -22,14 +23,14 @@
   <meta property="og:image:alt" content="OTS PhotoBooths Mumbai — Paper holds what phones forget" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Book Your Booth — OTS PhotoBooths Mumbai" />
-  <meta name="twitter:description" content="Reserve OTS PhotoBooths for your Mumbai wedding, sangeet, birthday, corporate gala, or college fest. Check date availability, choose your print format, customize your event frame, and confirm online." />
+  <meta name="twitter:description" content="Book your Mumbai vintage photo booth in 4 steps. Live date-lock calendar, custom template selection, transparent 25% advance &amp; confirmation." />
   <meta name="twitter:image" content="https://ayushkathrotiya.github.io/ots-photobooths/assets/ots-og-card.jpg?v=20261229a" />
   <!-- OTS-SEO-END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/ots-logo-final.png?v=20261229h" />
-  <link rel="stylesheet" href="styles.css?v=20261229w" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=20270102a" />
+  <link rel="stylesheet" href="styles.css?v=20270102c" />
   <script>document.documentElement.setAttribute('data-theme', 'velvet');</script>
 </head>
 <body data-page="booking">
@@ -131,7 +132,7 @@
 
       <div class="container booking-single-wrap">
         <div class="wizard-card fancy-box" id="wizardCard">
-          <div class="wizard-steps-bar" id="wizBar" role="tablist">
+          <div class="wizard-steps-bar" id="wizBar" role="group" aria-label="Booking progress">
             <button type="button" class="wiz-pill is-active" data-pill="0" title="Tell us where &amp; when the memories happen!"><b>1</b><span>Event</span></button>
             <button type="button" class="wiz-pill is-locked" data-pill="1" title="Pick how you want your memories framed."><b>2</b><span>Package</span></button>
             <button type="button" class="wiz-pill is-locked" data-pill="2" title="Who’s hosting &amp; what goes on the frame?"><b>3</b><span>Details</span></button>
@@ -142,7 +143,7 @@
             <!-- Step 1: Event (NO auto-fills! All required!) -->
             <div class="wiz-pane is-active" data-pane="0">
               <h2>Step 1 — Tell us where &amp; when the <span class="accent-italic">memories</span> happen!</h2>
-              <p class="wiz-sub">All fields below are required. Every standard booking is <strong>4 hours</strong> and includes <strong>two dedicated attendants</strong> to handle the photo booth, guest coordination, and management.</p>
+              <p class="wiz-sub">Required fields are marked <strong>*</strong>. Every standard booking is <strong>4 hours</strong> and includes <strong>two dedicated attendants</strong> to handle the photo booth, guest coordination, and management.</p>
 
               <div class="form-grid">
                 <div class="form-group">
@@ -185,12 +186,12 @@
 
                 <div class="form-group full other-event-wrap" id="otherEventWrap">
                   <label for="bEventOther">Describe Your Wildcard Event *</label>
-                  <input type="text" id="bEventOther" autocomplete="off" placeholder="Tell us what event you’re hosting…" />
+                  <input type="text" id="bEventOther" maxlength="120" autocomplete="off" placeholder="Tell us what event you’re hosting…" />
                 </div>
 
                 <div class="form-group">
                   <label for="bGuests">Expected Guest Count *</label>
-                  <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Numbers only (e.g. 120)" required />
+                  <input type="text" id="bGuests" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Numbers only (e.g. 120)" required />
                 </div>
 
                 <div class="form-group">
@@ -209,7 +210,7 @@
                     </label>
                     <div class="hrs-stepper" aria-label="Choose additional hours">
                       <button type="button" class="hrs-step-btn" id="hrsMinus" aria-label="Decrease additional hours" title="Decrease hours">▼</button>
-                      <span class="hrs-step-val" id="hrsValDisplay">1 hr</span>
+                      <span class="hrs-step-val" id="hrsValDisplay">0 hrs</span>
                       <button type="button" class="hrs-step-btn" id="hrsPlus" aria-label="Increase additional hours" title="Increase hours">▲</button>
                     </div>
                   </div>
@@ -223,17 +224,17 @@
 
                 <div class="form-group">
                   <label for="bVenue">Venue Name *</label>
-                  <input type="text" id="bVenue" autocomplete="off" placeholder="Enter venue / hall name" required />
+                  <input type="text" id="bVenue" maxlength="140" autocomplete="off" placeholder="Enter venue / hall name" required />
                 </div>
 
                 <div class="form-group">
                   <label for="bCity">City *</label>
-                  <input type="text" id="bCity" autocomplete="off" placeholder="e.g. Mumbai" required />
+                  <input type="text" id="bCity" maxlength="80" autocomplete="off" placeholder="e.g. Mumbai" required />
                 </div>
 
                 <div class="form-group full">
                   <label for="bVenueLink">Venue Location Link <small style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-muted);">(Optional · Google Maps URL)</small></label>
-                  <input type="url" id="bVenueLink" autocomplete="off" placeholder="e.g. https://maps.app.goo.gl/..." />
+                  <input type="url" id="bVenueLink" maxlength="300" autocomplete="off" placeholder="e.g. https://maps.app.goo.gl/..." />
                   <small class="field-feedback" id="bVenueLinkFeedback" aria-live="polite"></small>
                 </div>
               </div>
@@ -251,20 +252,20 @@
 
               <div class="pkg-select-grid" id="pkgGrid">
                 <button type="button" class="pkg-radio-card" data-pkg="Vintage Korean Strips" data-price="15000" data-cats="strips">
-                  <div><strong>Vintage Korean Strips</strong><span>Category 1 · 2×6″ Strips · 1+1 Concept · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
-                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹16,000</span><span class="pkg-radio-price">₹15,000</span></div>
+                  <span class="pkg-radio-main"><strong>Vintage Korean Strips</strong><span>Category 1 · 2×6″ Strips · 1+1 Concept · Custom Design on Template · 4 Hours · 2 Attendants</span></span>
+                  <span class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹16,000</span><span class="pkg-radio-price">₹15,000</span></span>
                 </button>
                 <button type="button" class="pkg-radio-card" data-pkg="Studio Grid – 3/4 Pose" data-price="17000" data-cats="3-pose,4-pose">
-                  <div><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
-                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹18,000</span><span class="pkg-radio-price">₹17,000</span></div>
+                  <span class="pkg-radio-main"><strong>Studio Grid – 3/4 Pose</strong><span>Category 2 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></span>
+                  <span class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹18,000</span><span class="pkg-radio-price">₹17,000</span></span>
                 </button>
                 <button type="button" class="pkg-radio-card" data-pkg="Twin Frame – 2 Pose" data-price="18000" data-cats="2-pose">
-                  <div><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
-                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹19,000</span><span class="pkg-radio-price">₹18,000</span></div>
+                  <span class="pkg-radio-main"><strong>Twin Frame – 2 Pose</strong><span>Category 3 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></span>
+                  <span class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹19,000</span><span class="pkg-radio-price">₹18,000</span></span>
                 </button>
                 <button type="button" class="pkg-radio-card" data-pkg="Spotlight Portrait – 1 Pose" data-price="20000" data-cats="1-pose">
-                  <div><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></div>
-                  <div class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹21,000</span><span class="pkg-radio-price">₹20,000</span></div>
+                  <span class="pkg-radio-main"><strong>Spotlight Portrait – 1 Pose</strong><span>Category 4 · 4×6″ Frame · Custom Design on Template · 4 Hours · 2 Attendants</span></span>
+                  <span class="pkg-radio-price-wrap"><span class="pkg-radio-old">₹21,000</span><span class="pkg-radio-price">₹20,000</span></span>
                 </button>
               </div>
 
@@ -286,7 +287,7 @@
                       <span class="ots-lt-ico" aria-hidden="true">⊞</span>
                       <span class="ots-lt-text">
                         <strong id="bLayoutTrigTitle">Browse all 15 layouts by category</strong>
-                        <small id="bLayoutTrigSub">Category 1–4 · Visual frame preview</small>
+                        <small id="bLayoutTrigSub">Categories 1–4 · Visual frame preview</small>
                       </span>
                     </span>
                     <span class="ots-lt-chev" aria-hidden="true">▾</span>
@@ -316,22 +317,23 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label for="bName">Full Name *</label>
-                  <input type="text" id="bName" autocomplete="off" placeholder="Enter your full name" required />
+                  <input type="text" id="bName" maxlength="100" autocomplete="off" placeholder="Enter your full name" required />
                 </div>
                 <div class="form-group">
                   <label for="bPhone">Contact / WhatsApp Number *</label>
-                  <input type="tel" id="bPhone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="off" placeholder="10-digit contact / WhatsApp number" required />
+                  <input type="tel" id="bPhone" inputmode="tel" maxlength="20" autocomplete="off" placeholder="10-digit contact / WhatsApp number" required />
                   <small class="field-feedback" id="bPhoneFeedback" aria-live="polite"></small>
                 </div>
                 <div class="form-group full">
                   <label for="bEmail">Email Address *</label>
-                  <input type="email" id="bEmail" autocomplete="off" placeholder="Enter your email address" required />
+                  <input type="email" id="bEmail" maxlength="254" autocomplete="off" placeholder="Enter your email address" required />
                   <small class="field-feedback" id="bEmailFeedback" aria-live="polite"></small>
                   <small style="font-size:0.78rem;color:var(--ink-muted);line-height:1.45;">✦ A booking confirmation mail will be sent automatically to this email address.</small>
                 </div>
                 <div class="form-group full">
                   <label for="bNotes">Your Event Name for the Frame *</label>
-                  <input type="text" id="bNotes" autocomplete="off" placeholder="e.g. Riya &amp; Dev or #DevKiRiya" required />
+                  <input type="text" id="bNotes" maxlength="120" autocomplete="off" placeholder="e.g. Riya &amp; Dev or #DevKiRiya" required />
+                <input type="text" id="bWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
                   <small style="font-size:0.78rem;color:var(--ink-muted);line-height:1.45;">✦ Suggestion: You can write couple names, your event hashtag (like <em>#DevKiRiya</em>), or a short celebration title with the date.</small>
                 </div>
               </div>
@@ -350,7 +352,7 @@
                     <span class="agr-eyebrow">Please Review Before Sealing</span>
                     <h3>OTS PhotoBooths — Booking Agreement</h3>
                   </div>
-                  <span class="agr-badge">8 Key Terms</span>
+                  <span class="agr-badge">Key Terms</span>
                 </div>
 
                 <!-- Highlighted 2-Step Payment Split -->
@@ -435,10 +437,12 @@
                 </div>
               </div>
 
-              <label class="agree-check-row" for="bAgreeCheck">
+              <div class="agree-check-row">
                 <input type="checkbox" id="bAgreeCheck" />
-                <span><strong>I agree</strong> to the booking agreement, advance payment terms (25% advance to lock the date), backdrop policy, property damage liability, and full <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Policy</a>.</span>
-              </label>
+                <span><label for="bAgreeCheck" style="cursor:pointer;"><strong>I agree</strong> to the booking agreement, advance payment terms (25% advance to lock the date), backdrop policy, property damage liability, and full</label> <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Policy</a>.</span>
+              </div>
+
+              <div id="bookingSubmitError" class="booking-submit-error" role="alert" style="display:none;"></div>
 
               <button type="button" class="btn btn-primary" id="btnConfirmBooking" style="width:100%;" disabled>
                 Confirm Booking <span class="btn-arrow">→</span>
@@ -475,10 +479,10 @@
             </div>
           </div>
 
-          <div class="charm-row" aria-hidden="true">
-            <span class="charm-twinkle">✦</span>
+          <div class="charm-row">
+            <span class="charm-twinkle" aria-hidden="true">✦</span>
             <span style="font-family:var(--font-script);font-size:1.12rem;color:var(--accent);">Questions first? Visit our <a href="contact.html" style="text-decoration:underline;">Contact page</a></span>
-            <span class="charm-bob">♡</span>
+            <span class="charm-bob" aria-hidden="true">♡</span>
           </div>
         </div>
       </div>
@@ -487,8 +491,8 @@
 
   <div id="siteFooterSlot"></div>
 
-  <script src="layouts-data.js?v=20261229d"></script>
-  <script src="shared.js?v=20261229g"></script>
+  <script src="layouts-data.js?v=20270102a"></script>
+  <script src="shared.js?v=20270102a"></script>
   <script>
     (function () {
       const bEvent = document.getElementById('bEvent');
@@ -575,6 +579,8 @@
       evBackdrop.setAttribute('role', 'dialog');
       evBackdrop.setAttribute('aria-modal', 'true');
       evBackdrop.setAttribute('aria-label', 'Choose your event type');
+      evBackdrop.setAttribute('aria-hidden', 'true');
+      evBackdrop.inert = true;
       evBackdrop.innerHTML = `
         <div class="ots-lp-sheet ots-ev-sheet">
           <div class="ots-lp-head">
@@ -604,12 +610,14 @@
       }
       function openEventPicker() {
         renderEventPicker();
-        evBackdrop.classList.add('is-open');
+        if (window.otsOpenDialog) window.otsOpenDialog(evBackdrop, bEventTrigger);
+        else evBackdrop.classList.add('is-open');
         bEventTrigger.setAttribute('aria-expanded', 'true');
         bEventTrigger.classList.add('is-open');
       }
       function closeEventPicker() {
-        evBackdrop.classList.remove('is-open');
+        if (window.otsCloseDialog) window.otsCloseDialog(evBackdrop);
+        else evBackdrop.classList.remove('is-open');
         bEventTrigger.setAttribute('aria-expanded', 'false');
         bEventTrigger.classList.remove('is-open');
       }
@@ -634,7 +642,14 @@
       });
       syncEventTrigger();
 
-      function numsOnly(el) { el.addEventListener('input', () => { el.value = el.value.replace(/[^0-9]/g, ''); }); }
+      function numsOnly(el) {
+        el.addEventListener('input', () => {
+          el.value = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=[0-9])/, '');
+        });
+        el.addEventListener('blur', () => {
+          el.value = el.value.replace(/[^0-9]/g, '').replace(/^0+/, '');
+        });
+      }
       numsOnly(bGuests);
 
       const bPhoneFeedback = document.getElementById('bPhoneFeedback');
@@ -642,13 +657,14 @@
 
       function normalizePhoneInput(raw) {
         let digits = String(raw || '').replace(/[^0-9]/g, '');
-        if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+        if (digits.length === 14 && digits.startsWith('0091')) digits = digits.slice(4);
+        else if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
         else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
-        return digits.slice(0, 10);
+        return digits;
       }
 
       function isValidPhone(val) {
-        const p = String(val || '').trim();
+        const p = normalizePhoneInput(val);
         return /^[6-9]\d{9}$/.test(p) && !/^(\d)\1{9}$/.test(p);
       }
 
@@ -684,10 +700,18 @@
       }
 
       function checkPhoneUI(showIncomplete) {
-        const v = bPhone.value.trim();
-        if (!v) { setFeedback(bPhone, bPhoneFeedback, '', ''); return; }
-        if (!/^[6-9]/.test(v)) {
-          setFeedback(bPhone, bPhoneFeedback, 'error', 'Enter a valid mobile number starting with 6, 7, 8, or 9.');
+        const raw = bPhone.value.trim();
+        if (!raw) { setFeedback(bPhone, bPhoneFeedback, '', ''); return; }
+        const v = normalizePhoneInput(raw);
+        if (v.length > 10) {
+          setFeedback(bPhone, bPhoneFeedback, 'error', `Too many digits (${v.length}/10). Please enter a 10-digit mobile number.`);
+        } else if (!/^[6-9]/.test(v)) {
+          if (v.length === 1 && (v === '0' || v === '9')) {
+            if (showIncomplete) setFeedback(bPhone, bPhoneFeedback, 'error', 'Enter a valid mobile number starting with 6, 7, 8, or 9.');
+            else setFeedback(bPhone, bPhoneFeedback, '', '');
+          } else {
+            setFeedback(bPhone, bPhoneFeedback, 'error', 'Enter a valid mobile number starting with 6, 7, 8, or 9.');
+          }
         } else if (v.length === 10 && /^(\d)\1{9}$/.test(v)) {
           setFeedback(bPhone, bPhoneFeedback, 'error', 'Please enter a real 10-digit mobile number.');
         } else if (v.length < 10) {
@@ -710,26 +734,55 @@
         }
       }
 
+      bPhone.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+        if (!pasted) return;
+        e.preventDefault();
+        const norm = normalizePhoneInput(pasted);
+        bPhone.value = norm;
+        checkPhoneUI(true);
+      });
       bPhone.addEventListener('input', () => {
-        const clean = normalizePhoneInput(bPhone.value);
-        if (bPhone.value !== clean) bPhone.value = clean;
+        const digits = bPhone.value.replace(/[^0-9]/g, '');
+        const clean = normalizePhoneInput(digits);
+        if (clean.length === 10 && digits.length >= 11 && (digits.startsWith('91') || digits.startsWith('0'))) {
+          bPhone.value = clean;
+        } else if (bPhone.value !== digits) {
+          bPhone.value = digits;
+        }
         checkPhoneUI(false);
       });
-      bPhone.addEventListener('blur', () => checkPhoneUI(true));
+      bPhone.addEventListener('blur', () => {
+        const clean = normalizePhoneInput(bPhone.value);
+        if (clean.length === 10) bPhone.value = clean;
+        checkPhoneUI(true);
+      });
 
       bEmail.addEventListener('input', () => {
-        const clean = bEmail.value.replace(/\s+/g, '');
-        if (bEmail.value !== clean) bEmail.value = clean;
-        checkEmailUI(isValidEmail(clean) || bEmail.classList.contains('is-invalid'));
+        const v = bEmail.value.trim();
+        checkEmailUI(isValidEmail(v) || bEmail.classList.contains('is-invalid') || /\s/.test(bEmail.value.trim()));
       });
-      bEmail.addEventListener('blur', () => checkEmailUI(true));
+      bEmail.addEventListener('blur', () => {
+        bEmail.value = bEmail.value.trim();
+        checkEmailUI(true);
+      });
 
       function isValidLocationUrl(val) {
         const raw = String(val || '').trim();
         if (!raw) return true;
+        if (/\s/.test(raw)) return false;
         try {
           const u = new URL(raw);
-          return (u.protocol === 'https:' || u.protocol === 'http:') && /\./.test(u.hostname);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+          if (u.username || u.password) return false;
+          const host = u.hostname.toLowerCase();
+          if (!host || host === 'localhost' || host.includes('%')) return false;
+          if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':')) return false;
+          const labels = host.split('.');
+          if (labels.length < 2) return false;
+          if (labels.some((lbl) => !lbl || !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(lbl))) return false;
+          const tld = labels[labels.length - 1];
+          return /^[a-z]{2,24}$/.test(tld);
         } catch (_) {
           return false;
         }
@@ -796,16 +849,18 @@
         if (step2TimeVal) step2TimeVal.textContent = w.display;
       }
 
-      bExtraToggle.addEventListener('change', syncStepperUI);
+      bExtraToggle.addEventListener('change', () => { syncStepperUI(); resetAgreement(); });
       hrsMinus.addEventListener('click', () => {
         if (!bExtraToggle.checked) return;
         extraHours = Math.max(1, extraHours - 1);
         syncStepperUI();
+        resetAgreement();
       });
       hrsPlus.addEventListener('click', () => {
         if (!bExtraToggle.checked) return;
         extraHours = Math.min(8, extraHours + 1);
         syncStepperUI();
+        resetAgreement();
       });
 
       bStartTime.addEventListener('input', refreshTimeReadouts);
@@ -848,6 +903,8 @@
       lpBackdrop.setAttribute('role', 'dialog');
       lpBackdrop.setAttribute('aria-modal', 'true');
       lpBackdrop.setAttribute('aria-label', 'Choose a print layout');
+      lpBackdrop.setAttribute('aria-hidden', 'true');
+      lpBackdrop.inert = true;
       lpBackdrop.innerHTML = `
         <div class="ots-lp-sheet">
           <div class="ots-lp-head">
@@ -878,7 +935,7 @@
         } else {
           bLayoutTrigger.classList.add('is-placeholder');
           bLayoutTrigTitle.textContent = 'Browse all 15 layouts by category';
-          bLayoutTrigSub.textContent = 'Category 1–4 · Visual frame preview';
+          bLayoutTrigSub.textContent = 'Categories 1–4 · Visual frame preview';
         }
       }
 
@@ -965,12 +1022,14 @@
           lpActiveCat = 'all';
         }
         renderLayoutPickerModal();
-        lpBackdrop.classList.add('is-open');
+        if (window.otsOpenDialog) window.otsOpenDialog(lpBackdrop, bLayoutTrigger);
+        else lpBackdrop.classList.add('is-open');
         bLayoutTrigger.setAttribute('aria-expanded', 'true');
         bLayoutTrigger.classList.add('is-open');
       }
       function closeLayoutPicker() {
-        lpBackdrop.classList.remove('is-open');
+        if (window.otsCloseDialog) window.otsCloseDialog(lpBackdrop);
+        else lpBackdrop.classList.remove('is-open');
         bLayoutTrigger.setAttribute('aria-expanded', 'false');
         bLayoutTrigger.classList.remove('is-open');
       }
@@ -1007,6 +1066,19 @@
       let maxUnlocked = 0;
       let selectedPkg = '';
       let basePrice = 0;
+      function resetAgreement() {
+        if (agreeCheck && agreeCheck.checked) {
+          agreeCheck.checked = false;
+          btnConfirm.disabled = true;
+          const st = document.getElementById('revAgreeStatus');
+          if (st) {
+            st.textContent = 'Pending — tick “I agree” below';
+            st.style.color = 'var(--metal-dark)';
+          }
+        }
+      }
+      bDate.addEventListener('change', resetAgreement);
+      bStartTime.addEventListener('change', resetAgreement);
 
       function updateMatchBanner(msg) {
         if (!syncMatchNote) return;
@@ -1020,8 +1092,10 @@
         if (!match) return;
         pkgCards.forEach((c) => c.classList.remove('is-selected'));
         match.classList.add('is-selected');
+        const changed = selectedPkg !== match.dataset.pkg;
         selectedPkg = match.dataset.pkg;
         basePrice = Number(match.dataset.price);
+        if (changed) resetAgreement();
         if (notify) window.otsToast(`Auto-matched: ${selectedPkg} (₹${basePrice.toLocaleString('en-IN')})`);
       }
 
@@ -1089,6 +1163,7 @@
             });
             syncLayoutTrigger();
             renderMiniPreview();
+            resetAgreement();
             if (chosen) {
               updateMatchBanner(`✓ Chosen: ${chosen.name} (${selectedPkg} · ${money(basePrice)}) — ready to Continue →`);
               window.otsToast(`Selected layout: ${chosen.name}`);
@@ -1164,7 +1239,10 @@
             updateMatchBanner(`✓ Chosen: ${l.name} (${selectedPkg} · ${money(basePrice)}) — ready to Continue →`);
           } else {
             updateMatchBanner(`Now preview & choose your ${selectedPkg} layout above to continue →`);
-            if (galleryWrap) galleryWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (galleryWrap) {
+              const gTop = galleryWrap.getBoundingClientRect().top + window.scrollY;
+              window.scrollTo({ top: Math.max(0, gTop - 92), behavior: 'smooth' });
+            }
           }
         });
       });
@@ -1197,8 +1275,12 @@
           if (!bEvent.value) return shakeAlert('Please select your event type.', bEvent);
           if (bEvent.value === 'Other : The Wildcard' && !bEventOther.value.trim()) return shakeAlert('Please describe your wildcard event.', bEventOther);
           if (!bDate.value) return shakeAlert('Please pick your event date.', bDate);
-          const _n = new Date();
-          const _today = `${_n.getFullYear()}-${String(_n.getMonth() + 1).padStart(2, '0')}-${String(_n.getDate()).padStart(2, '0')}`;
+          const _today = window.otsGetTodayIso
+            ? window.otsGetTodayIso()
+            : (() => {
+                const _n = new Date();
+                return `${_n.getFullYear()}-${String(_n.getMonth() + 1).padStart(2, '0')}-${String(_n.getDate()).padStart(2, '0')}`;
+              })();
           if (bDate.value < _today) return shakeAlert('Please choose today or a future date for your event.', bDate);
           if (window.otsIsDateLocked && window.otsIsDateLocked(bDate.value)) {
             return shakeAlert('That date is already locked for another event. Please pick another date or enquire on WhatsApp.', bDate);
@@ -1368,7 +1450,7 @@
           </div>`;
       }
 
-      function showStep(n) {
+      function showStep(n, skipScroll = false) {
         step = n;
         if (n > maxUnlocked) maxUnlocked = n;
         panes.forEach((p, i) => p.classList.toggle('is-active', i === step));
@@ -1376,6 +1458,8 @@
           p.classList.toggle('is-active', i === step);
           p.classList.toggle('is-done', i < step);
           p.classList.toggle('is-locked', i > maxUnlocked);
+          if (i === step) p.setAttribute('aria-current', 'step');
+          else p.removeAttribute('aria-current');
         });
         btnPrev.style.visibility = step === 0 ? 'hidden' : 'visible';
         btnNext.style.display = step === 3 ? 'none' : 'inline-flex';
@@ -1390,9 +1474,11 @@
           });
         }
         if (window.otsRefreshScrollMetrics) window.otsRefreshScrollMetrics();
-        const cardTop = wizCard.getBoundingClientRect().top;
-        if (cardTop < 56) {
-          window.scrollTo({ top: Math.max(0, window.scrollY + cardTop - 82), behavior: 'smooth' });
+        if (!skipScroll) {
+          const cardTop = wizCard.getBoundingClientRect().top;
+          if (cardTop < 76) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + cardTop - 92), behavior: 'smooth' });
+          }
         }
       }
 
@@ -1413,10 +1499,17 @@
         });
       });
 
-      document.getElementById('wizardForm').addEventListener('submit', (e) => {
+      const wizardForm = document.getElementById('wizardForm');
+      wizardForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (step < 3) btnNext.click();
         else if (!btnConfirm.disabled) btnConfirm.click();
+      });
+      wizardForm.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+          e.preventDefault();
+          if (step < 3) btnNext.click();
+        }
       });
 
       btnPrev.addEventListener('click', () => showStep(Math.max(0, step - 1)));
@@ -1438,19 +1531,44 @@
       const emailStatusEl = document.getElementById('confirmEmailStatus');
       const confirmLeadEl = document.getElementById('confirmLeadText');
       const dateLockHintEl = document.getElementById('dateLockHint');
+      const submitErrorEl = document.getElementById('bookingSubmitError');
+      const bWebsite = document.getElementById('bWebsite');
+      const DEFAULT_CONFIRM_HTML = btnConfirm.innerHTML;
       let isSubmittingBooking = false;
+      let submitGen = 0;
+      let activeSubmitCtrl = null;
+
+      function clearSubmitError() {
+        if (submitErrorEl) {
+          submitErrorEl.style.display = 'none';
+          submitErrorEl.innerHTML = '';
+        }
+      }
+      function showSubmitError(msg, waHref) {
+        if (!submitErrorEl) return;
+        submitErrorEl.innerHTML =
+          `<strong>Couldn’t confirm your booking right now.</strong> ` +
+          `${escHtml(msg)} Your details are still saved below — please try again or ` +
+          `<a href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:800;text-decoration:underline;">message us on WhatsApp</a>.`;
+        submitErrorEl.style.display = 'block';
+      }
 
       async function loadLockedDates() {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 12000);
         try {
           const res = await fetch(`${BOOKING_EMAIL_ENDPOINT}?action=lockedDates`, {
             method: 'GET',
             redirect: 'follow',
             cache: 'no-store',
+            signal: ctrl.signal,
           });
           const data = await res.json().catch(() => null);
           if (res.ok && data && Array.isArray(data.lockedDates)) {
             if (window.otsSetLockedDates) window.otsSetLockedDates(data.lockedDates);
-            const count = data.lockedDates.length;
+            const count = window.otsGetUpcomingLockedCount
+              ? window.otsGetUpcomingLockedCount()
+              : data.lockedDates.length;
             if (dateLockHintEl) {
               if (count > 0) {
                 dateLockHintEl.textContent = `${count} upcoming date${count === 1 ? ' is' : 's are'} already booked and blocked on the calendar.`;
@@ -1462,100 +1580,143 @@
             if (bDate.value && window.otsIsDateLocked && window.otsIsDateLocked(bDate.value)) {
               bDate.value = '';
               bDate.dispatchEvent(new Event('change', { bubbles: true }));
+              resetAgreement();
+              if (step !== 0) showStep(0, true);
               shakeAlert('The date you selected was just locked for another event — please choose another date.', bDate);
             }
           }
         } catch (_) {
-          // Graceful fallback if offline or before Apps Script redeploy
+          // Graceful fallback if offline or timed out
+        } finally {
+          clearTimeout(tid);
         }
       }
       loadLockedDates();
-
-      async function sendBookingConfirmationEmail(payload) {
-        if (!emailStatusEl) return;
-        if (confirmLeadEl) {
-          confirmLeadEl.innerHTML = `Thank you! Saving your booking &amp; sending a confirmation mail to <strong>${escHtml(payload.email)}</strong>…`;
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          loadLockedDates();
+          syncStepperUI();
+          syncEventTrigger();
         }
-        emailStatusEl.className = 'confirm-email-status';
-        emailStatusEl.textContent = `Sending confirmation email to ${payload.email}…`;
+      });
+
+      function buildFallbackWaUrl(payload) {
+        const msg =
+          `Hi OTS PhotoBooths! I tried booking online for ${payload.eventType} on ${payload.eventDate} ` +
+          `(${payload.venue}, ${payload.city}) — Name: ${payload.name}, Phone: ${payload.phone}. ` +
+          `The site showed a connection error, please help me confirm!`;
+        return `https://wa.me/918779615864?text=${encodeURIComponent(msg)}`;
+      }
+
+      async function submitBooking(payload, gen) {
+        if (activeSubmitCtrl) {
+          try { activeSubmitCtrl.abort(); } catch (_) {}
+        }
+        const ctrl = new AbortController();
+        activeSubmitCtrl = ctrl;
+        const tid = setTimeout(() => ctrl.abort(), 22000);
         try {
           const res = await fetch(BOOKING_EMAIL_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload),
             redirect: 'follow',
+            signal: ctrl.signal,
           });
           const data = await res.json().catch(() => null);
+          if (gen !== submitGen) return;
+
           if (data && data.code === 'DATE_LOCKED') {
+            bDate.value = '';
+            bDate.dispatchEvent(new Event('change', { bubbles: true }));
+            maxUnlocked = 0;
+            resetAgreement();
             document.getElementById('bookingConfirmedView').style.display = 'none';
             document.getElementById('wizardForm').style.display = 'block';
-            document.getElementById('wizBar').style.display = 'flex';
-            btnConfirm.disabled = false;
-            showStep(0);
-            loadLockedDates();
+            document.getElementById('wizBar').style.display = '';
+            showStep(0, true);
             shakeAlert(data.error || 'That date is already locked for another event. Please pick another date.', bDate);
+            loadLockedDates();
             return;
           }
-          if (res.ok && (!data || data.ok !== false)) {
-            if (confirmLeadEl) {
-              confirmLeadEl.innerHTML = `Thank you! A confirmation mail has been sent to <strong>${escHtml(payload.email)}</strong>.`;
-            }
-            emailStatusEl.className = 'confirm-email-status is-sent';
-            emailStatusEl.textContent = `✓ Confirmation email sent from ots.photobooths@gmail.com`;
-            window.otsToast('Confirmation email sent!');
-          } else {
-            throw new Error((data && data.error) || `HTTP ${res.status}`);
+
+          if (!res.ok || !data || data.ok !== true) {
+            throw new Error((data && data.error) || 'Please check your internet connection and try again.');
           }
-        } catch (_) {
+
+          // Server confirmed save! Show confirmation receipt.
+          clearSubmitError();
+          document.getElementById('confirmClientName').textContent = `Booked by: ${payload.name}`;
+          document.getElementById('confirmAdvAmt').textContent = money(payload.advance);
+          document.getElementById('confirmBalAmt').textContent = money(payload.balance);
+          document.getElementById('confirmTimestamp').textContent = payload.timestamp;
+          document.getElementById('confirmSummary').innerHTML = renderSectionedSummary(false, true);
+
           if (confirmLeadEl) {
-            confirmLeadEl.textContent = 'Thank you! Your agreement has been recorded on the website.';
+            confirmLeadEl.innerHTML = data.guestEmailSent === false
+              ? `Thank you! Your booking is saved, though we couldn’t deliver the confirmation email to <strong>${escHtml(payload.email)}</strong>.`
+              : `Thank you! A confirmation mail has been sent to <strong>${escHtml(payload.email)}</strong>.`;
           }
-          emailStatusEl.className = 'confirm-email-status is-error';
-          emailStatusEl.textContent = 'Couldn’t send confirmation email right now — please message us on WhatsApp.';
+          if (emailStatusEl) {
+            if (data.guestEmailSent === false) {
+              emailStatusEl.className = 'confirm-email-status is-error';
+              emailStatusEl.textContent = 'Booking saved — please message us on WhatsApp if you didn’t receive the email.';
+            } else {
+              emailStatusEl.className = 'confirm-email-status is-sent';
+              emailStatusEl.textContent = '✓ Confirmation email sent from ots.photobooths@gmail.com';
+            }
+          }
+
+          document.getElementById('wizardForm').style.display = 'none';
+          document.getElementById('wizBar').style.display = 'none';
+          document.getElementById('bookingConfirmedView').style.display = 'block';
+          window.otsToast(`Booking confirmed for ${payload.name}!`);
+          const topY = Math.max(0, wizCard.getBoundingClientRect().top + window.scrollY - 92);
+          window.scrollTo({ top: topY, behavior: 'smooth' });
+        } catch (err) {
+          if (gen !== submitGen) return;
+          const isAbort = err && err.name === 'AbortError';
+          const msg = isAbort
+            ? 'The request timed out before our server responded.'
+            : (err && err.message ? err.message : 'Unable to reach our booking server.');
+          showSubmitError(msg, buildFallbackWaUrl(payload));
+          window.otsToast('Booking not submitted — please retry or message us on WhatsApp.');
+        } finally {
+          clearTimeout(tid);
+          if (activeSubmitCtrl === ctrl) activeSubmitCtrl = null;
+          if (gen === submitGen) {
+            isSubmittingBooking = false;
+            btnConfirm.innerHTML = DEFAULT_CONFIRM_HTML;
+            btnConfirm.disabled = !agreeCheck.checked;
+          }
         }
       }
 
       btnConfirm.addEventListener('click', () => {
         if (isSubmittingBooking) return;
+        clearSubmitError();
         if (!validateStep(0)) { showStep(0); return; }
         if (!validateStep(1)) { showStep(1); return; }
         if (!validateStep(2)) { showStep(2); return; }
         if (!agreeCheck.checked) { shakeAlert('Please tick "I agree" to accept the booking agreement.'); return; }
 
         isSubmittingBooking = true;
+        const gen = ++submitGen;
         btnConfirm.disabled = true;
+        btnConfirm.textContent = 'Saving Booking…';
 
         const t = computeTotals();
-        const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-        const summary = summaryObj();
+        const nowStr = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
         const l = OTS_LAYOUTS.find((x) => x.id === bLayout.value);
         const catInfo = (typeof getPackageCategoryForLayout === 'function' && l)
           ? getPackageCategoryForLayout(l)
           : null;
         const w = computeTimeWindow();
-        const eventType = bEvent.value === 'Other : The Wildcard' ? `Other : ${bEventOther.value.trim()}` : bEvent.value;
+        const eventType = bEvent.value === 'Other : The Wildcard' ? `Other: ${bEventOther.value.trim()}` : bEvent.value;
         const eventDateIso = bDate.value;
         const eventDate = window.otsFormatDateWithDay ? window.otsFormatDateWithDay(bDate.value) : bDate.value;
 
-        try {
-          const saved = JSON.parse(localStorage.getItem('ots_bookings') || '[]');
-          saved.unshift({ timestamp: nowStr, agreed: true, ...summary });
-          localStorage.setItem('ots_bookings', JSON.stringify(saved));
-        } catch (_) {}
-
-        document.getElementById('confirmClientName').textContent = `Booked by: ${bName.value.trim()}`;
-        document.getElementById('confirmAdvAmt').textContent = money(t.advance);
-        document.getElementById('confirmBalAmt').textContent = money(t.balance);
-        document.getElementById('confirmTimestamp').textContent = nowStr;
-        document.getElementById('confirmSummary').innerHTML = renderSectionedSummary(false, true);
-
-        document.getElementById('wizardForm').style.display = 'none';
-        document.getElementById('wizBar').style.display = 'none';
-        document.getElementById('bookingConfirmedView').style.display = 'block';
-        window.otsToast(`Booking confirmed for ${bName.value.trim()}!`);
-        window.scrollTo({ top: 140, behavior: 'smooth' });
-
-        sendBookingConfirmationEmail({
+        const payload = {
           timestamp: nowStr,
           eventType,
           eventDate,
@@ -1573,24 +1734,35 @@
           advance: t.advance,
           balance: t.balance,
           name: bName.value.trim(),
-          phone: bPhone.value.trim(),
+          phone: normalizePhoneInput(bPhone.value),
           email: bEmail.value.trim(),
           frameEventName: bNotes.value.trim(),
-        }).finally(() => { isSubmittingBooking = false; });
+          website: bWebsite ? bWebsite.value : '',
+        };
+
+        submitBooking(payload, gen);
       });
 
       document.getElementById('btnNewBooking').addEventListener('click', () => {
+        submitGen++;
+        if (activeSubmitCtrl) {
+          try { activeSubmitCtrl.abort(); } catch (_) {}
+          activeSubmitCtrl = null;
+        }
         document.getElementById('wizardForm').reset();
         selectedPkg = ''; basePrice = 0; maxUnlocked = 0; extraHours = 0; isSubmittingBooking = false;
+        btnConfirm.innerHTML = DEFAULT_CONFIRM_HTML;
         pkgCards.forEach((c) => c.classList.remove('is-selected'));
         otherWrap.classList.remove('is-show');
         populateLayoutOptions('');
+        renderPackageLayoutGallery('');
         updateMatchBanner('');
         renderMiniPreview();
         syncStepperUI();
         syncEventTrigger();
         agreeCheck.checked = false;
         btnConfirm.disabled = true;
+        clearSubmitError();
         setFeedback(bPhone, bPhoneFeedback, '', '');
         setFeedback(bEmail, bEmailFeedback, '', '');
         setFeedback(bVenueLink, bVenueLinkFeedback, '', '');
@@ -1598,7 +1770,7 @@
         if (confirmLeadEl) confirmLeadEl.textContent = 'Thank you! A confirmation mail is being sent to your email address.';
         document.getElementById('bookingConfirmedView').style.display = 'none';
         document.getElementById('wizardForm').style.display = 'block';
-        document.getElementById('wizBar').style.display = 'grid';
+        document.getElementById('wizBar').style.display = '';
         showStep(0);
       });
 

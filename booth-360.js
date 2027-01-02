@@ -79,7 +79,7 @@
     const BASE_RADIUS = isCompact ? 7.65 : 8.30;
     let theta = 0.54, phi = 1.45, radius = BASE_RADIUS;
     let tTheta = theta, tPhi = phi, tRadius = radius;
-    let autoSpin = true;
+    let autoSpin = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const AUTO_SPIN_SPEED = 0.40;
     let doorTarget = 0, doorAngle = 0;
     let eveningTarget = 0, evening = 0;
@@ -685,7 +685,7 @@
         ctx.fillStyle = '#151619';
         ctx.fillRect(pNeck.x - wNeck, pNeck.y - 2, wNeck * 2, Math.max(3, pBall.y - pNeck.y));
         // Wide adapter disc flush under the panel
-        ctx.beginPath(); ctx.ellipse(pNeck.x, pNeck.y, 0.052 * pNeck.s, Math.max(1.8, 0.012 * pNeck.s), 0, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.ellipse(pNeck.x, pNeck.y, Math.min(hd * pNeck.s * 0.96, 0.052 * pNeck.s), Math.max(1.8, 0.012 * pNeck.s), 0, 0, Math.PI * 2);
         ctx.fillStyle = '#1a1b1f'; ctx.fill();
         ctx.restore();
       };
@@ -795,13 +795,16 @@
       // 5. Back Face — Matte Black Shell + Pinkish-White Edge Glow + Louver Vents + Center Block (matches image.png!)
       const drawBackFace = () => {
         ctx.save();
-        // Signature soft pinkish-white LED light bleed glowing around the rounded outer rim!
-        pathLoop(backLoop);
-        ctx.strokeStyle = lensFlash > 0.06
-          ? 'rgba(255,250,245,0.95)'
-          : `rgba(255,204,216,${evening > 0.3 ? 0.92 : 0.72})`;
-        ctx.lineWidth = Math.max(2.0, 0.017 * pBC.s);
-        ctx.stroke();
+        // Signature soft pinkish-white LED light bleed glowing around the rounded outer rim (faded edge-on!)
+        const backFacing = clamp((dot([0, 0, -1], norm(sub(cam.eye, [0, cy, cz]))) - 0.12) / 0.35, 0, 1);
+        if (backFacing > 0.02) {
+          pathLoop(backLoop);
+          ctx.strokeStyle = lensFlash > 0.06
+            ? `rgba(255,250,245,${(0.95 * backFacing).toFixed(2)})`
+            : `rgba(255,204,216,${((evening > 0.3 ? 0.92 : 0.72) * backFacing).toFixed(2)})`;
+          ctx.lineWidth = Math.max(1.6, 0.017 * pBC.s);
+          ctx.stroke();
+        }
 
         // Matte black polycarbonate housing back shell
         pathLoop(backLoop);
@@ -922,9 +925,10 @@
       drawBase(); drawCab();
 
       if (angleEl) {
-        const deg = Math.round(((theta * 180 / Math.PI) % 360 + 360) % 360);
+        const deg = Math.round(((theta * 180 / Math.PI) % 360 + 360) % 360) % 360;
         let lbl = '3/4 View';
-        if (deg < 22 || deg > 338) lbl = 'Front';
+        if (phi < 0.72) lbl = 'Top View';
+        else if (deg < 22 || deg > 338) lbl = 'Front';
         else if (deg > 158 && deg < 202) lbl = 'Back · Neon';
         else if (deg > 68 && deg < 112) lbl = 'Right Side';
         else if (deg > 248 && deg < 292) lbl = 'Left Side';
@@ -938,7 +942,7 @@
     canvas.addEventListener('pointerdown', (e) => {
       dragging = true;
       clearTimeout(resumeSpinTimer);
-      if (!isCompact) { autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active'); }
+      if (!isCompact) { autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active'); host.querySelectorAll('[data-view]').forEach(b => b.classList.remove('is-active')); }
       lx = e.clientX; ly = e.clientY;
       try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       hideHint();
@@ -961,7 +965,7 @@
     canvas.addEventListener('pointercancel', endDrag);
 
     canvas.addEventListener('wheel', (e) => {
-      if (!isCompact || e.ctrlKey) { e.preventDefault(); tRadius = clamp(tRadius + e.deltaY * 0.0032, 3.3, 10.8); hideHint(); }
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); tRadius = clamp(tRadius + e.deltaY * 0.0032, 3.3, 10.8); hideHint(); }
     }, { passive: false });
     canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) pinchDist = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
@@ -973,7 +977,15 @@
         pinchDist = d; hideHint();
       }
     }, { passive: true });
-    canvas.addEventListener('touchend', () => { pinchDist = null; }, { passive: true });
+    const resetPinch = (e) => {
+      pinchDist = null;
+      if (e && e.touches && e.touches.length === 1) {
+        lx = e.touches[0].clientX;
+        ly = e.touches[0].clientY;
+      }
+    };
+    canvas.addEventListener('touchend', resetPinch, { passive: true });
+    canvas.addEventListener('touchcancel', resetPinch, { passive: true });
 
     const PRESETS = {
       hero:  { theta: 0.54, phi: 1.45, radius: BASE_RADIUS },
@@ -982,9 +994,10 @@
       side:  { theta: Math.PI * 0.5, phi: 1.52, radius: BASE_RADIUS },
       top:   { theta: 0.48, phi: 0.48, radius: BASE_RADIUS + 0.5 }
     };
+    const wrapAngle = (a) => ((((a + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
     function setPreset(name) {
       const p = PRESETS[name]; if (!p) return;
-      tTheta += ((p.theta - tTheta + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      tTheta += wrapAngle(p.theta - tTheta);
       tPhi = p.phi; tRadius = p.radius;
       autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active');
       host.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('is-active', b.dataset.view === name));
@@ -1006,8 +1019,9 @@
       doorBtn.classList.toggle('is-active', doorTarget === 1);
       doorBtn.textContent = doorTarget === 1 ? 'Close Door' : 'Open Door';
       if (doorTarget === 1) {
-        tTheta += ((3.68 - tTheta + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        tTheta += wrapAngle(3.68 - tTheta);
         tPhi = 1.46; tRadius = BASE_RADIUS; autoSpin = false; if (spinBtn) spinBtn.classList.remove('is-active');
+        host.querySelectorAll('[data-view]').forEach(b => b.classList.remove('is-active'));
       }
     });
     if (moodBtn) moodBtn.addEventListener('click', () => {
@@ -1020,12 +1034,12 @@
     let fTimers = [];
     if (flashBtn) flashBtn.addEventListener('click', () => {
       fTimers.forEach(clearTimeout); fTimers = [];
-      if (Math.abs(((tTheta + Math.PI) % (Math.PI * 2)) - Math.PI) > 1.3) setPreset('front');
+      if (Math.abs(wrapAngle(tTheta)) > 1.3) setPreset('front');
       const setScr = (m, n = '') => { screenMode = m; screenNum = n; updateScreen(); };
       setScr('count', '3');
       fTimers.push(setTimeout(() => setScr('count', '2'), 720));
       fTimers.push(setTimeout(() => setScr('count', '1'), 1440));
-      fTimers.push(setTimeout(() => { setScr('flash'); lensFlash = 1.0; veil.classList.add('pop'); setTimeout(() => veil.classList.remove('pop'), 90); }, 2160));
+      fTimers.push(setTimeout(() => { setScr('flash'); lensFlash = 1.0; veil.classList.add('pop'); fTimers.push(setTimeout(() => veil.classList.remove('pop'), 90)); }, 2160));
       fTimers.push(setTimeout(() => setScr('done'), 2420));
       fTimers.push(setTimeout(() => setScr('idle'), 4200));
     });
@@ -1080,6 +1094,7 @@
     });
 
     render();
+    window.addEventListener('pageshow', () => { startLoop(); });
     startLoop();
   }
 
